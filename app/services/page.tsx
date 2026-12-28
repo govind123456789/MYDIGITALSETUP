@@ -27,7 +27,7 @@ export default function ServicesPage() {
           </p>
           <Link
             href="/services/account-audit"
-            className="mt-8 inline-block bg-brand-green text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
+            className="mt-8 inline-block bg-brand-gold text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
           >
             Start with a free audit
           </Link>

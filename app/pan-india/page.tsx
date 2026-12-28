@@ -161,7 +161,7 @@ export default function PanIndiaPage() {
           >
             <Link
               href="/contact-us"
-              className="bg-brand-green hover:bg-brand-mint text-brand-dark px-7 py-3.5 rounded-lg font-semibold"
+              className="bg-brand-gold hover:bg-brand-goldLight text-brand-dark px-7 py-3.5 rounded-lg font-semibold"
             >
               Free Local Consultation
             </Link>
@@ -337,7 +337,7 @@ export default function PanIndiaPage() {
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="tel:+919828160900"
-              className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-mint text-brand-dark px-8 py-4 rounded-lg font-semibold"
+              className="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldLight text-brand-dark px-8 py-4 rounded-lg font-semibold"
             >
               Call +91 9828160900
             </a>

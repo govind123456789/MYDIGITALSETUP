@@ -9,7 +9,7 @@ const platforms = ["Amazon", "Flipkart", "Meesho", "Myntra", "Quick commerce", "
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919828160900";
 
 const optionClass =
-  "w-full text-left border border-line rounded-xl px-5 py-4 text-ink font-medium hover:border-brand-green hover:bg-brand-green/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-dark transition-colors";
+  "w-full text-left border border-line rounded-xl px-5 py-4 text-ink font-medium hover:border-brand-gold hover:bg-brand-gold/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-dark transition-colors";
 const inputClass =
   "w-full border border-line rounded-xl px-4 py-3 text-ink focus:outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
 
@@ -123,7 +123,7 @@ export default function HealthScorePage() {
               </div>
               <div className="h-1.5 rounded-full bg-wash mb-8" aria-hidden="true">
                 <div
-                  className="h-full rounded-full bg-brand-green transition-[width] duration-300"
+                  className="h-full rounded-full bg-brand-gold transition-[width] duration-300"
                   style={{ width: `${(answers.length / questions.length) * 100}%` }}
                 />
               </div>
@@ -198,7 +198,7 @@ export default function HealthScorePage() {
                     <dd className="flex-1 flex items-center gap-3">
                       <span className="flex-1 h-2 rounded-full bg-wash" aria-hidden="true">
                         <span
-                          className="block h-full rounded-full bg-brand-green"
+                          className="block h-full rounded-full bg-brand-gold"
                           style={{ width: `${a.percent}%` }}
                         />
                       </span>
@@ -235,7 +235,7 @@ export default function HealthScorePage() {
                       {(f.id === "licence" || f.id === "labels") && (
                         <Link
                           href="/services/compliance"
-                          className="inline-block mt-1 text-sm font-semibold text-ink underline decoration-brand-green underline-offset-4"
+                          className="inline-block mt-1 text-sm font-semibold text-ink underline decoration-brand-gold underline-offset-4"
                         >
                           See how we can help
                         </Link>
@@ -309,7 +309,7 @@ export default function HealthScorePage() {
                     <button
                       type="submit"
                       disabled={status === "sending"}
-                      className="w-full mt-5 bg-brand-green text-brand-dark px-6 py-3.5 rounded-xl font-semibold hover:bg-brand-mint transition-colors disabled:opacity-60"
+                      className="w-full mt-5 bg-brand-gold text-brand-dark px-6 py-3.5 rounded-xl font-semibold hover:bg-brand-goldLight transition-colors disabled:opacity-60"
                     >
                       {status === "sending"
                         ? "Sending..."

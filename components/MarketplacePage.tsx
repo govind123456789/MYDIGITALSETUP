@@ -25,7 +25,7 @@ export default function MarketplacePage({ slug }: { slug: MarketplaceSlug }) {
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link
                   href="/contact-us"
-                  className="bg-brand-green text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
+                  className="bg-brand-gold text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
                 >
                   Get onboarded
                 </Link>
@@ -98,7 +98,7 @@ export default function MarketplacePage({ slug }: { slug: MarketplaceSlug }) {
           </div>
           <Link
             href="/contact-us"
-            className="shrink-0 text-center bg-brand-green text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
+            className="shrink-0 text-center bg-brand-gold text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
           >
             Start onboarding
           </Link>

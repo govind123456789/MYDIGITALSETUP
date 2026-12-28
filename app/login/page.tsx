@@ -57,7 +57,7 @@ export default function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors"
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors"
           />
           <input
             type="password"
@@ -65,12 +65,12 @@ export default function LoginPage() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors"
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors"
           />
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-brand-green text-brand-dark font-semibold py-3 rounded-xl disabled:opacity-50"
+            className="w-full bg-brand-gold text-brand-dark font-semibold py-3 rounded-xl disabled:opacity-50"
           >
             {loading ? "Logging in..." : "Log In"}
           </button>

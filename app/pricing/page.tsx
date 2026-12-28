@@ -215,7 +215,7 @@ export default function PricingPage() {
             <div key={plan.name} className={`flex flex-col p-6 ${plan.popular ? "bg-night text-white" : "bg-card"}`}>
               <h2 className="flex items-center justify-between gap-2 font-display font-semibold text-xl">
                 {plan.name}
-                {plan.popular && <span className="text-sm font-medium text-brand-mint">Most popular</span>}
+                {plan.popular && <span className="text-sm font-medium text-brand-goldLight">Most popular</span>}
               </h2>
               <p className="mt-5 font-display text-4xl font-semibold">
                 {currency === "inr" ? `₹${plan.priceINR.toLocaleString("en-IN")}` : `$${plan.priceUSD}`}
@@ -240,7 +240,7 @@ export default function PricingPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`text-center rounded-lg py-3 font-semibold transition-colors ${
-                  plan.popular ? "bg-brand-green text-brand-dark hover:bg-brand-mint" : "border border-ink/25 hover:border-ink"
+                  plan.popular ? "bg-brand-gold text-brand-dark hover:bg-brand-goldLight" : "border border-ink/25 hover:border-ink"
                 }`}
               >
                 Ask about {plan.name}
@@ -272,7 +272,7 @@ export default function PricingPage() {
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-white text-ink px-8 py-3.5 rounded-lg font-semibold hover:bg-brand-green transition-colors inline-block"
+          className="bg-white text-ink px-8 py-3.5 rounded-lg font-semibold hover:bg-brand-gold transition-colors inline-block"
         >
           Talk to us
         </a>

@@ -83,7 +83,7 @@ function Listing() {
           </p>
         ))}
         <span className="mt-4 block h-1.5 rounded-full bg-line overflow-hidden">
-          <span className={`block h-full rounded-full bg-brand-green origin-left scale-x-[.3] group-data-[in=true]/in:scale-x-[.95] ${grow}`} />
+          <span className={`block h-full rounded-full bg-brand-gold origin-left scale-x-[.3] group-data-[in=true]/in:scale-x-[.95] ${grow}`} />
         </span>
       </div>
     </InView>
@@ -147,7 +147,7 @@ function Health() {
           strokeLinecap="round"
           pathLength={100}
           strokeDasharray="100 200"
-          className="stroke-brand-green [stroke-dashoffset:100] group-data-[in=true]/in:[stroke-dashoffset:28] transition-[stroke-dashoffset] duration-[1400ms] ease-out"
+          className="stroke-brand-gold [stroke-dashoffset:100] group-data-[in=true]/in:[stroke-dashoffset:28] transition-[stroke-dashoffset] duration-[1400ms] ease-out"
         />
       </svg>
       <p className="text-ink">
@@ -163,19 +163,19 @@ function Ads() {
   return (
     <InView>
       <svg viewBox="0 0 300 100" className="w-full h-36 overflow-visible" preserveAspectRatio="none">
-        <path d={`${line}V100H0z`} className="fill-brand-green/15 opacity-0 group-data-[in=true]/in:opacity-100 transition-opacity duration-1000 delay-700" />
+        <path d={`${line}V100H0z`} className="fill-brand-gold/15 opacity-0 group-data-[in=true]/in:opacity-100 transition-opacity duration-1000 delay-700" />
         <path
           d={line}
           fill="none"
           strokeWidth="3"
           vectorEffect="non-scaling-stroke"
-          className="stroke-brand-green [clip-path:inset(-10%_100%_-10%_0)] group-data-[in=true]/in:[clip-path:inset(-10%_-2%_-10%_0)] transition-[clip-path] duration-[1400ms] ease-out"
+          className="stroke-brand-gold [clip-path:inset(-10%_100%_-10%_0)] group-data-[in=true]/in:[clip-path:inset(-10%_-2%_-10%_0)] transition-[clip-path] duration-[1400ms] ease-out"
         />
         <path d="M0 60C60 62 120 58 180 63S260 60 300 62" fill="none" strokeWidth="2" strokeDasharray="5 5" vectorEffect="non-scaling-stroke" className="stroke-muted" />
       </svg>
       <p className="mt-3 flex gap-5 text-sm text-muted">
         <span className="flex items-center gap-2">
-          <span className="w-4 h-[3px] rounded bg-brand-green" /> Sales
+          <span className="w-4 h-[3px] rounded bg-brand-gold" /> Sales
         </span>
         <span className="flex items-center gap-2">
           <span className="w-4 border-t-2 border-dashed border-muted" /> Ad spend

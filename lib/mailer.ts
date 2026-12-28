@@ -80,7 +80,7 @@ export async function sendLeadNotificationEmail(lead: LeadEmailData) {
       subject: `New Contact Form Lead - ${escapeHtml(lead.name).slice(0, 200)}`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;">
-          <h2 style="color:#0D1B2E;">New Lead from Website</h2>
+          <h2 style="color:#1C1D21;">New Lead from Website</h2>
           <table style="border-collapse:collapse;width:100%;">${htmlRows}</table>
         </div>
       `,

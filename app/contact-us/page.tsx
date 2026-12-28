@@ -160,7 +160,7 @@ export default function ContactPage() {
         >
           <a
             href="tel:+919828160900"
-            className="flex items-center gap-2 bg-brand-green text-brand-dark font-semibold px-5 py-3 rounded-lg hover:bg-brand-mint transition-colors"
+            className="flex items-center gap-2 bg-brand-gold text-brand-dark font-semibold px-5 py-3 rounded-lg hover:bg-brand-goldLight transition-colors"
           >
             <Phone size={16} /> Call Now
           </a>

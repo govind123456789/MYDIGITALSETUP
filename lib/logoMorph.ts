@@ -1,5 +1,5 @@
 // The logo's three marks. Each is the same six pieces, so one mark can reshape into the next.
-// Piece: [path, stroke width]. Pieces 0 to 3 are ink, 4 and 5 take the mark's own colour.
+// Piece: [path, stroke width]. Pieces 0 to 3 are ink, 4 and 5 are gold.
 type Piece = [string, number];
 type Point = { x: number; y: number };
 export type MarkName = "shop" | "tick" | "parcel";
@@ -22,16 +22,6 @@ export const marks: Record<MarkName, Piece[]> = {
   tick: [post.left, post.right, post.left, post.right, check, check],
   parcel: [face.left, face.right, face.left, face.right, top, top],
 };
-
-const GOLD = [212, 175, 55];
-const GREEN = [62, 207, 107]; // the tick means paid
-const colours: Record<MarkName, number[]> = { shop: GOLD, tick: GREEN, parcel: GOLD };
-
-function paint(path: SVGPathElement, colour: number[]) {
-  const value = `rgb(${colour.map(Math.round).join(" ")})`;
-  path.style.fill = value;
-  path.style.stroke = value;
-}
 
 const COUNT = 120;
 
@@ -78,7 +68,6 @@ export function showMark(paths: SVGPathElement[], name: MarkName) {
   marks[name].forEach(([d, width], i) => {
     paths[i].setAttribute("d", d);
     paths[i].setAttribute("stroke-width", String(width));
-    if (i > 3) paint(paths[i], colours[name]);
   });
 }
 
@@ -102,7 +91,6 @@ export function morph(paths: SVGPathElement[], from: MarkName, to: MarkName, sig
         const [a, b] = pairs[i];
         const startWidth = marks[from][i][1];
         path.setAttribute("stroke-width", String(startWidth + (width - startWidth) * e));
-        if (i > 3) paint(path, colours[from].map((c, k) => c + (colours[to][k] - c) * e));
         path.setAttribute(
           "d",
           t === 1

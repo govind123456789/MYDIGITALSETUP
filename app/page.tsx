@@ -122,7 +122,7 @@ const faqs = [
 const h2 = "font-display text-4xl md:text-[3.4rem] leading-[1.04] font-semibold";
 const serviceCount = serviceGroups.flatMap((g) => g.services).length;
 
-const primary = "bg-brand-green text-brand-dark px-7 py-4 rounded-lg font-semibold hover:bg-brand-mint transition-colors";
+const primary = "bg-brand-gold text-brand-dark px-7 py-4 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors";
 const secondary = "border border-ink/25 px-7 py-4 rounded-lg font-semibold hover:border-ink transition-colors";
 
 function More({ href, children }: { href: string; children: React.ReactNode }) {
@@ -137,14 +137,14 @@ function More({ href, children }: { href: string; children: React.ReactNode }) {
 export default function HomePage() {
   return (
     <>
-      <section className="relative px-4 sm:px-6 pt-[4.5rem]">
+      <section className="relative overflow-hidden bg-brand-darker text-ink px-4 sm:px-6 pt-[4.5rem] pb-52">
         <div
-          className="absolute inset-x-0 top-0 h-[46rem] bg-gradient-to-b from-brand-gold/[.13] to-transparent dark:from-brand-gold/[.07]"
+          className="absolute inset-0 bg-[radial-gradient(48rem_30rem_at_0%_0%,rgb(212_175_55/.16),transparent),radial-gradient(52rem_36rem_at_100%_100%,rgb(212_175_55/.34),transparent)]"
           aria-hidden="true"
         />
         <div className="relative max-w-6xl mx-auto pt-14 sm:pt-20">
           <h1 className="font-display text-[2.75rem] sm:text-6xl lg:text-[5.25rem] font-semibold leading-[0.98]">
-            Sell on every marketplace. Get paid for every order.
+            Sell on every marketplace. <span className="sm:block pb-[.12em] text-gradient-gold">Get paid for every order.</span>
           </h1>
           <div className="mt-8 grid lg:grid-cols-[1fr_auto] gap-8 lg:items-end">
             <p className="text-lg sm:text-xl text-muted max-w-xl">
@@ -160,11 +160,13 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <div className="mt-12 sm:mt-14">
-            <PayoutBoard />
-          </div>
         </div>
       </section>
+      <div className="relative -mt-40 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <PayoutBoard />
+        </div>
+      </div>
 
       <MarketplaceLogos count={marketplaceCount} />
 
@@ -240,7 +242,7 @@ export default function HomePage() {
               >
                 <h3 className="font-display text-xl font-semibold">{p.name}</h3>
                 <p className="mt-5 font-display text-5xl leading-none font-semibold">{p.price}</p>
-                <p className={`mt-3 ${p.popular ? "font-semibold text-gold" : "text-muted"}`}>{p.note}</p>
+                <p className={`mt-3 ${p.popular ? "font-semibold text-accent" : "text-muted"}`}>{p.note}</p>
                 <ul className="mt-7 mb-9 space-y-3">
                   {p.features.map((f) => (
                     <li key={f} className="flex gap-3">
@@ -310,7 +312,7 @@ export default function HomePage() {
             <p className="mt-5 space-y-2">
               <a href="tel:+919828160900" className="block text-xl font-semibold hover:underline">+91 98281 60900</a>
               <a href="mailto:mydigitalsetups@gmail.com" className="block hover:underline">mydigitalsetups@gmail.com</a>
-              <Link href="/pan-india" className="block underline underline-offset-4 decoration-brand-green decoration-2">
+              <Link href="/pan-india" className="block underline underline-offset-4 decoration-brand-gold decoration-2">
                 Cities we serve
               </Link>
             </p>

@@ -138,7 +138,7 @@ export default function LocationsPage() {
               required
               value={form.name}
               onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-green transition-colors"
+              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
             />
             <input
               name="phone"
@@ -146,7 +146,7 @@ export default function LocationsPage() {
               required
               value={form.phone}
               onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-green transition-colors"
+              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
             />
             <input
               name="email"
@@ -154,7 +154,7 @@ export default function LocationsPage() {
               placeholder="Email (optional)"
               value={form.email}
               onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-green transition-colors"
+              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
             />
             <textarea
               name="message"
@@ -162,7 +162,7 @@ export default function LocationsPage() {
               rows={4}
               value={form.message}
               onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-green transition-colors"
+              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
             />
 
             <motion.button
@@ -170,7 +170,7 @@ export default function LocationsPage() {
               whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={status === "sending"}
-              className="w-full flex items-center justify-center gap-2 bg-brand-dark text-white font-semibold py-3 rounded-lg hover:bg-brand-green hover:text-brand-dark transition-colors disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 bg-brand-dark text-white font-semibold py-3 rounded-lg hover:bg-brand-gold hover:text-brand-dark transition-colors disabled:opacity-50"
             >
               <Send size={16} />
               {status === "sending" ? "Sending..." : "Send Message"}

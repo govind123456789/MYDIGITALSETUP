@@ -44,7 +44,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[60] bg-page/90 backdrop-blur-md border-b border-line">
+    <header className="fixed inset-x-0 top-0 z-[60] bg-page border-b border-line">
       <nav aria-label="Main" className="relative max-w-7xl mx-auto h-[4.5rem] flex items-center justify-between gap-4 px-4 sm:px-6">
         <BrandLogo animated />
 

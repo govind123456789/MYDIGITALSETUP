@@ -98,7 +98,7 @@ export default function CompliancePage() {
         </p>
         <a
           href="#check"
-          className="inline-block bg-white text-ink px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
+          className="inline-block bg-white text-ink px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
         >
           See what I need
         </a>
@@ -113,7 +113,7 @@ export default function CompliancePage() {
             {services.map((s) => (
               <div key={s.name} className="border border-line rounded-2xl p-6 sm:p-8">
                 <div className="flex items-center gap-4 mb-5">
-                  <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-green/10 flex items-center justify-center">
+                  <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-gold/10 flex items-center justify-center">
                     <s.icon size={20} className="text-accent" />
                   </div>
                   <div>

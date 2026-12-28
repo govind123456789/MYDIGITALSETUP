@@ -9,7 +9,7 @@ const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919828160900"
 const inputClass =
   "mt-1 w-full border border-line rounded-xl px-4 py-3 text-ink focus:outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
 const choiceClass =
-  "flex items-center gap-3 border border-line rounded-xl px-4 py-3 text-sm font-medium text-ink cursor-pointer hover:border-brand-green has-[:checked]:border-brand-green has-[:checked]:bg-brand-green/10";
+  "flex items-center gap-3 border border-line rounded-xl px-4 py-3 text-sm font-medium text-ink cursor-pointer hover:border-brand-gold has-[:checked]:border-brand-gold has-[:checked]:bg-brand-gold/10";
 
 export default function ComplianceChecker() {
   const [products, setProducts] = useState<ProductId[]>([]);
@@ -181,7 +181,7 @@ export default function ComplianceChecker() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="w-full mt-5 bg-brand-green text-brand-dark px-6 py-3.5 rounded-xl font-semibold hover:bg-brand-mint transition-colors disabled:opacity-60"
+              className="w-full mt-5 bg-brand-gold text-brand-dark px-6 py-3.5 rounded-xl font-semibold hover:bg-brand-goldLight transition-colors disabled:opacity-60"
             >
               {status === "sending" ? "Sending..." : "Check my products"}
             </button>

@@ -81,7 +81,7 @@ export default function ServiceEnquiry({ service, button }: { service: string; b
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full bg-brand-green text-brand-dark px-6 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors disabled:opacity-60"
+        className="w-full bg-brand-gold text-brand-dark px-6 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors disabled:opacity-60"
       >
         {status === "sending" ? "Sending..." : button}
       </button>

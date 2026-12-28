@@ -118,7 +118,7 @@ export default function BrandLogo({ dark, animated }: { dark?: boolean; animated
           open ? "opacity-100 delay-300" : "invisible opacity-0"
         }`}
       >
-        A Nabla-<span className="font-bold text-gold">X</span> Company
+        A Nabla-<span className="font-bold text-accent">X</span> Company
       </a>
     </span>
   );

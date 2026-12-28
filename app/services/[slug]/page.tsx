@@ -46,7 +46,7 @@ export default async function ServicePage({ params }: Props) {
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
                   href="#enquire"
-                  className="bg-brand-green text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
+                  className="bg-brand-gold text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
                 >
                   {button}
                 </a>
@@ -141,7 +141,7 @@ export default async function ServicePage({ params }: Props) {
               (r) =>
                 r && (
                   <li key={r.slug}>
-                    <Link href={r.href} className="font-semibold underline decoration-brand-green decoration-2 underline-offset-4 hover:text-accent">
+                    <Link href={r.href} className="font-semibold underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-accent">
                       {r.name}
                     </Link>
                     <p className="mt-1.5 text-sm text-muted">{r.short}</p>

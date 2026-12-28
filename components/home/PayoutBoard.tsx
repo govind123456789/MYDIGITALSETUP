@@ -36,7 +36,7 @@ function Status({ order, age }: { order: Order; age: number }) {
     );
   if (!gap(order) || age >= 4)
     return (
-      <span className="inline-flex items-center gap-1.5 text-accent">
+      <span className="inline-flex items-center gap-1.5 text-paid">
         <Check size={14} strokeWidth={3} /> {gap(order) ? "Recovered" : "Paid in full"}
       </span>
     );

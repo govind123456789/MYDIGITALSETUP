@@ -72,24 +72,24 @@ export default function SignupPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <input name="name" placeholder="Full Name" required value={form.name} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors" />
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors" />
           <input name="email" type="email" placeholder="Email" required value={form.email} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors" />
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors" />
           <input name="phone" placeholder="Phone Number" required value={form.phone} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors" />
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors" />
           <input name="businessName" placeholder="Business Name (optional)" value={form.businessName} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors" />
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors" />
           <select name="interestedService" value={form.interestedService} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors">
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors">
             {services.map((s) => (
               <option key={s} value={s} className="bg-[#0a0a0c]">{s}</option>
             ))}
           </select>
           <input name="password" type="password" placeholder="Password" required value={form.password} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors" />
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors" />
 
           <button type="submit" disabled={loading}
-            className="w-full bg-brand-green text-brand-dark font-semibold py-3 rounded-xl disabled:opacity-50">
+            className="w-full bg-brand-gold text-brand-dark font-semibold py-3 rounded-xl disabled:opacity-50">
             {loading ? "Creating account..." : "Sign Up"}
           </button>
         </form>
