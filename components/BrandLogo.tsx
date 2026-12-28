@@ -1,75 +1,96 @@
-type Tone = { dark?: boolean; className?: string };
+"use client";
 
-/** The My Digital Setups cart. `dark` is for dark backgrounds. */
-export function BrandMark({ dark, className = "" }: Tone) {
-  const line = dark ? "#E8F5EE" : "#0F2E4C";
-  return (
-    <svg viewBox="10 0 200 160" fill="none" className={className} aria-hidden="true">
-      <g fill="#0F2E4C" stroke="#3ECF6B" strokeWidth="3">
-        <circle cx="70" cy="140" r="16" />
-        <circle cx="128" cy="140" r="16" />
-      </g>
-      <g fill="#3ECF6B">
-        <circle cx="70" cy="140" r="6" />
-        <circle cx="128" cy="140" r="6" />
-        <circle cx="112" cy="44" r="6" />
-      </g>
-      <path d="M18 22h30c8 0 12 4 14 10l4 12" stroke={line} strokeWidth="7" strokeLinecap="round" />
-      <path d="M40 55l16-14 14 2 2 14-16 14z" fill="#8FD97A" stroke="#0F2E4C" strokeWidth="2.5" />
-      <circle cx="48" cy="55" r="2.5" fill="#0F2E4C" />
-      <path d="M46 62h120l-14 68c-1 5-5 8-10 8H70c-5 0-9-3-10-8z" stroke="#3ECF6B" strokeWidth="5" strokeLinejoin="round" />
-      <path
-        d="M60 62l10 76M80 62l6 76M100 62l2 76M120 62l-2 76M140 62l-6 76M50 82h102M53 103h101M57 124h93"
-        stroke="#3ECF6B"
-        strokeWidth="2.5"
-        opacity=".8"
-      />
-      <g strokeWidth="7" strokeLinecap="round">
-        <path d="M78 42a34 34 0 0 1 68 0" stroke="#3ECF6B" />
-        <path d="M88 42a24 24 0 0 1 48 0" stroke="#57E08A" />
-        <path d="M98 42a14 14 0 0 1 28 0" stroke="#7FE8A3" />
-      </g>
-      <path
-        d="M100 8l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1zM132 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1zM158 22l2.5 6 6 .7-4.3 4.3 1 6-5.2-2.6-5.2 2.6 1-6-4.3-4.3 6-.7z"
-        fill="#F5B942"
-      />
-      <path d="M168 60l38 22-15 4 9 16-9 5-9-16-12 10z" fill="#0F2E4C" stroke="#E8F5EE" strokeWidth="1.5" />
-    </svg>
-  );
-}
+import { useEffect, useRef, useState } from "react";
+import { marks, morph } from "@/lib/logoMorph";
 
-export default function BrandLogo({ dark, className = "" }: Tone) {
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** The part of a word after its first letter. Slides shut so that only M, D and S are left. */
+function Rest({ open, children }: { open: boolean; children: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap ${className}`}>
-      <BrandMark dark={dark} className="h-11 w-auto" />
-      <span className="leading-none">
-        <span className={`block font-display text-[1.05rem] font-bold ${dark ? "text-white" : "text-brand-dark"}`}>
-          My Digital Setups
-        </span>
-        <span className="block mt-1.5 text-[0.68rem] font-medium text-muted">Websites &amp; E-commerce Solutions</span>
+    <span
+      className={`grid transition-[grid-template-columns] duration-700 ease-[cubic-bezier(.65,0,.2,1)] ${
+        open ? "grid-cols-[1fr]" : "grid-cols-[0fr]"
+      }`}
+    >
+      <span className={`min-w-0 overflow-hidden transition-opacity duration-300 ${open ? "opacity-100 delay-200" : "opacity-0"}`}>
+        {children}
       </span>
     </span>
   );
 }
 
-/** The sister company's logo, shown beside ours. `compact` leaves only the symbol on small screens. */
-export function NablaXLogo({ dark, compact, className = "" }: Tone & { compact?: boolean }) {
-  const gold = dark ? "#D4AF37" : "#A8841A";
+/**
+ * The My Digital Setups logo. `dark` is for dark backgrounds.
+ * `animated` plays the three marks once per visit and shortens the name to MDS while the page is scrolled.
+ */
+export default function BrandLogo({ dark, animated }: { dark?: boolean; animated?: boolean }) {
+  const svg = useRef<SVGSVGElement>(null);
+  const [intro, setIntro] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const open = !intro && !scrolled;
+
+  useEffect(() => {
+    if (!animated) return;
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [animated]);
+
+  useEffect(() => {
+    if (!animated || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      if (sessionStorage.getItem("logo-intro")) return;
+    } catch {
+      return; // storage is blocked, so "once per visit" cannot be kept
+    }
+    const paths = [...svg.current!.querySelectorAll("path")];
+    const stop = new AbortController();
+    const { signal } = stop;
+
+    (async () => {
+      await wait(500);
+      if (signal.aborted) return;
+      sessionStorage.setItem("logo-intro", "1");
+      setIntro(true);
+      await morph(paths, "parcel", "shop", signal);
+      await wait(550);
+      await morph(paths, "shop", "tick", signal);
+      await wait(450);
+      if (signal.aborted) return;
+      setTimeout(() => setIntro(false), 250);
+      await morph(paths, "tick", "parcel", signal);
+    })();
+    return () => stop.abort();
+  }, [animated]);
+
   return (
-    <a
-      href="https://www.nablax.in/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Nabla-X, our sister company (opens in a new tab)"
-      className={`inline-flex items-center gap-2 text-[1.05rem] whitespace-nowrap ${dark ? "text-white" : "text-brand-dark"} ${className}`}
-    >
-      <svg viewBox="0 0 32 24" className="h-[1.15rem] w-auto" fill="none" stroke={gold} aria-hidden="true">
-        <path d="M2 3h16l-8 18z" strokeWidth="2.4" />
-        <path d="M23 2l7 8M30 2l-7 8" strokeWidth="1.5" />
+    <span role="img" aria-label="My Digital Setups, a Nabla-X company" className="inline-flex items-center gap-2.5 whitespace-nowrap">
+      <svg
+        ref={svg}
+        viewBox="0 0 100 100"
+        className={`w-10 h-10 shrink-0 ${dark ? "text-white" : "text-brand-dark"}`}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        {marks.parcel.map(([d, width], i) => (
+          <path key={i} d={d} strokeWidth={width} className={i < 4 ? "fill-current stroke-current" : "fill-brand-green stroke-brand-green"} />
+        ))}
       </svg>
-      <span className={compact ? "hidden sm:inline" : ""}>
-        Nabla-<span className="font-semibold" style={{ color: dark ? gold : "#80640F" }}>X</span>
+      <span aria-hidden="true">
+        <span className={`flex font-display text-[1.15rem] leading-6 font-bold ${dark ? "text-white" : "text-brand-dark"}`}>
+          M<Rest open={open}>{"y\u00a0"}</Rest>D<Rest open={open}>{"igital\u00a0"}</Rest>S<Rest open={open}>etups</Rest>
+        </span>
+        <span
+          className={`block w-0 text-xs leading-4 font-medium text-muted transition-[height,opacity] duration-300 ${
+            open ? "h-4 opacity-100 delay-300" : "h-0 opacity-0"
+          }`}
+        >
+          A Nabla-<span className={`font-bold ${dark ? "text-[#D4AF37]" : "text-[#80640F]"}`}>X</span> Company
+        </span>
       </span>
-    </a>
+    </span>
   );
 }
