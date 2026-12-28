@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
-import BrandLogo, { NablaXLogo } from "@/components/BrandLogo";
+import BrandLogo from "@/components/BrandLogo";
 import { platformGroups } from "@/lib/platforms";
 import { serviceGroups } from "@/lib/services";
 
@@ -45,15 +45,11 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-[60] bg-white border-b border-line">
       <nav aria-label="Main" className="relative max-w-7xl mx-auto h-[4.5rem] flex items-center justify-between gap-4 px-4 sm:px-6">
-        <div className="flex items-center gap-3 sm:gap-4">
-          <Link href="/" aria-label="My Digital Setups home">
-            <BrandLogo />
-          </Link>
-          <span className="h-8 w-px bg-line" aria-hidden="true" />
-          <NablaXLogo compact />
-        </div>
+        <Link href="/" aria-label="My Digital Setups home">
+          <BrandLogo animated />
+        </Link>
 
-        <div className="hidden min-[1120px]:flex items-center gap-4 xl:gap-7 text-sm font-medium whitespace-nowrap">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-7 text-sm font-medium whitespace-nowrap">
           {navLinks.map((link) =>
             link.groups ? (
               <div
@@ -120,7 +116,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="min-[1120px]:hidden grid place-items-center w-11 h-11 -mr-2"
+          className="lg:hidden grid place-items-center w-11 h-11 -mr-2"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -130,7 +126,7 @@ export default function Navbar() {
       </nav>
 
       {mobileOpen && (
-        <div className="min-[1120px]:hidden h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-white px-6 pb-10">
+        <div className="lg:hidden h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-white px-6 pb-10">
           <div className="divide-y divide-line">
             {navLinks.map((link) =>
               link.groups ? (

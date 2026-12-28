@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Facebook, Instagram } from "lucide-react";
-import BrandLogo, { NablaXLogo } from "@/components/BrandLogo";
+import BrandLogo from "@/components/BrandLogo";
 import { platformGroups } from "@/lib/platforms";
 import { serviceGroups } from "@/lib/services";
 
@@ -32,11 +32,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-6 pt-14 pb-10">
         <div className="flex flex-col lg:flex-row lg:justify-between gap-8 pb-10 border-b border-line">
           <div>
-            <div className="flex items-center gap-3 sm:gap-4">
-              <BrandLogo dark />
-              <span className="h-8 w-px bg-line" aria-hidden="true" />
-              <NablaXLogo dark compact />
-            </div>
+            <BrandLogo dark />
             <div className="mt-6 flex gap-3">
               {social.map(({ name, href, Icon }) => (
                 <a
@@ -89,8 +85,8 @@ export default function Footer() {
         </div>
 
         <p className="text-sm text-muted border-t border-line pt-6">
-          © {new Date().getFullYear()} My Digital Setups. All rights reserved. Sister company of{" "}
-          <a href="https://www.nablax.in/" className="text-accent hover:underline">Nabla-X</a>.
+          © {new Date().getFullYear()} My Digital Setups. All rights reserved. A{" "}
+          <a href="https://www.nablax.in/" className="text-accent hover:underline">Nabla-X</a> company.
         </p>
       </div>
     </footer>
