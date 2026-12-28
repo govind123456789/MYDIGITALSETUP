@@ -31,11 +31,11 @@ export default function StatCounter({ value, suffix = "", label }: StatCounterPr
       transition={{ duration: 0.5 }}
       className="text-center"
     >
-      <span ref={ref} className="font-display text-4xl md:text-5xl font-bold text-brand-dark">
+      <span ref={ref} className="font-display text-4xl md:text-5xl font-bold text-ink">
         {display}
         {suffix}
       </span>
-      <p className="text-gray-500 mt-2">{label}</p>
+      <p className="text-muted mt-2">{label}</p>
     </motion.div>
   );
 }

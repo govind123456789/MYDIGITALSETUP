@@ -414,16 +414,13 @@ Settlement: ${inr(calc.netSettlement)}`;
   )}`;
 
   return (
-    <section className="py-24 px-6 bg-white">
+    <section className="py-24 px-6 bg-page">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-2 bg-brand-gold/10 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-            <Calculator size={14} /> Profit Calculator
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark mb-3">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
             Estimate your <span className="text-gradient-gold">marketplace profit</span>
           </h2>
-          <p className="text-gray-500 text-sm">
+          <p className="text-muted text-sm">
             Premium P&amp;L Analytics Model — pick your marketplace &amp; category to auto-fill industry-average fees.
           </p>
         </div>
@@ -561,7 +558,7 @@ Settlement: ${inr(calc.netSettlement)}`;
             </div>
             <div className="sw-breakeven-result-cyber">
               Required Selling Price:{" "}
-              <span style={{ color: calc.requiredSP === null ? "#ef4444" : "#38bdf8" }}>
+              <span style={{ color: calc.requiredSP === null ? "#ef4444" : "#d4af37" }}>
                 {calc.requiredSP === null ? "Not achievable with current fees" : inr(calc.requiredSP)}
               </span>
             </div>
@@ -661,19 +658,19 @@ Settlement: ${inr(calc.netSettlement)}`;
           max-width: 600px;
           margin: 30px auto 0;
           padding: 30px;
-          background: #0d0e12;
-          border: 1px solid #1f2430;
+          background: #0c1f19;
+          border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 20px;
           box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-          color: #e2e8f0;
+          font-family: inherit;
+          color: #e5e6e8;
           position: relative;
           overflow: hidden;
         }
         .sw-calc-header-cyber {
           text-align: center;
           margin-bottom: 25px;
-          border-bottom: 1px solid #1f2430;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
           padding-bottom: 20px;
           position: relative;
         }
@@ -682,41 +679,39 @@ Settlement: ${inr(calc.netSettlement)}`;
           font-size: 24px;
           color: #ffffff;
           font-weight: 700;
-          text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
         }
         .sw-calc-header-cyber p {
           margin: 5px 0 0;
           font-size: 11px;
-          color: #38bdf8;
+          color: #d4af37;
           text-transform: uppercase;
           letter-spacing: 2px;
-          text-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
         }
         .sw-copy-btn-cyber {
           position: absolute;
           right: 0;
           top: 0;
-          background: #0ea5e9;
-          color: #fff;
+          background: #d4af37;
+          color: #081712;
           border: none;
           padding: 7px 14px;
           font-size: 12px;
           font-weight: 600;
           border-radius: 8px;
           cursor: pointer;
-          box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+          box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
           transition: all 0.3s ease;
         }
         .sw-copy-btn-cyber:hover {
-          background: #38bdf8;
+          background: #e0bd4a;
           transform: translateY(-2px);
-          box-shadow: 0 0 25px rgba(56, 189, 248, 0.7);
+          box-shadow: 0 0 25px rgba(212, 175, 55, 0.7);
         }
         .sw-calc-section-cyber { margin-bottom: 25px; }
         .sw-section-title-cyber {
           font-size: 13px;
           font-weight: 700;
-          color: #64748b;
+          color: #a9bab1;
           text-transform: uppercase;
           margin-bottom: 15px;
           letter-spacing: 1px;
@@ -741,16 +736,16 @@ Settlement: ${inr(calc.netSettlement)}`;
           font-size: 12px;
           font-weight: 600;
           margin-bottom: 6px;
-          color: #94a3b8;
+          color: #a9bab1;
         }
         .sw-input-field-cyber input,
         .sw-input-field-cyber select {
           width: 100%;
           padding: 11px 14px;
-          border: 1px solid #334155;
+          border: 1px solid rgba(255, 255, 255, 0.2);
           border-radius: 10px;
           font-size: 15px;
-          background: #111319;
+          background: #081712;
           color: #ffffff;
           box-sizing: border-box;
           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -762,15 +757,15 @@ Settlement: ${inr(calc.netSettlement)}`;
         }
         .sw-input-field-cyber input:focus,
         .sw-input-field-cyber select:focus {
-          border-color: #38bdf8;
+          border-color: #d4af37;
           outline: none;
-          background: #161922;
+          background: #0f261f;
           transform: translateY(-2px);
-          box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25), 0 0 10px rgba(56, 189, 248, 0.2);
+          box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25), 0 0 10px rgba(212, 175, 55, 0.2);
         }
         .sw-preset-note-cyber {
           font-size: 11px;
-          color: #64748b;
+          color: #a9bab1;
           margin-top: -4px;
           font-style: italic;
         }
@@ -801,7 +796,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           position: absolute;
           cursor: pointer;
           top: 0; left: 0; right: 0; bottom: 0;
-          background-color: #334155;
+          background-color: rgba(255, 255, 255, 0.2);
           transition: 0.3s;
           border-radius: 20px;
         }
@@ -835,44 +830,43 @@ Settlement: ${inr(calc.netSettlement)}`;
           box-sizing: border-box;
           vertical-align: top;
           transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-          background: #111319;
-          border: 1px solid #1f2430;
+          background: #081712;
+          border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .sw-result-card-cyber:hover { transform: translateY(-8px) scale(1.03); }
         .total-fees-cyber { border-color: #eab308; box-shadow: 0 5px 15px rgba(234, 179, 8, 0.05); }
         .total-fees-cyber:hover { box-shadow: 0 10px 30px rgba(234, 179, 8, 0.25), 0 0 15px rgba(234, 179, 8, 0.2); }
-        .settlement-cyber { border-color: #3b82f6; box-shadow: 0 5px 15px rgba(59, 130, 246, 0.05); }
-        .settlement-cyber:hover { box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3), 0 0 15px rgba(59, 130, 246, 0.2); }
+        .settlement-cyber { border-color: #6e92b3; box-shadow: 0 5px 15px rgba(110, 146, 179, 0.05); }
+        .settlement-cyber:hover { box-shadow: 0 10px 30px rgba(110, 146, 179, 0.3), 0 0 15px rgba(110, 146, 179, 0.2); }
         .positive-profit-cyber { border-color: #10b981; box-shadow: 0 5px 15px rgba(16, 185, 129, 0.05); }
         .positive-profit-cyber:hover { box-shadow: 0 10px 35px rgba(16, 185, 129, 0.35), 0 0 20px rgba(16, 185, 129, 0.25); }
         .negative-loss-cyber { border-color: #ef4444; box-shadow: 0 5px 15px rgba(239, 68, 68, 0.05); }
         .negative-loss-cyber:hover { box-shadow: 0 10px 35px rgba(239, 68, 68, 0.4), 0 0 20px rgba(239, 68, 68, 0.3); }
-        .res-title-cyber { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; color: #94a3b8; }
+        .res-title-cyber { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; color: #a9bab1; }
         .res-value-cyber { display: block; font-size: 21px; font-weight: 800; margin-bottom: 5px; color: #ffffff; }
-        .res-sub-cyber { display: block; font-size: 11px; font-weight: 500; color: #64748b; }
+        .res-sub-cyber { display: block; font-size: 11px; font-weight: 500; color: #a9bab1; }
         .sw-breakdown-sheet-cyber {
           margin-top: 30px;
-          background: #111319;
+          background: #081712;
           border-radius: 12px;
           padding: 18px;
-          border: 1px solid #1f2430;
+          border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .sw-breakdown-row-cyber {
           display: flex;
           justify-content: space-between;
           font-size: 13.5px;
           padding: 10px 0;
-          color: #94a3b8;
-          border-bottom: 1px dashed #1f2430;
+          color: #a9bab1;
+          border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
         }
         .sw-breakdown-row-cyber:last-child { border-bottom: none; }
         .highlight-row-cyber {
           font-weight: 700;
-          color: #38bdf8;
-          border-bottom: 1px solid #334155;
+          color: #d4af37;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
           padding-bottom: 12px;
           margin-bottom: 6px;
-          text-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
         }
         .sw-cta-banner-cyber {
           margin-top: 22px;
@@ -888,7 +882,7 @@ Settlement: ${inr(calc.netSettlement)}`;
         }
         .sw-cta-banner-cyber span { font-size: 13px; color: #fca5a5; font-weight: 600; }
         .sw-cta-btn-cyber {
-          background: #ef4444;
+          background: #dc2626;
           color: #fff !important;
           text-decoration: none;
           font-size: 13px;
@@ -912,7 +906,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           margin-top: 8px;
           padding: 13px;
           background: #10b981;
-          color: #fff;
+          color: #081712;
           border: none;
           border-radius: 10px;
           font-size: 14px;
@@ -927,53 +921,53 @@ Settlement: ${inr(calc.netSettlement)}`;
           margin-top: 10px;
           padding: 13px;
           background: transparent;
-          color: #38bdf8;
-          border: 1px solid #38bdf8;
+          color: #d4af37;
+          border: 1px solid #d4af37;
           border-radius: 10px;
           font-size: 14px;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.3s ease;
         }
-        .sw-share-btn-cyber:hover { background: rgba(56, 189, 248, 0.1); transform: translateY(-2px); }
-        .sw-lead-disclaimer-cyber { font-size: 11px; color: #64748b; margin-top: 8px; text-align: center; }
+        .sw-share-btn-cyber:hover { background: rgba(212, 175, 55, 0.1); transform: translateY(-2px); }
+        .sw-lead-disclaimer-cyber { font-size: 11px; color: #a9bab1; margin-top: 8px; text-align: center; }
         .sw-reverse-box-cyber {
-          background: rgba(56, 189, 248, 0.05);
-          border: 1px solid rgba(56, 189, 248, 0.25);
+          background: rgba(212, 175, 55, 0.05);
+          border: 1px solid rgba(212, 175, 55, 0.25);
           border-radius: 14px;
           padding: 18px;
         }
         .sw-breakeven-btn-cyber {
           width: 100%;
           padding: 11px;
-          background: #0ea5e9;
-          color: #fff;
+          background: #d4af37;
+          color: #081712;
           border: none;
           border-radius: 10px;
           font-size: 13px;
           font-weight: 700;
           cursor: pointer;
-          box-shadow: 0 0 12px rgba(14, 165, 233, 0.4);
+          box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
           transition: all 0.3s ease;
         }
-        .sw-breakeven-btn-cyber:hover { background: #38bdf8; transform: translateY(-2px); }
+        .sw-breakeven-btn-cyber:hover { background: #e0bd4a; transform: translateY(-2px); }
         .sw-breakeven-result-cyber {
           margin-top: 14px;
           text-align: center;
           font-size: 15px;
           font-weight: 700;
-          color: #94a3b8;
+          color: #a9bab1;
         }
-        .sw-breakeven-result-cyber span { font-size: 19px; text-shadow: 0 0 8px rgba(56, 189, 248, 0.3); }
+        .sw-breakeven-result-cyber span { font-size: 19px; text-shadow: 0 0 8px rgba(212, 175, 55, 0.3); }
         .sw-calc-note-cyber {
           margin-top: 25px;
           padding: 14px;
           font-size: 12px;
           line-height: 1.6;
-          color: #64748b;
-          background: #111319;
+          color: #a9bab1;
+          background: #081712;
           border-radius: 10px;
-          border-left: 4px solid #334155;
+          border-left: 4px solid rgba(255, 255, 255, 0.2);
         }
         @media (max-width: 500px) {
           .sw-input-field-cyber { display: block; width: 100%; padding: 0 !important; margin-bottom: 12px; }

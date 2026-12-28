@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { detailedServices } from "@/lib/services";
 
 const siteUrl = "https://mydigitalsetups.in";
 
@@ -31,7 +32,7 @@ const staticRoutes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return staticRoutes.map((route) => ({
+  return [...staticRoutes, ...detailedServices.map((s) => s.href)].map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: route === "" ? "weekly" : "monthly",

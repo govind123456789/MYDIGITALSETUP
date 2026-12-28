@@ -9,9 +9,9 @@ const platforms = ["Amazon", "Flipkart", "Meesho", "Myntra", "Quick commerce", "
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919828160900";
 
 const optionClass =
-  "w-full text-left border border-gray-200 rounded-xl px-5 py-4 text-brand-dark font-medium hover:border-brand-gold hover:bg-brand-gold/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-dark transition-colors";
+  "w-full text-left border border-line rounded-xl px-5 py-4 text-ink font-medium hover:border-brand-gold hover:bg-brand-gold/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-dark transition-colors";
 const inputClass =
-  "w-full border border-gray-300 rounded-xl px-4 py-3 text-brand-dark focus:outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
+  "w-full border border-line rounded-xl px-4 py-3 text-ink focus:outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
 
 export default function HealthScorePage() {
   const [platform, setPlatform] = useState("");
@@ -103,11 +103,11 @@ export default function HealthScorePage() {
       <section className="px-4 sm:px-6 pb-12 -mt-14">
         <div
           ref={cardRef}
-          className="max-w-2xl mx-auto bg-white border border-gray-100 rounded-2xl shadow-xl p-6 sm:p-10 scroll-mt-24"
+          className="max-w-2xl mx-auto bg-card border border-line rounded-2xl shadow-xl p-6 sm:p-10 scroll-mt-24"
         >
           {!done && (
             <>
-              <div className="flex items-center justify-between text-sm text-gray-600 mb-3 min-h-6">
+              <div className="flex items-center justify-between text-sm text-muted mb-3 min-h-6">
                 {step > 0 ? (
                   <button
                     type="button"
@@ -121,7 +121,7 @@ export default function HealthScorePage() {
                 )}
                 <span>{step === 0 ? "Let's start" : `Question ${step} of ${questions.length}`}</span>
               </div>
-              <div className="h-1.5 rounded-full bg-gray-100 mb-8" aria-hidden="true">
+              <div className="h-1.5 rounded-full bg-wash mb-8" aria-hidden="true">
                 <div
                   className="h-full rounded-full bg-brand-gold transition-[width] duration-300"
                   style={{ width: `${(answers.length / questions.length) * 100}%` }}
@@ -131,12 +131,12 @@ export default function HealthScorePage() {
               <h2
                 ref={headingRef}
                 tabIndex={-1}
-                className="font-display text-xl sm:text-2xl font-bold text-brand-dark focus:outline-none"
+                className="font-display text-xl sm:text-2xl font-bold text-ink focus:outline-none"
               >
                 {step === 0 ? "Where do you sell the most?" : question.text}
               </h2>
               {step > 0 && question.hint && (
-                <p className="text-sm text-gray-600 mt-2">{question.hint}</p>
+                <p className="text-sm text-muted mt-2">{question.hint}</p>
               )}
 
               {step === 0 ? (
@@ -170,13 +170,13 @@ export default function HealthScorePage() {
                 <h2
                   ref={headingRef}
                   tabIndex={-1}
-                  className="font-display text-xl font-bold text-brand-dark focus:outline-none"
+                  className="font-display text-xl font-bold text-ink focus:outline-none"
                 >
                   Your {platform === "Other" ? "store" : platform} health score
                 </h2>
-                <p className="font-display font-bold text-brand-dark mt-3">
+                <p className="font-display font-bold text-ink mt-3">
                   <span className="text-7xl">{result.score}</span>
-                  <span className="text-2xl text-gray-500">/100</span>
+                  <span className="text-2xl text-muted">/100</span>
                 </p>
                 <p
                   className={`inline-block mt-3 px-4 py-1.5 rounded-full text-sm font-semibold ${
@@ -194,21 +194,21 @@ export default function HealthScorePage() {
               <dl className="mt-8 space-y-3">
                 {result.areas.map((a) => (
                   <div key={a.name} className="flex items-center gap-4 text-sm">
-                    <dt className="w-24 shrink-0 text-gray-700">{a.name}</dt>
+                    <dt className="w-24 shrink-0 text-ink">{a.name}</dt>
                     <dd className="flex-1 flex items-center gap-3">
-                      <span className="flex-1 h-2 rounded-full bg-gray-100" aria-hidden="true">
+                      <span className="flex-1 h-2 rounded-full bg-wash" aria-hidden="true">
                         <span
                           className="block h-full rounded-full bg-brand-gold"
                           style={{ width: `${a.percent}%` }}
                         />
                       </span>
-                      <span className="w-10 text-right font-semibold text-brand-dark">{a.percent}%</span>
+                      <span className="w-10 text-right font-semibold text-ink">{a.percent}%</span>
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              <h3 className="font-display text-lg font-bold text-brand-dark mt-10 mb-4">
+              <h3 className="font-display text-lg font-bold text-ink mt-10 mb-4">
                 {result.fixes.length === 0
                   ? "Nothing urgent to fix"
                   : status === "sent"
@@ -218,7 +218,7 @@ export default function HealthScorePage() {
                   : "Fix these first"}
               </h3>
               {result.fixes.length === 0 && (
-                <p className="text-gray-600">
+                <p className="text-muted">
                   You gave the best answer to every question. The next step is growth: more
                   marketplaces, better ads and new products.
                 </p>
@@ -230,12 +230,12 @@ export default function HealthScorePage() {
                       {i + 1}
                     </span>
                     <div>
-                      <p className="font-semibold text-brand-dark">{f.fixTitle}</p>
-                      <p className="text-sm text-gray-600 mt-1">{f.fix}</p>
+                      <p className="font-semibold text-ink">{f.fixTitle}</p>
+                      <p className="text-sm text-muted mt-1">{f.fix}</p>
                       {(f.id === "licence" || f.id === "labels") && (
                         <Link
                           href="/services/compliance"
-                          className="inline-block mt-1 text-sm font-semibold text-brand-dark underline decoration-brand-gold underline-offset-4"
+                          className="inline-block mt-1 text-sm font-semibold text-ink underline decoration-brand-gold underline-offset-4"
                         >
                           See how we can help
                         </Link>
@@ -245,26 +245,26 @@ export default function HealthScorePage() {
                 ))}
               </ol>
 
-              <div className="mt-10 bg-gray-50 border border-gray-100 rounded-2xl p-6">
+              <div className="mt-10 bg-wash border border-line rounded-2xl p-6">
                 {status === "sent" ? (
-                  <p role="status" className="flex gap-3 text-brand-dark">
+                  <p role="status" className="flex gap-3 text-ink">
                     <CheckCircle2 size={22} className="text-green-600 shrink-0" />
                     <span>Thank you. We have your score and will contact you about your next steps.</span>
                   </p>
                 ) : (
                   <form onSubmit={handleSubmit}>
-                    <h3 className="font-display text-lg font-bold text-brand-dark">
+                    <h3 className="font-display text-lg font-bold text-ink">
                       {hiddenCount > 0
                         ? `See ${hiddenCount} more ${hiddenCount === 1 ? "fix" : "fixes"}`
                         : "Talk through your score"}
                     </h3>
-                    <p className="text-sm text-gray-600 mt-1 mb-5">
+                    <p className="text-sm text-muted mt-1 mb-5">
                       {hiddenCount > 0
                         ? "Your full list opens here straight away, and our team will call or WhatsApp you to help."
                         : "Leave your number and our team will call or WhatsApp you."}
                     </p>
                     <div className="space-y-4">
-                      <label className="block text-sm font-medium text-gray-700">
+                      <label className="block text-sm font-medium text-ink">
                         Name
                         <input
                           className={`${inputClass} mt-1`}
@@ -276,7 +276,7 @@ export default function HealthScorePage() {
                           onChange={(e) => setForm({ ...form, name: e.target.value })}
                         />
                       </label>
-                      <label className="block text-sm font-medium text-gray-700">
+                      <label className="block text-sm font-medium text-ink">
                         Phone or WhatsApp number
                         <input
                           className={`${inputClass} mt-1`}
@@ -289,7 +289,7 @@ export default function HealthScorePage() {
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         />
                       </label>
-                      <label className="block text-sm font-medium text-gray-700">
+                      <label className="block text-sm font-medium text-ink">
                         Store name (optional)
                         <input
                           className={`${inputClass} mt-1`}
@@ -317,7 +317,7 @@ export default function HealthScorePage() {
                         ? "Show my full list"
                         : "Request a call"}
                     </button>
-                    <p className="text-xs text-gray-600 mt-3">
+                    <p className="text-xs text-muted mt-3">
                       We use your number and answers only to contact you about your store. See our{" "}
                       <Link href="/privacy-policy" className="underline">
                         Privacy Policy
@@ -333,13 +333,13 @@ export default function HealthScorePage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 border border-gray-300 text-brand-dark px-5 py-3 rounded-xl font-semibold hover:border-brand-dark"
+                  className="inline-flex items-center justify-center gap-2 border border-line text-ink px-5 py-3 rounded-xl font-semibold hover:border-brand-dark"
                 >
                   <MessageCircle size={18} className="text-green-600" /> Send on WhatsApp
                 </a>
                 <a
                   href="tel:+919828160900"
-                  className="inline-flex items-center justify-center gap-2 border border-gray-300 text-brand-dark px-5 py-3 rounded-xl font-semibold hover:border-brand-dark"
+                  className="inline-flex items-center justify-center gap-2 border border-line text-ink px-5 py-3 rounded-xl font-semibold hover:border-brand-dark"
                 >
                   <Phone size={18} /> Call us
                 </a>
@@ -347,14 +347,14 @@ export default function HealthScorePage() {
               <button
                 type="button"
                 onClick={restart}
-                className="mt-6 mx-auto flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-brand-dark"
+                className="mt-6 mx-auto flex items-center gap-2 text-sm font-medium text-muted hover:text-brand-dark"
               >
                 <RotateCcw size={15} /> Start again
               </button>
             </>
           )}
         </div>
-        <p className="max-w-2xl mx-auto text-xs text-gray-600 text-center mt-5">
+        <p className="max-w-2xl mx-auto text-xs text-muted text-center mt-5">
           This score is a guide based only on your answers. It is not legal or tax advice, and it is
           not linked to any marketplace&apos;s own account rating.
         </p>

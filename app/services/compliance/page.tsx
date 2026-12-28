@@ -98,30 +98,30 @@ export default function CompliancePage() {
         </p>
         <a
           href="#check"
-          className="inline-block bg-white text-brand-dark px-7 py-3.5 rounded-full font-semibold hover:bg-brand-goldLight transition-colors"
+          className="inline-block bg-white text-ink px-7 py-3.5 rounded-full font-semibold hover:bg-brand-goldLight transition-colors"
         >
           See what I need
         </a>
       </section>
 
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-6 bg-page">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark text-center mb-12">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink text-center mb-12">
             What we help with
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {services.map((s) => (
-              <div key={s.name} className="border border-gray-100 rounded-2xl shadow-sm p-6 sm:p-8">
+              <div key={s.name} className="border border-line rounded-2xl shadow-sm p-6 sm:p-8">
                 <div className="flex items-center gap-4 mb-5">
                   <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-gold/10 flex items-center justify-center">
-                    <s.icon size={20} className="text-brand-gold" />
+                    <s.icon size={20} className="text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl font-bold text-brand-dark">{s.name}</h3>
-                    <p className="text-sm text-gray-600">{s.forWho}</p>
+                    <h3 className="font-display text-xl font-bold text-ink">{s.name}</h3>
+                    <p className="text-sm text-muted">{s.forWho}</p>
                   </div>
                 </div>
-                <ul className="list-disc pl-5 space-y-2 text-gray-700 marker:text-brand-gold">
+                <ul className="list-disc pl-5 space-y-2 text-ink marker:text-accent">
                   {s.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
@@ -132,13 +132,13 @@ export default function CompliancePage() {
         </div>
       </section>
 
-      <section id="check" className="py-20 px-4 sm:px-6 bg-gray-50 scroll-mt-16">
+      <section id="check" className="py-20 px-4 sm:px-6 bg-wash scroll-mt-16">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark mb-3">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
               What might your products need?
             </h2>
-            <p className="text-gray-600 max-w-xl mx-auto">
+            <p className="text-muted max-w-xl mx-auto">
               Tick what applies to you. This is a starting list, not a final answer.
             </p>
           </div>
@@ -146,9 +146,9 @@ export default function CompliancePage() {
         </div>
       </section>
 
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-6 bg-page">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark text-center mb-12">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink text-center mb-12">
             How it works
           </h2>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -157,28 +157,28 @@ export default function CompliancePage() {
                 <span className="w-9 h-9 rounded-full bg-brand-dark text-white font-semibold flex items-center justify-center mb-4">
                   {i + 1}
                 </span>
-                <h3 className="font-display font-bold text-brand-dark mb-1">{s.title}</h3>
-                <p className="text-sm text-gray-600">{s.desc}</p>
+                <h3 className="font-display font-bold text-ink mb-1">{s.title}</h3>
+                <p className="text-sm text-muted">{s.desc}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="pt-20 pb-4 px-6 bg-gray-50">
+      <section className="pt-20 pb-4 px-6 bg-wash">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark text-center mb-10">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink text-center mb-10">
             Common questions
           </h2>
           <div className="space-y-3">
             {faqs.map((f) => (
-              <details key={f.q} className="bg-white border border-gray-100 rounded-xl px-5 py-4">
-                <summary className="font-semibold text-brand-dark cursor-pointer">{f.q}</summary>
-                <p className="text-gray-600 mt-3">{f.a}</p>
+              <details key={f.q} className="bg-card border border-line rounded-xl px-5 py-4">
+                <summary className="font-semibold text-ink cursor-pointer">{f.q}</summary>
+                <p className="text-muted mt-3">{f.a}</p>
               </details>
             ))}
           </div>
-          <p className="text-xs text-gray-600 text-center mt-10 pb-12">
+          <p className="text-xs text-muted text-center mt-10 pb-12">
             My Digital Setups is a private agency and is not part of FSSAI, BIS, CPCB or any government
             body. Rules change, so we confirm the current position for your products before filing.
           </p>

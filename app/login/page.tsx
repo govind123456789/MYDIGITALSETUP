@@ -47,9 +47,9 @@ export default function LoginPage() {
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md bg-white/[0.03] border border-white/10 rounded-2xl p-8 backdrop-blur-sm"
       >
-        <span className="text-brand-gold text-xs uppercase tracking-widest">Welcome back</span>
+        <span className="text-accent text-xs uppercase tracking-widest">Welcome back</span>
         <h1 className="font-display text-2xl font-semibold mt-2 mb-2">Log in to your account</h1>
-        <p className="text-gray-400 text-sm mb-6">
+        <p className="text-muted text-sm mb-6">
           Access your dashboard and track your service requests.
         </p>
 
@@ -83,7 +83,7 @@ export default function LoginPage() {
 
         <div className="my-5 flex items-center gap-3">
           <div className="h-px flex-1 bg-white/10" />
-          <span className="text-xs text-gray-500">OR</span>
+          <span className="text-xs text-muted">OR</span>
           <div className="h-px flex-1 bg-white/10" />
         </div>
 
@@ -94,14 +94,14 @@ export default function LoginPage() {
           Continue with Google
         </button>
 
-        <p className="text-sm text-gray-400 mt-6 text-center">
+        <p className="text-sm text-muted mt-6 text-center">
           Don't have an account?{" "}
-          <Link href="/signup" className="text-brand-gold hover:underline">
+          <Link href="/signup" className="text-accent hover:underline">
             Create one
           </Link>
         </p>
-        <p className="text-sm text-gray-400 mt-2 text-center">
-          <Link href="/forgot-password" className="text-brand-gold hover:underline">
+        <p className="text-sm text-muted mt-2 text-center">
+          <Link href="/forgot-password" className="text-accent hover:underline">
             Forgot password?
           </Link>
         </p>

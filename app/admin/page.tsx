@@ -36,13 +36,13 @@ export default async function AdminDashboard() {
   return (
     <section className="min-h-screen px-6 pt-28 pb-12 max-w-6xl mx-auto">
       <h1 className="text-3xl font-bold mb-2">Admin Dashboard</h1>
-      <p className="text-gray-400 mb-8">Overview of signups and leads</p>
+      <p className="text-muted mb-8">Overview of signups and leads</p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         {cards.map((c) => (
           <div key={c.label} className="bg-white/5 border border-white/10 rounded-2xl p-6">
-            <p className="text-gray-400 text-sm mb-2">{c.label}</p>
-            <p className="text-3xl font-bold text-brand-gold">{c.value}</p>
+            <p className="text-muted text-sm mb-2">{c.label}</p>
+            <p className="text-3xl font-bold text-accent">{c.value}</p>
           </div>
         ))}
       </div>

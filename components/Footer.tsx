@@ -1,64 +1,71 @@
 import Link from "next/link";
-import Image from "next/image";
+import BrandLogo from "@/components/BrandLogo";
+import { platformGroups } from "@/lib/platforms";
+import { serviceGroups } from "@/lib/services";
+
+const columns = [
+  ...serviceGroups.map((g) => ({ title: g.title, links: g.services.map((s) => ({ name: s.name, href: s.href })) })),
+  { title: "Where to sell", links: platformGroups.flatMap((g) => g.items) },
+  {
+    title: "Company",
+    links: [
+      { name: "About us", href: "/about" },
+      { name: "Pricing", href: "/pricing" },
+      { name: "Free Seller Health Score", href: "/health-score" },
+      { name: "Contact", href: "/contact-us" },
+      { name: "Terms & Conditions", href: "/terms-condition" },
+      { name: "Refund & Return Policy", href: "/refund-and-return-policy" },
+      { name: "Privacy Policy", href: "/privacy-policy" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-darker border-t border-white/10 mt-20">
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
-        <div>
-          <Image
-            src="/images/logo-dark-bg.svg"
-            alt="My Digital Setups"
-            width={160}
-            height={40}
-            className="h-10 w-auto object-contain mb-3"
-          />
-          <p className="text-sm text-gray-400 mb-1">📍 Shyam Plaza, Baghpat Road, Meerut, U.P. – 250002</p>
-          <p className="text-sm text-gray-400 mb-1">📞 +91-7078588977</p>
-          <p className="text-sm text-gray-400 mb-1">📍 Falna (Pali), Rajasthan – 306116</p>
-          <p className="text-sm text-gray-400 mb-1">📞 +91-9828160900</p>
-          <p className="text-sm text-gray-400">✉️ mydigitalsetups@gmail.com</p>
+    <footer className="bg-brand-darker text-ink">
+      <div className="max-w-6xl mx-auto px-6 pt-14 pb-10">
+        <div className="flex flex-col lg:flex-row lg:justify-between gap-8 pb-10 border-b border-line">
+          <BrandLogo className="self-start" />
+          <address className="not-italic text-sm text-muted grid sm:grid-cols-3 gap-6">
+            <p>
+              Shyam Plaza, Baghpat Road
+              <br />
+              Meerut, U.P. 250002
+              <br />
+              <a href="tel:+917078588977" className="text-white hover:underline">+91 70785 88977</a>
+            </p>
+            <p>
+              Falna (Pali)
+              <br />
+              Rajasthan 306116
+              <br />
+              <a href="tel:+919828160900" className="text-white hover:underline">+91 98281 60900</a>
+            </p>
+            <p>
+              <a href="mailto:mydigitalsetups@gmail.com" className="text-white hover:underline">mydigitalsetups@gmail.com</a>
+            </p>
+          </address>
         </div>
 
-        <div>
-          <h4 className="font-semibold mb-3 text-white">Sell on Marketplace</h4>
-          <ul className="space-y-2 text-sm text-gray-400">
-            <li><Link href="/services/amazon-india">Amazon India</Link></li>
-            <li><Link href="/services/flipkart">Flipkart</Link></li>
-            <li><Link href="/services/meesho">Meesho</Link></li>
-            <li><Link href="/services/myntra">Myntra</Link></li>
-            <li><Link href="/services/nykaa">Nykaa</Link></li>
-          </ul>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-10 py-10">
+          {columns.map((c) => (
+            <div key={c.title}>
+              <h2 className="font-display font-semibold mb-3">{c.title}</h2>
+              <ul className="space-y-2 text-sm text-muted">
+                {c.links.map((l) => (
+                  <li key={l.name}>
+                    <Link href={l.href} className="hover:text-white hover:underline">{l.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div>
-          <h4 className="font-semibold mb-3 text-white">Quick Commerce</h4>
-          <ul className="space-y-2 text-sm text-gray-400">
-            <li><Link href="/services/blinkit">Blinkit</Link></li>
-            <li><Link href="/services/zepto">Zepto</Link></li>
-            <li><Link href="/services/swiggy">Swiggy Instamart</Link></li>
-            <li><Link href="/services/bigbasket">Big Basket</Link></li>
-          </ul>
-          <h4 className="font-semibold mt-6 mb-3 text-white">More for Sellers</h4>
-          <ul className="space-y-2 text-sm text-gray-400">
-            <li><Link href="/services/compliance">FSSAI, BIS, EPR &amp; Labels</Link></li>
-            <li><Link href="/health-score">Free Seller Health Score</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="font-semibold mb-3 text-white">Legal</h4>
-          <ul className="space-y-2 text-sm text-gray-400">
-            <li><Link href="/about">About Us</Link></li>
-            <li><Link href="/terms-condition">Terms &amp; Conditions</Link></li>
-            <li><Link href="/refund-and-return-policy">Refund &amp; Return Policy</Link></li>
-            <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="text-center text-xs text-gray-500 py-6 border-t border-white/5">
-        © {new Date().getFullYear()} My Digital Setups. All Rights Reserved.
+        <p className="text-sm text-muted border-t border-line pt-6">
+          © {new Date().getFullYear()} My Digital Setups. All rights reserved. Sister company of{" "}
+          <a href="https://www.nablax.in/" className="text-accent hover:underline">Nabla-X</a>.
+        </p>
       </div>
     </footer>
   );

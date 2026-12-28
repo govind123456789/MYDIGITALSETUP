@@ -62,12 +62,12 @@ export default function AdminUsersPage() {
       </div>
 
       {loading ? (
-        <p className="text-gray-400">Loading users...</p>
+        <p className="text-muted">Loading users...</p>
       ) : (
         <div className="overflow-x-auto bg-white/5 border border-white/10 rounded-2xl">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-gray-400 border-b border-white/10">
+              <tr className="text-left text-muted border-b border-white/10">
                 <th className="p-4">Name</th>
                 <th className="p-4">Email</th>
                 <th className="p-4">Phone</th>

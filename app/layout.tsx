@@ -1,9 +1,37 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Providers from "./providers";
+
+const geistSans = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+});
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  preload: false,
+});
+const archivo = localFont({
+  src: "./fonts/Archivo-Variable.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
+// The main file has no rupee sign, so prices take it from this small one.
+const archivoRupee = localFont({
+  src: "./fonts/Archivo-Rupee.woff2",
+  variable: "--font-archivo-rupee",
+  weight: "100 900",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
 
 const siteUrl = "https://mydigitalsetups.in";
 
@@ -38,10 +66,11 @@ export const metadata: Metadata = {
     title: "My Digital Setups | E-Commerce Account Management & Website Development Agency",
     description:
       "Amazon, Flipkart, Meesho & Myntra account management, website development, SEO and business registration for Indian sellers — Pan-India service.",
-    images: [{ url: "/images/logo-dark-bg.svg", width: 160, height: 40, alt: "My Digital Setups" }],
+    images: [{ url: "/images/og.png", width: 1200, height: 630, alt: "My Digital Setups" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: ["/images/og.png"],
     title: "My Digital Setups | E-Commerce Growth Agency",
     description:
       "Amazon, Flipkart, Meesho & Myntra account management, website development, SEO and business registration for Indian sellers.",
@@ -58,8 +87,8 @@ const localBusinessJsonLd = {
   "@type": "ProfessionalService",
   name: "My Digital Setups",
   url: siteUrl,
-  logo: `${siteUrl}/images/logo-dark-bg.svg`,
-  image: `${siteUrl}/images/logo-dark-bg.svg`,
+  logo: `${siteUrl}/images/logo-mark.png`,
+  image: `${siteUrl}/images/og.png`,
   description:
     "E-commerce account management (Amazon, Flipkart, Meesho, Myntra, Nykaa, Blinkit and more), website development, SEO/SMO, and business registration services (GST, IEC, Trademark, MSME) for sellers across India.",
   email: "mydigitalsetups@gmail.com",
@@ -103,14 +132,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${archivoRupee.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
       </head>
-      <body className="bg-white text-brand-dark font-sans antialiased">
+      <body className="bg-page text-ink font-sans antialiased">
         <Providers>
           <Navbar />
           <main>{children}</main>
