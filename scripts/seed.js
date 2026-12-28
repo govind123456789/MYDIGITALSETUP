@@ -6,7 +6,7 @@
  *
  * IMPORTANT: Never commit the real password. Use at least 12 characters.
  */
-require("dotenv").config({ path: ".env.local" });
+process.loadEnvFile(".env.local");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 

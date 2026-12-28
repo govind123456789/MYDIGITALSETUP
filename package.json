@@ -2,6 +2,9 @@
   "name": "my-digital-setups",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -15,20 +18,21 @@
     "clsx": "^2.1.1",
     "framer-motion": "^11.3.19",
     "lucide-react": "^0.408.0",
-    "mongoose": "^8.5.1",
-    "next": "^15.5.21",
-    "next-auth": "^4.24.7",
-    "nodemailer": "^7.0.7",
+    "mongoose": "^9.13.7",
+    "next": "^15.5.31",
+    "next-auth": "^4.24.15",
+    "nodemailer": "^11.4.1",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-hook-form": "^7.52.1",
     "recharts": "^2.12.7",
     "tailwind-merge": "^2.4.0",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "overrides": {
     "sharp": "^0.35.3",
     "uuid": "^11.1.1",
+    "nodemailer": "$nodemailer",
     "next": {
       "postcss": "^8.5.23"
     }
@@ -36,13 +40,12 @@
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.14.11",
-    "@types/nodemailer": "^6.4.15",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "autoprefixer": "^10.4.19",
     "eslint": "^8.57.0",
     "eslint-config-next": "15.0.3",
-    "postcss": "^8.5.23",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.4.4",
     "typescript": "^5.5.4"
   }
