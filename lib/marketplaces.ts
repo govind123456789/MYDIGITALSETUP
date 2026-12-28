@@ -19,7 +19,7 @@ export const marketplaces = {
     intro: "From account setup to FBA, Brand Registry and account health, we get your catalogue live and Prime-eligible on India’s biggest marketplace.",
     stats: [
       { value: "48h", label: "Average time to go live" },
-      { value: "300+", label: "Sellers onboarded" },
+      { value: "100+", label: "Sellers served across India" },
       { value: "97%", label: "Account health maintained" },
       { value: "25+", label: "Categories launched" },
     ],
@@ -205,7 +205,7 @@ export const marketplaces = {
     intro: "From account setup to catalogue sync and dark-store mapping, we get your brand live on 10-minute delivery, and keep it running smoothly after.",
     stats: [
       { value: "24h", label: "Average time to go live" },
-      { value: "500+", label: "Sellers onboarded" },
+      { value: "100+", label: "Sellers served across India" },
       { value: "98%", label: "Order accuracy maintained" },
       { value: "10-min", label: "Delivery window supported" },
     ],
@@ -236,7 +236,7 @@ export const marketplaces = {
     intro: "From account setup to catalogue sync and dark-store mapping, we get your brand live on 10-minute delivery, and keep it running smoothly after.",
     stats: [
       { value: "24h", label: "Average time to go live" },
-      { value: "500+", label: "Sellers onboarded" },
+      { value: "100+", label: "Sellers served across India" },
       { value: "98%", label: "Order accuracy maintained" },
       { value: "10-min", label: "Delivery window supported" },
     ],
@@ -267,7 +267,7 @@ export const marketplaces = {
     intro: "From account setup to catalogue sync and dark-store mapping, we get your brand live on 10-minute delivery, and keep it running smoothly after.",
     stats: [
       { value: "24h", label: "Average time to go live" },
-      { value: "500+", label: "Sellers onboarded" },
+      { value: "100+", label: "Sellers served across India" },
       { value: "98%", label: "Order accuracy maintained" },
       { value: "10-min", label: "Delivery window supported" },
     ],
@@ -298,7 +298,7 @@ export const marketplaces = {
     intro: "From account setup to catalogue sync and dark-store mapping, we get your brand live on 10-minute delivery, and keep it running smoothly after.",
     stats: [
       { value: "24h", label: "Average time to go live" },
-      { value: "500+", label: "Sellers onboarded" },
+      { value: "100+", label: "Sellers served across India" },
       { value: "98%", label: "Order accuracy maintained" },
       { value: "10-min", label: "Delivery window supported" },
     ],
@@ -329,7 +329,7 @@ export const marketplaces = {
     intro: "From account setup to compliance, FBA and localized listings, we get your brand exporting to Amazon US, UK, UAE and beyond, and keep it running smoothly after.",
     stats: [
       { value: "12+", label: "Marketplaces we launch you on" },
-      { value: "150+", label: "Global sellers onboarded" },
+      { value: "100+", label: "Sellers served across India" },
       { value: "99%", label: "Compliant listings on go-live" },
       { value: "5x", label: "Avg. reach vs domestic-only" },
     ],
