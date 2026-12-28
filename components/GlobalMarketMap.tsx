@@ -36,10 +36,10 @@ export default function GlobalMarketMap() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="py-20 md:py-28 px-6 bg-night text-white overflow-hidden">
-      <div className="max-w-6xl mx-auto">
+    <section className="px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto rounded-3xl bg-night text-white overflow-hidden px-6 py-14 sm:p-14">
         <div className="mb-10">
-          <h2 className="font-display text-3xl md:text-[2.75rem] leading-[1.1] font-semibold">Sell from India to the world</h2>
+          <h2 className="font-display text-4xl md:text-[3.4rem] leading-[1.04] font-semibold">Sell from India to the world</h2>
           <p className="mt-4 text-lg text-white/80 max-w-xl">
             We help you open and run stores that reach buyers in these countries.
           </p>
@@ -59,7 +59,7 @@ export default function GlobalMarketMap() {
                 <path
                   key={m.code}
                   d={marketShapes[m.code].path}
-                  className="fill-brand-green/25 stroke-brand-green/70"
+                  className="fill-brand-gold/25 stroke-brand-gold/70"
                   strokeWidth={0.8}
                 />
               ))}
@@ -70,7 +70,7 @@ export default function GlobalMarketMap() {
                   key={m.code}
                   d={routePath(m.code)}
                   fill="none"
-                  className="stroke-brand-mint"
+                  className="stroke-brand-gold"
                   strokeWidth={1.5}
                   strokeLinecap="round"
                   initial={{ pathLength: 0, opacity: 0 }}
@@ -91,8 +91,8 @@ export default function GlobalMarketMap() {
                   style={{ left: `${(x / MAP_WIDTH) * 100}%`, top: `${(y / MAP_HEIGHT) * 100}%` }}
                 >
                   <span className="absolute -left-1 -top-1 w-2 h-2 sm:-left-1.5 sm:-top-1.5 sm:w-3 sm:h-3">
-                    <span className="absolute inset-0 rounded-full bg-brand-green opacity-30 scale-[1.8]" />
-                    <span className="absolute inset-0 rounded-full bg-brand-green ring-2 ring-night" />
+                    <span className="absolute inset-0 rounded-full bg-brand-gold opacity-30 scale-[1.8]" />
+                    <span className="absolute inset-0 rounded-full bg-brand-gold ring-2 ring-night" />
                   </span>
                   <span
                     className={`absolute ${m.label} whitespace-nowrap rounded bg-brand-darker/80 px-1.5 py-0.5 text-[10px] sm:text-sm font-medium leading-tight`}
@@ -110,7 +110,7 @@ export default function GlobalMarketMap() {
             <Link
               key={p.href}
               href={p.href}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold hover:border-brand-green hover:text-accent transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold hover:border-brand-gold hover:text-accent transition-colors"
             >
               {p.name} <ArrowRight size={14} />
             </Link>

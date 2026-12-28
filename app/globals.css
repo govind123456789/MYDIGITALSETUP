@@ -2,16 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light by default. Dark surfaces set the same four names again, so text, lines
-   and green stay readable wherever a component is placed. */
+/* Two themes: light is the default, and "dark" on <html> turns on the other.
+   --page, --wash, --card and --night are backgrounds. The other four are for what sits on them. */
+:root {
+  color-scheme: light;
+  --page: 255 255 255;
+  --wash: 246 245 242;
+  --card: 255 255 255;
+  --night: 28 29 33;
+  --button: #1c1d21;
+  --loss: #b42318;
+  --warn: #9a3412;
+}
+.dark {
+  color-scheme: dark;
+  --page: 16 17 20;
+  --wash: 21 22 26;
+  --card: 28 29 33;
+  --night: 38 34 24;
+  --button: #3b3c43;
+  --loss: #ff9b8f;
+  --warn: #fdba74;
+}
+
+/* Text, lines, gold and green, set again on every surface so they stay readable on it. */
 :root,
 .bg-white,
 .bg-card,
 .bg-page {
-  --ink: 15 46 76;
-  --muted: 78 98 120;
-  --line: 216 225 234;
-  --accent: 11 116 64;
+  --ink: 28 29 33;
+  --muted: 90 91 98;
+  --line: 228 226 220;
+  --accent: 122 92 10;
+  --paid: 11 116 64;
+}
+.dark,
+.dark .bg-card,
+.dark .bg-page {
+  --ink: 240 239 236;
+  --muted: 170 170 175;
+  --line: 50 51 57;
+  --accent: 224 190 78;
+  --paid: 87 224 138;
 }
 .hero-gradient,
 .bg-brand-dark,
@@ -19,13 +51,22 @@
 [class*="bg-night"],
 .from-brand-dark {
   --ink: 255 255 255;
-  --muted: 172 191 210;
-  --line: 44 76 110;
-  --accent: 87 224 138;
+  --muted: 196 195 192;
+  --line: 68 65 57;
+  --accent: 224 190 78;
+  --paid: 87 224 138;
+}
+
+/* Dark buttons need a lighter shade to stand out on dark pages. */
+.dark .bg-brand-dark {
+  background-color: var(--button);
+}
+.dark .bg-brand-darker {
+  background-color: #0a0b0d;
 }
 
 body {
-  background-color: #ffffff;
+  background-color: rgb(var(--page));
   color: rgb(var(--ink));
 }
 
@@ -34,7 +75,7 @@ h1, h2, h3 {
 }
 
 ::selection {
-  background: rgba(62, 207, 107, 0.35);
+  background: rgba(212, 175, 55, 0.35);
 }
 
 :focus-visible {
@@ -47,9 +88,17 @@ h1, h2, h3 {
   letter-spacing: -0.028em;
 }
 
-/* Page header on inner pages. */
+/* Page header on inner pages: charcoal into gold. It stops at a deep gold so white text stays readable. */
 .hero-gradient {
-  background-color: #0f2e4c;
+  --muted: 226 222 212;
+  background: #1c1d21 linear-gradient(135deg, #1c1d21 0%, #2b2410 45%, #5c4510 78%, #8a6a17 100%);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(90deg, #d4af37 0%, #f1d97b 50%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,6 +113,18 @@ h1, h2, h3 {
 @media print {
   header, footer, .no-print {
     display: none !important;
+  }
+  /* Paper is white in both themes. */
+  :root.dark,
+  .dark .bg-card,
+  .dark .bg-page {
+    --page: 255 255 255;
+    --card: 255 255 255;
+    --ink: 28 29 33;
+    --muted: 90 91 98;
+    --line: 228 226 220;
+    --accent: 122 92 10;
+    --paid: 11 116 64;
   }
   body {
     background: #fff;

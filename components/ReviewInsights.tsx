@@ -364,7 +364,7 @@ export default function ReviewInsights() {
       )}
 
       {error && (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-red-700 dark:text-red-400">
           {error}
         </p>
       )}
@@ -372,7 +372,7 @@ export default function ReviewInsights() {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="bg-brand-green text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
+          className="bg-brand-gold text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
         >
           Make the report
         </button>

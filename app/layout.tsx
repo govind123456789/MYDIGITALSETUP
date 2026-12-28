@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Providers from "./providers";
+import { themeScript } from "@/lib/theme";
 
 const geistSans = localFont({
   src: "./fonts/Geist-Variable.woff2",
@@ -132,8 +133,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${archivoRupee.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${archivoRupee.variable}`}>
       <head>
+        {/* Runs before the first paint, so the page never flashes in the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}

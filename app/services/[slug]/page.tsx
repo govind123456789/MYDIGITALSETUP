@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, ChevronRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import SampleSheet from "@/components/SampleSheet";
 import ServiceEnquiry from "@/components/ServiceEnquiry";
+import PageHero from "@/components/page/PageHero";
+import Questions from "@/components/page/Questions";
+import Steps from "@/components/page/Steps";
+import { h2Small, primary, section, tile, tileLink } from "@/components/page/styles";
 import { detailedServices, getService } from "@/lib/services";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -30,51 +34,34 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <section className="hero-gradient px-6 pt-32 pb-24">
-        <div className="max-w-6xl mx-auto">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-muted mb-10">
-            <Link href="/" className="hover:text-white">Home</Link>
-            <ChevronRight size={14} />
-            <Link href="/services" className="hover:text-white">Services</Link>
-            <ChevronRight size={14} />
-            <span className="text-white" aria-current="page">{service.name}</span>
-          </nav>
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="font-display text-4xl md:text-5xl font-semibold leading-[1.08] text-white">{d.title}</h1>
-              <p className="mt-5 text-lg text-white/80 max-w-xl">{d.intro}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <a
-                  href="#enquire"
-                  className="bg-brand-green text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
-                >
-                  {button}
-                </a>
-                <p className="text-white">
-                  <span className="text-muted">Charged: </span>
-                  {service.charge}
-                </p>
-              </div>
-            </div>
-            <div className="min-w-0">
-              <SampleSheet sheet={d.sheet} />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title={d.title}
+        intro={d.intro}
+        trail={[{ name: "Services", href: "/services" }]}
+        here={service.name}
+        aside={<SampleSheet sheet={d.sheet} />}
+      >
+        <a href="#enquire" className={`${primary} mr-3`}>
+          {button}
+        </a>
+        <p>
+          <span className="text-muted">Charged: </span>
+          {service.charge}
+        </p>
+      </PageHero>
 
-      <section className="px-6 py-20">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-[2fr_3fr] gap-12">
-          <div>
-            <h2 className="font-display text-2xl md:text-3xl font-semibold">Why it matters</h2>
-            <p className="mt-4 text-muted leading-relaxed max-w-prose">{d.problem}</p>
+      <section className={section}>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-[1fr_2fr] gap-6 lg:gap-14">
+            <h2 className={h2Small}>Why it matters</h2>
+            <p className="text-xl md:text-2xl leading-relaxed max-w-3xl">{d.problem}</p>
           </div>
-          <div>
-            <h2 className="font-display text-2xl md:text-3xl font-semibold">What you get</h2>
-            <ul className="mt-4 divide-y divide-line border-y border-line">
+          <div className="mt-20 md:mt-28 grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-14">
+            <h2 className={h2Small}>What you get</h2>
+            <ul className="grid sm:grid-cols-2 gap-4">
               {d.includes.map((x) => (
-                <li key={x} className="flex gap-3 py-3.5">
-                  <Check size={20} className="text-green-700 shrink-0 mt-0.5" />
+                <li key={x} className={`${tile} flex gap-3 p-5`}>
+                  <Check size={20} strokeWidth={2.5} className="text-accent shrink-0 mt-0.5" />
                   {x}
                 </li>
               ))}
@@ -83,68 +70,53 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="px-6 py-20 bg-wash">
+      <section className={`${section} bg-wash`}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-2xl md:text-3xl font-semibold">How it works</h2>
-          <ol className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-            {d.steps.map((s, i) => (
-              <li key={s.title} className="border-t-4 border-brand-dark pt-4">
-                <h3 className="font-display font-semibold text-lg">
-                  {i + 1}. {s.title}
-                </h3>
-                <p className="mt-1.5 text-muted">{s.desc}</p>
-              </li>
-            ))}
-          </ol>
+          <h2 className={`${h2Small} mb-10 md:mb-12`}>How it works</h2>
+          <Steps steps={d.steps} />
         </div>
       </section>
 
-      <section id="enquire" className="px-6 py-20 scroll-mt-16">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12">
-          <div className="space-y-10">
+      <section id="enquire" className="px-4 sm:px-6 pt-20 md:pt-28 scroll-mt-10">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16">
+          <div className="space-y-12">
             <div>
-              <h2 className="font-display text-2xl font-semibold">What we need from you</h2>
-              <ul className="mt-4 list-disc pl-5 space-y-2 text-muted">
+              <h2 className={h2Small}>What we need from you</h2>
+              <ul className="mt-5 list-disc pl-5 space-y-2 text-muted marker:text-accent">
                 {d.need.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="font-display text-2xl font-semibold">How we charge</h2>
-              <p className="mt-4 text-muted max-w-prose">{d.chargeNote}</p>
-            </div>
-            <div>
-              <h2 className="font-display text-2xl font-semibold">Common questions</h2>
-              <dl className="mt-4 space-y-5">
-                {d.faqs.map((f) => (
-                  <div key={f.q}>
-                    <dt className="font-semibold">{f.q}</dt>
-                    <dd className="mt-1 text-muted max-w-prose">{f.a}</dd>
-                  </div>
-                ))}
-              </dl>
+              <h2 className={h2Small}>How we charge</h2>
+              <p className="mt-5 text-muted max-w-prose">{d.chargeNote}</p>
             </div>
           </div>
-          <div className="bg-card border border-line rounded-xl p-6 sm:p-8 self-start">
+          <div className={`${tile} shadow-soft p-6 sm:p-9 self-start`}>
             <h2 className="font-display text-2xl font-semibold mb-5">{button}</h2>
             <ServiceEnquiry service={service.name} button={button} />
           </div>
         </div>
       </section>
 
-      <section className="px-6 pb-24">
-        <div className="max-w-6xl mx-auto border-t border-line pt-10">
-          <h2 className="font-display text-xl font-semibold">Works well with</h2>
-          <ul className="mt-5 grid md:grid-cols-3 gap-6">
+      <Questions faqs={d.faqs} />
+
+      <section className={`${section} bg-wash`}>
+        <div className="max-w-6xl mx-auto">
+          <h2 className={h2Small}>Works well with</h2>
+          <ul className="mt-8 grid md:grid-cols-3 gap-4 sm:gap-5">
             {d.related.map(getService).map(
               (r) =>
                 r && (
                   <li key={r.slug}>
-                    <Link href={r.href} className="font-semibold underline decoration-brand-green decoration-2 underline-offset-4 hover:text-accent">
-                      {r.name}
+                    <Link href={r.href} className={`${tileLink} flex h-full items-start justify-between gap-3 p-6`}>
+                      <span>
+                        <span className="block font-display text-xl font-semibold leading-tight">{r.name}</span>
+                        <span className="mt-2 block text-muted">{r.short}</span>
+                      </span>
+                      <ArrowUpRight size={20} className="shrink-0 mt-0.5 text-muted group-hover:text-accent transition-colors" />
                     </Link>
-                    <p className="mt-1.5 text-sm text-muted">{r.short}</p>
                   </li>
                 )
             )}

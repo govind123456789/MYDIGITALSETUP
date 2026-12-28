@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import ThemeToggle from "@/components/ThemeToggle";
 import { platformGroups } from "@/lib/platforms";
 import { serviceGroups } from "@/lib/services";
 
@@ -43,11 +44,9 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[60] bg-white border-b border-line">
+    <header className="fixed inset-x-0 top-0 z-[60] bg-page border-b border-line">
       <nav aria-label="Main" className="relative max-w-7xl mx-auto h-[4.5rem] flex items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" aria-label="My Digital Setups home">
-          <BrandLogo animated />
-        </Link>
+        <BrandLogo animated />
 
         <div className="hidden lg:flex items-center gap-4 xl:gap-7 text-sm font-medium whitespace-nowrap">
           {navLinks.map((link) =>
@@ -69,7 +68,7 @@ export default function Navbar() {
                 {open === link.label && (
                   <div className="absolute inset-x-6 top-full whitespace-normal font-normal">
                     <div
-                      className="bg-white border border-line border-t-0 rounded-b-xl shadow-2xl shadow-brand-darker/15 p-8 grid gap-8"
+                      className="bg-card border border-line border-t-0 rounded-b-xl shadow-2xl shadow-brand-darker/15 p-8 grid gap-8"
                       style={{ gridTemplateColumns: `repeat(${link.groups.length}, minmax(0, 1fr))` }}
                     >
                       {link.groups.map((g) => (
@@ -107,26 +106,32 @@ export default function Navbar() {
               </Link>
             )
           )}
-          <Link
-            href={audit.href}
-            className="bg-brand-dark text-white px-4 xl:px-5 py-2.5 rounded-lg font-semibold hover:bg-brand-darker transition-colors"
-          >
-            {audit.label}
-          </Link>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Link
+              href={audit.href}
+              className="bg-ink text-page px-4 xl:px-5 py-2.5 rounded-lg font-semibold hover:bg-ink/85 transition-colors"
+            >
+              {audit.label}
+            </Link>
+          </div>
         </div>
 
-        <button
-          className="lg:hidden grid place-items-center w-11 h-11 -mr-2"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-        >
-          {mobileOpen ? <X size={26} /> : <Menu size={26} />}
-        </button>
+        <div className="lg:hidden flex items-center">
+          <ThemeToggle />
+          <button
+            className="grid place-items-center w-11 h-11 -mr-2"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          >
+            {mobileOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </div>
       </nav>
 
       {mobileOpen && (
-        <div className="lg:hidden h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-white px-6 pb-10">
+        <div className="lg:hidden h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-page px-6 pb-10">
           <div className="divide-y divide-line">
             {navLinks.map((link) =>
               link.groups ? (
@@ -157,7 +162,7 @@ export default function Navbar() {
           </div>
           <Link
             href={audit.href}
-            className="block mt-6 bg-brand-dark text-white py-4 rounded-lg font-semibold text-center"
+            className="block mt-6 bg-ink text-page py-4 rounded-lg font-semibold text-center"
             onClick={() => setMobileOpen(false)}
           >
             {audit.label}

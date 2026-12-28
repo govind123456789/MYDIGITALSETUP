@@ -1,5 +1,5 @@
 // The logo's three marks. Each is the same six pieces, so one mark can reshape into the next.
-// Piece: [path, stroke width]. Pieces 0 to 3 are ink, 4 and 5 are green.
+// Piece: [path, stroke width]. Pieces 0 to 3 are ink, 4 and 5 are gold.
 type Piece = [string, number];
 type Point = { x: number; y: number };
 export type MarkName = "shop" | "tick" | "parcel";
@@ -62,6 +62,13 @@ function align(from: Point[], to: Point[]): Point[] {
     }
   }
   return result;
+}
+
+export function showMark(paths: SVGPathElement[], name: MarkName) {
+  marks[name].forEach(([d, width], i) => {
+    paths[i].setAttribute("d", d);
+    paths[i].setAttribute("stroke-width", String(width));
+  });
 }
 
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
