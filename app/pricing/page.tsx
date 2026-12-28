@@ -184,7 +184,7 @@ export default function PricingPage() {
             {currency === "inr" && (
               <motion.span
                 layoutId="currency-pill"
-                className="absolute inset-0 bg-card rounded-full -z-10"
+                className="absolute inset-0 bg-white rounded-full -z-10"
                 transition={{ type: "spring", duration: 0.4 }}
               />
             )}
@@ -199,7 +199,7 @@ export default function PricingPage() {
             {currency === "usd" && (
               <motion.span
                 layoutId="currency-pill"
-                className="absolute inset-0 bg-card rounded-full -z-10"
+                className="absolute inset-0 bg-white rounded-full -z-10"
                 transition={{ type: "spring", duration: 0.4 }}
               />
             )}

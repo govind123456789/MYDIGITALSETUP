@@ -74,7 +74,7 @@ export default async function ServicePage({ params }: Props) {
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {d.includes.map((x) => (
                 <li key={x} className="flex gap-3 py-3.5">
-                  <Check size={20} className="text-green-700 shrink-0 mt-0.5" />
+                  <Check size={20} className="text-green-700 dark:text-green-400 shrink-0 mt-0.5" />
                   {x}
                 </li>
               ))}

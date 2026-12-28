@@ -64,6 +64,13 @@ function align(from: Point[], to: Point[]): Point[] {
   return result;
 }
 
+export function showMark(paths: SVGPathElement[], name: MarkName) {
+  marks[name].forEach(([d, width], i) => {
+    paths[i].setAttribute("d", d);
+    paths[i].setAttribute("stroke-width", String(width));
+  });
+}
+
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 /** Reshapes the six path elements from one mark into another. Resolves early if `signal` is aborted. */

@@ -1,9 +1,10 @@
 import type { Config } from "tailwindcss";
 
-// Text and line colours come from CSS variables in globals.css, which flip on dark surfaces.
+// These colours come from CSS variables in globals.css, which hold the light and dark themes.
 const surface = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -15,10 +16,10 @@ const config: Config = {
         muted: surface("muted"),
         line: surface("line"),
         accent: surface("accent"), // green that stays readable on the surface it sits on
-        page: "#FFFFFF",
-        wash: "#F2F6FA",
-        card: "#FFFFFF",
-        night: "#0F2E4C",
+        page: surface("page"),
+        wash: surface("wash"),
+        card: surface("card"),
+        night: surface("night"),
         brand: {
           // All four come from the logo.
           dark: "#0F2E4C",
@@ -33,12 +34,18 @@ const config: Config = {
         mono: ["var(--font-geist-mono)", "ui-monospace", "Menlo", "monospace"],
         display: ["var(--font-archivo)", "var(--font-archivo-rupee)", "var(--font-geist-sans)", "sans-serif"],
       },
-      borderRadius: { xl: "0.75rem", "2xl": "0.875rem" },
+      borderRadius: { lg: "0.625rem", xl: "0.875rem", "2xl": "1.25rem", "3xl": "1.75rem" },
+      boxShadow: {
+        soft: "0 1px 2px rgb(10 33 56 / 0.05), 0 12px 32px -12px rgb(10 33 56 / 0.14)",
+        lift: "0 2px 4px rgb(10 33 56 / 0.05), 0 40px 80px -32px rgb(10 33 56 / 0.35)",
+      },
       animation: {
         flag: "flag 0.5s ease-out both",
+        arrive: "arrive 0.6s cubic-bezier(.2,.8,.2,1) both",
       },
       keyframes: {
         flag: { from: { backgroundColor: "transparent" } },
+        arrive: { from: { opacity: "0", scale: "0.97" } },
       },
     },
   },

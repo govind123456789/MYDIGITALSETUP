@@ -127,7 +127,7 @@ export default function ComplianceChecker() {
         <h3 className="font-display text-lg font-semibold text-ink">Ask us to confirm it</h3>
         {status === "sent" ? (
           <p role="status" className="flex gap-3 text-ink mt-4">
-            <CheckCircle2 size={22} className="text-green-600 shrink-0" />
+            <CheckCircle2 size={22} className="text-green-700 dark:text-green-400 shrink-0" />
             <span>Thank you. We have your details and will contact you about what your products need.</span>
           </p>
         ) : (
@@ -174,7 +174,7 @@ export default function ComplianceChecker() {
               </label>
             </div>
             {status === "error" && (
-              <p role="alert" className="text-sm text-red-700 mt-4">
+              <p role="alert" className="text-sm text-red-700 dark:text-red-400 mt-4">
                 We couldn&apos;t send your details. Please try again, or message us on WhatsApp below.
               </p>
             )}
@@ -200,7 +200,7 @@ export default function ComplianceChecker() {
           rel="noopener noreferrer"
           className="mt-5 flex items-center justify-center gap-2 border border-line text-ink px-5 py-3 rounded-xl font-semibold hover:border-brand-dark"
         >
-          <MessageCircle size={18} className="text-green-600" /> Ask on WhatsApp
+          <MessageCircle size={18} className="text-green-700 dark:text-green-400" /> Ask on WhatsApp
         </a>
       </div>
     </div>

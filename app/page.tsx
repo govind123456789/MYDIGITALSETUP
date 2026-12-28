@@ -3,28 +3,19 @@ import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import FaqList from "@/components/FaqList";
 import GlobalMarketMap from "@/components/GlobalMarketMap";
 import MarketplaceLogos from "@/components/MarketplaceLogos";
-import SampleSheet from "@/components/SampleSheet";
-import ServiceExplorer from "@/components/ServiceExplorer";
+import PayoutBoard from "@/components/home/PayoutBoard";
+import ServiceTiles from "@/components/home/ServiceTiles";
+import { platformGroups } from "@/lib/platforms";
+import { serviceGroups } from "@/lib/services";
 
 const whatsapp =
   "https://wa.me/919828160900?text=Hi%20My%20Digital%20Setups!%20I'm%20interested%20in%20growing%20my%20business%20across%20marketplaces.";
 
-const paymentCheck = {
-  title: "Payment check: 4 of 612 orders",
-  columns: ["Order", "Should be", "Paid", "Why"],
-  rows: [
-    ["…4471", "₹612", "₹0", "Delivered, not paid"],
-    ["…4488", "₹540", "₹463", "Charged as 1 kg, weighs 480 g"],
-    ["…4502", "₹705", "₹705", "Matches"],
-    ["…4519", "₹0", "−₹389", "Refunded, item not returned"],
-  ],
-  total: "₹1,078 to claim back",
-  flag: [0, 1, 3],
-};
+const marketplaceCount = platformGroups.flatMap((g) => g.items).length;
 
 const stats = [
   { value: "3+", label: "Years of online experience" },
-  { value: "6+", label: "Marketplaces managed" },
+  { value: String(marketplaceCount), label: "Marketplaces we work with" },
   { value: "100+", label: "Sellers served across India" },
   { value: "24 hours", label: "To start onboarding" },
 ];
@@ -128,77 +119,81 @@ const faqs = [
   { q: "Can I get support across multiple marketplaces?", a: "Yes. The Growth and Combo plans cover several platforms, including Amazon, Flipkart and Meesho, under one account manager." },
 ];
 
-const h2 = "font-display text-3xl md:text-[2.75rem] leading-[1.1] font-semibold";
+const h2 = "font-display text-4xl md:text-[3.4rem] leading-[1.04] font-semibold";
+const serviceCount = serviceGroups.flatMap((g) => g.services).length;
+
+const primary = "bg-brand-green text-brand-dark px-7 py-4 rounded-lg font-semibold hover:bg-brand-mint transition-colors";
+const secondary = "border border-ink/25 px-7 py-4 rounded-lg font-semibold hover:border-ink transition-colors";
+
+function More({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link href={href} className="group inline-flex items-center gap-2 py-1.5 font-semibold text-accent">
+      {children}
+      <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+    </Link>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
-      <section className="relative px-6 pt-[4.5rem] overflow-hidden">
-        <div className="hidden lg:block absolute inset-y-0 right-0 w-[41%] bg-night" aria-hidden="true" />
-        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1.02fr_1fr] gap-12 lg:gap-14 items-center py-16 lg:py-28">
-          <div>
-            <h1 className="font-display text-[2.7rem] sm:text-6xl lg:text-[4.1rem] font-semibold leading-[1.02]">
-              Sell on every marketplace. Get paid for every order.
-            </h1>
-            <p className="mt-7 text-lg text-muted max-w-lg">
-              We set up and run seller accounts on Amazon, Flipkart, Meesho, Myntra and more. We also check fees, returns
-              and payouts, so the money you earn reaches you.
+      <section className="relative px-4 sm:px-6 pt-[4.5rem]">
+        <div
+          className="absolute inset-x-0 top-0 h-[46rem] bg-gradient-to-b from-[#DCEBF7] to-transparent dark:from-[#0E2A45]"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-6xl mx-auto pt-14 sm:pt-20">
+          <h1 className="font-display text-[2.75rem] sm:text-6xl lg:text-[5.25rem] font-semibold leading-[0.98]">
+            Sell on every marketplace. Get paid for every order.
+          </h1>
+          <div className="mt-8 grid lg:grid-cols-[1fr_auto] gap-8 lg:items-end">
+            <p className="text-lg sm:text-xl text-muted max-w-xl">
+              We set up and run your seller accounts, then check every fee, return and payout so the money you earn reaches
+              you.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link
-                href="/services/account-audit"
-                className="bg-brand-green text-brand-dark px-7 py-4 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
-              >
+            <div className="flex flex-wrap gap-3">
+              <Link href="/services/account-audit" className={primary}>
                 Get a free account audit
               </Link>
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-ink/25 px-7 py-4 rounded-lg font-semibold hover:border-ink transition-colors"
-              >
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 ${secondary}`}>
                 <MessageCircle size={18} /> WhatsApp us
               </a>
             </div>
           </div>
-          <div className="min-w-0 bg-night lg:bg-transparent -mx-6 px-6 py-12 lg:m-0 lg:p-0">
-            <SampleSheet sheet={paymentCheck} />
-            <p className="mt-6 text-white/80 lg:pl-[22%]">
-              Small gaps like these hide inside one payout total.{" "}
-              <Link
-                href="/services/payment-reconciliation"
-                className="text-white font-medium underline underline-offset-4 decoration-brand-green decoration-2"
-              >
-                See how we find them
-              </Link>
-            </p>
+          <div className="mt-12 sm:mt-14">
+            <PayoutBoard />
           </div>
         </div>
       </section>
 
-      <MarketplaceLogos />
+      <MarketplaceLogos count={marketplaceCount} />
 
-      <section className="px-6 py-20 md:py-28">
+      <section className="px-4 sm:px-6 py-20 md:py-28">
         <div className="max-w-6xl mx-auto">
-          <h2 className={`${h2} mb-10`}>What do you need done?</h2>
-          <ServiceExplorer />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">
+            <h2 className={h2}>We do the work behind the sale</h2>
+            <More href="/services">All {serviceCount} services</More>
+          </div>
+          <ServiceTiles />
+          <p className="mt-5 text-sm text-muted">Figures in these pictures are examples.</p>
         </div>
       </section>
 
-      <section className="px-6 py-20 md:py-28 bg-wash">
+      <GlobalMarketMap />
+
+      <section className="px-4 sm:px-6 py-20 md:py-28">
         <div className="max-w-6xl mx-auto">
-          <h2 className={`${h2} max-w-2xl`}>The right first step depends on where you are</h2>
-          <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+          <h2 className={`${h2} max-w-3xl`}>Start from where you are</h2>
+          <ul className="mt-10 md:mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {audiences.map((a) => (
-              <li key={a.title} className="border-t border-ink/80 pt-5 flex flex-col">
-                <h3 className="font-display text-xl font-semibold">{a.title}</h3>
-                <p className="mt-2 mb-5 text-muted">{a.desc}</p>
-                <div className="mt-auto space-y-1">
+              <li key={a.title} className="flex flex-col rounded-2xl bg-wash p-6">
+                <h3 className="font-display text-2xl font-semibold">{a.title}</h3>
+                <p className="mt-2 mb-8 text-muted">{a.desc}</p>
+                <div className="mt-auto flex flex-col items-start">
                   {a.links.map((l) => (
-                    <Link key={l.name} href={l.href} className="group flex items-center gap-2 py-1.5 font-semibold text-accent">
+                    <More key={l.name} href={l.href}>
                       {l.name}
-                      <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                    </Link>
+                    </More>
                   ))}
                 </div>
               </li>
@@ -207,47 +202,45 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-6 py-20 md:py-28">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-[5fr_6fr] gap-14 lg:gap-20">
-          <div>
-            <h2 className={h2}>One team that answers for the whole account</h2>
-            <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-9">
+      <section className="px-4 sm:px-6 py-20 md:py-28 bg-wash">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1fr] gap-14 lg:gap-20">
+          <div className="lg:sticky lg:top-32 self-start">
+            <h2 className={h2}>One team that answers for it all</h2>
+            <dl className="mt-10 md:mt-14 grid grid-cols-2 gap-x-8 gap-y-9">
               {stats.map((s) => (
                 <div key={s.label} className="flex flex-col-reverse justify-end">
                   <dt className="mt-1 text-sm text-muted">{s.label}</dt>
-                  <dd className="font-display text-4xl font-semibold whitespace-nowrap">{s.value}</dd>
+                  <dd className="font-display text-4xl sm:text-5xl font-semibold whitespace-nowrap">{s.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <ul className="divide-y divide-line border-y border-line self-start">
+          <ul className="space-y-4 sm:space-y-5">
             {promises.map((p) => (
-              <li key={p.title} className="py-6">
-                <h3 className="font-display text-xl font-semibold">{p.title}</h3>
-                <p className="mt-1.5 text-muted">{p.desc}</p>
+              <li key={p.title} className="rounded-2xl bg-card border border-line p-6 sm:p-7">
+                <h3 className="font-display text-xl sm:text-2xl font-semibold">{p.title}</h3>
+                <p className="mt-2 text-muted">{p.desc}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <GlobalMarketMap />
-
-      <section className="px-6 py-20 md:py-28">
+      <section className="px-4 sm:px-6 py-20 md:py-28">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">
             <h2 className={h2}>Plans with a fixed price</h2>
-            <Link href="/pricing" className="group inline-flex items-center gap-2 font-semibold text-accent">
-              Monthly plans and profit calculator
-              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-            </Link>
+            <More href="/pricing">Monthly plans and profit calculator</More>
           </div>
-          <div className="grid lg:grid-cols-3 border border-line rounded-2xl overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-line">
+          <div className="grid lg:grid-cols-3 gap-4 sm:gap-5">
             {plans.map((p) => (
-              <div key={p.name} className={`p-8 flex flex-col ${p.popular ? "bg-night text-white" : ""}`}>
+              <div
+                key={p.name}
+                className={`rounded-2xl p-7 sm:p-8 flex flex-col text-ink ${p.popular ? "bg-night shadow-lift" : "bg-card border border-line"}`}
+              >
                 <h3 className="font-display text-xl font-semibold">{p.name}</h3>
-                <p className="mt-5 font-display text-[2.75rem] leading-none font-semibold">{p.price}</p>
-                <p className={`mt-2 ${p.popular ? "text-brand-mint" : "text-muted"}`}>{p.note}</p>
+                <p className="mt-5 font-display text-5xl leading-none font-semibold">{p.price}</p>
+                <p className={`mt-3 ${p.popular ? "text-accent" : "text-muted"}`}>{p.note}</p>
                 <ul className="mt-7 mb-9 space-y-3">
                   {p.features.map((f) => (
                     <li key={f} className="flex gap-3">
@@ -256,21 +249,16 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href="/contact-us"
-                  className={`mt-auto text-center py-3.5 rounded-lg font-semibold transition-colors ${
-                    p.popular ? "bg-brand-green text-brand-dark hover:bg-brand-mint" : "border border-ink/25 hover:border-ink"
-                  }`}
-                >
+                <Link href="/contact-us" className={`mt-auto text-center ${p.popular ? primary : secondary}`}>
                   Choose {p.name}
                 </Link>
               </div>
             ))}
           </div>
-          <div className="mt-6 border border-line rounded-2xl p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="mt-4 sm:mt-5 rounded-2xl border border-line bg-card p-7 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
               <h3 className="font-display text-xl font-semibold">Premium Account Manager</h3>
-              <p className="mt-2 text-muted max-w-2xl">
+              <p className="mt-2 text-muted max-w-xl">
                 One-to-one expert support, daily monitoring and guidance, and a launch and growth plan made for you.
               </p>
             </div>
@@ -278,61 +266,51 @@ export default function HomePage() {
               <span className="font-display text-3xl font-semibold">₹11,250</span> <span className="text-muted">a month</span>
               <span className="block text-sm text-muted">₹33,750 for 3 months</span>
             </p>
-            <Link
-              href="/contact-us"
-              className="shrink-0 text-center border border-ink/25 px-7 py-3.5 rounded-lg font-semibold hover:border-ink transition-colors"
-            >
+            <Link href="/contact-us" className={`shrink-0 text-center ${secondary}`}>
               Ask about Premium
             </Link>
+          </div>
+
+          <div className="mt-20 md:mt-28 grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-14">
+            <h2 className="font-display text-3xl md:text-4xl leading-tight font-semibold">Then we start, usually within a day</h2>
+            <ol className="grid sm:grid-cols-3 gap-8">
+              {steps.map((s, i) => (
+                <li key={s.title}>
+                  <span className="grid place-items-center w-10 h-10 rounded-full bg-ink text-page font-semibold">{i + 1}</span>
+                  <h3 className="mt-5 font-display text-lg font-semibold">{s.title}</h3>
+                  <p className="mt-2 text-muted">{s.desc}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-20 md:py-28 bg-wash">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_2fr] gap-12">
-          <h2 className={h2}>How we start</h2>
-          <ol className="grid sm:grid-cols-3 gap-x-8 gap-y-10">
-            {steps.map((s, i) => (
-              <li key={s.title}>
-                <span className="grid place-items-center w-10 h-10 rounded-full bg-brand-dark text-white font-semibold">{i + 1}</span>
-                <h3 className="mt-5 font-display text-lg font-semibold">{s.title}</h3>
-                <p className="mt-2 text-muted">{s.desc}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="px-6 py-20 md:py-28">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_2fr] gap-12">
-          <h2 className={h2}>Questions sellers ask</h2>
+      <section className="px-4 sm:px-6 pb-20 md:pb-28">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-14">
+          <h2 className="font-display text-3xl md:text-4xl leading-tight font-semibold">Questions sellers ask</h2>
           <FaqList faqs={faqs} />
         </div>
       </section>
 
-      <section className="px-6 py-20 md:py-24 bg-night">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-[3fr_2fr] gap-12 items-center">
+      <section className="px-4 sm:px-6 pb-6">
+        <div className="max-w-6xl mx-auto rounded-3xl bg-night px-6 py-14 sm:p-14 md:p-20 grid lg:grid-cols-[3fr_2fr] gap-14 text-ink">
           <div>
-            <h2 className={`${h2} text-white`}>How healthy is your store?</h2>
-            <p className="mt-4 text-lg text-white/80 max-w-xl">
+            <h2 className={h2}>How healthy is your store?</h2>
+            <p className="mt-5 text-lg text-muted max-w-md">
               Answer 12 quick questions. Get a free score out of 100 and your top 3 fixes.
             </p>
-            <Link
-              href="/health-score"
-              className="mt-8 inline-block bg-brand-green text-brand-dark px-7 py-4 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
-            >
+            <Link href="/health-score" className={`mt-8 inline-block ${primary}`}>
               Check my score
             </Link>
           </div>
-          <div className="lg:border-l border-line lg:pl-12">
-            <h3 className="font-display text-xl font-semibold text-white">Or talk to us</h3>
-            <p className="mt-3 text-white/80">
-              We work with sellers in every state, from our offices in Meerut and Falna.
-            </p>
+          <div className="lg:border-l border-line lg:pl-12 self-end">
+            <h3 className="font-display text-xl font-semibold">Or talk to us</h3>
+            <p className="mt-3 text-muted">We work with sellers in every state, from our offices in Meerut and Falna.</p>
             <p className="mt-5 space-y-2">
-              <a href="tel:+919828160900" className="block text-lg font-semibold text-white hover:underline">+91 98281 60900</a>
-              <a href="mailto:mydigitalsetups@gmail.com" className="block text-white hover:underline">mydigitalsetups@gmail.com</a>
-              <Link href="/pan-india" className="block text-white underline underline-offset-4 decoration-brand-green decoration-2">
+              <a href="tel:+919828160900" className="block text-xl font-semibold hover:underline">+91 98281 60900</a>
+              <a href="mailto:mydigitalsetups@gmail.com" className="block hover:underline">mydigitalsetups@gmail.com</a>
+              <Link href="/pan-india" className="block underline underline-offset-4 decoration-brand-green decoration-2">
                 Cities we serve
               </Link>
             </p>

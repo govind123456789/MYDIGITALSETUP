@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Facebook, Instagram } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import MotionToggle from "@/components/MotionToggle";
 import { platformGroups } from "@/lib/platforms";
 import { serviceGroups } from "@/lib/services";
 
@@ -28,8 +29,8 @@ const social = [
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-darker text-ink">
-      <div className="max-w-6xl mx-auto px-6 pt-14 pb-10">
+    <footer className="bg-brand-darker text-ink px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto pt-14 pb-10">
         <div className="flex flex-col lg:flex-row lg:justify-between gap-8 pb-10 border-b border-line">
           <div>
             <BrandLogo dark />
@@ -84,10 +85,13 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="text-sm text-muted border-t border-line pt-6">
-          © {new Date().getFullYear()} My Digital Setups. All rights reserved. A{" "}
-          <a href="https://www.nablax.in/" className="text-accent hover:underline">Nabla-X</a> company.
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-sm text-muted border-t border-line pt-6">
+          <p>
+            © {new Date().getFullYear()} My Digital Setups. All rights reserved. A{" "}
+            <a href="https://www.nablax.in/" className="text-accent hover:underline">Nabla-X</a> company.
+          </p>
+          <MotionToggle label />
+        </div>
       </div>
     </footer>
   );

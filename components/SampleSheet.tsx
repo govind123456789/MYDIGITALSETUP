@@ -5,7 +5,7 @@ const looksLikeAmount = (v: string) => /^…?[−-]?₹?[\d,]+$/.test(v);
 /** A page from the paperwork a client gets. Always labelled as an example. */
 export default function SampleSheet({ sheet }: { sheet: Sheet }) {
   return (
-    <figure className="bg-white rounded-xl shadow-2xl shadow-brand-darker/20 border border-line overflow-hidden">
+    <figure className="bg-card rounded-xl shadow-2xl shadow-brand-darker/20 border border-line overflow-hidden">
       <figcaption className="flex items-start justify-between gap-4 px-5 pt-5 pb-3">
         <span className="font-display font-semibold text-ink">{sheet.title}</span>
         <span className="shrink-0 text-xs font-medium text-muted border border-line rounded px-2 py-0.5">Example</span>

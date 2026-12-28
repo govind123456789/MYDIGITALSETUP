@@ -30,7 +30,7 @@ export default function ServiceEnquiry({ service, button }: { service: string; b
   if (status === "sent") {
     return (
       <p role="status" className="flex gap-3 text-ink">
-        <CheckCircle2 size={22} className="text-green-700 shrink-0" />
+        <CheckCircle2 size={22} className="text-green-700 dark:text-green-400 shrink-0" />
         <span>Thank you. We have your details and will contact you about {service}.</span>
       </p>
     );
@@ -74,7 +74,7 @@ export default function ServiceEnquiry({ service, button }: { service: string; b
         />
       </label>
       {status === "error" && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-red-700 dark:text-red-400">
           We couldn&apos;t send your details. Please try again, or call +91 98281 60900.
         </p>
       )}

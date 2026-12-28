@@ -181,10 +181,10 @@ export default function HealthScorePage() {
                 <p
                   className={`inline-block mt-3 px-4 py-1.5 rounded-lg text-sm font-semibold ${
                     result.band === "Strong"
-                      ? "bg-green-100 text-green-800"
+                      ? "bg-green-100 text-green-700 dark:text-green-400"
                       : result.band === "Needs work"
                       ? "bg-amber-100 text-amber-900"
-                      : "bg-red-100 text-red-800"
+                      : "bg-red-100 text-red-700 dark:text-red-400"
                   }`}
                 >
                   {result.band}
@@ -248,7 +248,7 @@ export default function HealthScorePage() {
               <div className="mt-10 bg-wash border border-line rounded-2xl p-6">
                 {status === "sent" ? (
                   <p role="status" className="flex gap-3 text-ink">
-                    <CheckCircle2 size={22} className="text-green-600 shrink-0" />
+                    <CheckCircle2 size={22} className="text-green-700 dark:text-green-400 shrink-0" />
                     <span>Thank you. We have your score and will contact you about your next steps.</span>
                   </p>
                 ) : (
@@ -301,7 +301,7 @@ export default function HealthScorePage() {
                       </label>
                     </div>
                     {status === "error" && (
-                      <p role="alert" className="text-sm text-red-700 mt-4">
+                      <p role="alert" className="text-sm text-red-700 dark:text-red-400 mt-4">
                         We couldn&apos;t save your details. Please try again, or send us your score on
                         WhatsApp below.
                       </p>
@@ -335,7 +335,7 @@ export default function HealthScorePage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 border border-line text-ink px-5 py-3 rounded-xl font-semibold hover:border-brand-dark"
                 >
-                  <MessageCircle size={18} className="text-green-600" /> Send on WhatsApp
+                  <MessageCircle size={18} className="text-green-700 dark:text-green-400" /> Send on WhatsApp
                 </a>
                 <a
                   href="tel:+919828160900"

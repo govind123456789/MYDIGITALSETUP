@@ -262,7 +262,7 @@ export default function AboutPage() {
                 transition={{ delay: i * 0.08 }}
                 className="bg-card border border-line rounded-2xl p-6"
               >
-                <div className="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center bg-wash text-brand-dark font-display font-semibold text-xl">
+                <div className="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center bg-wash text-ink font-display font-semibold text-xl">
                   {member.initial}
                 </div>
                 <h3 className="font-display font-semibold text-ink">

@@ -37,7 +37,7 @@ export default function MarketplacePage({ slug }: { slug: MarketplaceSlug }) {
                 </Link>
               </div>
             </div>
-            <div className="bg-white rounded-xl p-7 sm:p-8">
+            <div className="bg-card rounded-xl p-7 sm:p-8">
               <h2 className="font-display text-xl font-semibold text-ink">From paperwork to first order</h2>
               <ol className="mt-6">
                 {m.steps.map((s, i) => (

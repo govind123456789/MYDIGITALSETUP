@@ -2,16 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light by default. Dark surfaces set the same four names again, so text, lines
-   and green stay readable wherever a component is placed. */
+/* Two themes: light is the default, and "dark" on <html> turns on the other.
+   --page, --wash, --card and --night are backgrounds. The other four are for what sits on them. */
+:root {
+  color-scheme: light;
+  --page: 250 251 253;
+  --wash: 239 244 249;
+  --card: 255 255 255;
+  --night: 15 46 76;
+  --loss: #b42318;
+  --warn: #9a3412;
+}
+.dark {
+  color-scheme: dark;
+  --page: 7 15 25;
+  --wash: 11 22 35;
+  --card: 15 28 44;
+  --night: 13 35 58;
+  --loss: #ff9b8f;
+  --warn: #fdba74;
+}
+
+/* Text, lines and green, set again on every surface so they stay readable on it. */
 :root,
 .bg-white,
 .bg-card,
 .bg-page {
-  --ink: 15 46 76;
-  --muted: 78 98 120;
-  --line: 216 225 234;
+  --ink: 11 34 57;
+  --muted: 76 95 116;
+  --line: 219 227 236;
   --accent: 11 116 64;
+}
+.dark,
+.dark .bg-card,
+.dark .bg-page {
+  --ink: 234 241 248;
+  --muted: 157 176 196;
+  --line: 33 51 72;
+  --accent: 87 224 138;
 }
 .hero-gradient,
 .bg-brand-dark,
@@ -24,8 +52,16 @@
   --accent: 87 224 138;
 }
 
+/* Navy buttons need a lighter navy to stand out on dark pages. */
+.dark .bg-brand-dark {
+  background-color: #1d4a75;
+}
+.dark .bg-brand-darker {
+  background-color: #040a12;
+}
+
 body {
-  background-color: #ffffff;
+  background-color: rgb(var(--page));
   color: rgb(var(--ink));
 }
 
@@ -49,7 +85,7 @@ h1, h2, h3 {
 
 /* Page header on inner pages. */
 .hero-gradient {
-  background-color: #0f2e4c;
+  background-color: rgb(var(--night));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,6 +100,17 @@ h1, h2, h3 {
 @media print {
   header, footer, .no-print {
     display: none !important;
+  }
+  /* Paper is white in both themes. */
+  :root.dark,
+  .dark .bg-card,
+  .dark .bg-page {
+    --page: 255 255 255;
+    --card: 255 255 255;
+    --ink: 11 34 57;
+    --muted: 76 95 116;
+    --line: 219 227 236;
+    --accent: 11 116 64;
   }
   body {
     background: #fff;

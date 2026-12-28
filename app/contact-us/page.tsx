@@ -268,12 +268,12 @@ export default function ContactPage() {
                 </button>
 
                 {status === "sent" && (
-                  <p role="status" className="text-green-800 text-center bg-green-50 border border-green-300 rounded-lg py-2.5">
+                  <p role="status" className="text-green-700 dark:text-green-400 text-center bg-green-500/10 border border-green-500/40 rounded-lg py-2.5">
                     Thanks! We'll get back to you soon.
                   </p>
                 )}
                 {status === "error" && (
-                  <p role="alert" className="text-red-800 text-center bg-red-50 border border-red-300 rounded-lg py-2.5">
+                  <p role="alert" className="text-red-700 dark:text-red-400 text-center bg-red-500/10 border border-red-500/40 rounded-lg py-2.5">
                     Something went wrong. Please try again.
                   </p>
                 )}
@@ -390,7 +390,7 @@ export default function ContactPage() {
 /* ---------- FORM FIELDS ---------- */
 
 const fieldClass =
-  "mt-1.5 w-full bg-white border border-ink/25 rounded-lg px-4 py-3 text-ink outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
+  "mt-1.5 w-full bg-card border border-ink/25 rounded-lg px-4 py-3 text-ink outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
 
 type FieldProps<E> = {
   name: string;

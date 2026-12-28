@@ -36,10 +36,10 @@ export default function GlobalMarketMap() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="py-20 md:py-28 px-6 bg-night text-white overflow-hidden">
-      <div className="max-w-6xl mx-auto">
+    <section className="px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto rounded-3xl bg-night text-white overflow-hidden px-6 py-14 sm:p-14">
         <div className="mb-10">
-          <h2 className="font-display text-3xl md:text-[2.75rem] leading-[1.1] font-semibold">Sell from India to the world</h2>
+          <h2 className="font-display text-4xl md:text-[3.4rem] leading-[1.04] font-semibold">Sell from India to the world</h2>
           <p className="mt-4 text-lg text-white/80 max-w-xl">
             We help you open and run stores that reach buyers in these countries.
           </p>

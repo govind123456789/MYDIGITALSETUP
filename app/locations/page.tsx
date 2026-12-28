@@ -177,10 +177,10 @@ export default function LocationsPage() {
             </motion.button>
 
             {status === "sent" && (
-              <p className="text-green-600 text-sm text-center">Thanks! We'll get back to you soon. ✅</p>
+              <p className="text-green-700 dark:text-green-400 text-sm text-center">Thanks! We'll get back to you soon. ✅</p>
             )}
             {status === "error" && (
-              <p className="text-red-500 text-sm text-center">Something went wrong. Please try again.</p>
+              <p className="text-red-700 dark:text-red-400 text-sm text-center">Something went wrong. Please try again.</p>
             )}
           </motion.form>
 
