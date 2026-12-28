@@ -70,7 +70,7 @@ export default function GlobalMarketMap() {
                   key={m.code}
                   d={routePath(m.code)}
                   fill="none"
-                  className="stroke-brand-mint"
+                  className="stroke-brand-gold"
                   strokeWidth={1.5}
                   strokeLinecap="round"
                   initial={{ pathLength: 0, opacity: 0 }}

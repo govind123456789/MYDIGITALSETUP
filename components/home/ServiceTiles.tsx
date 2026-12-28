@@ -46,20 +46,20 @@ function Payouts() {
         {weeks.map(([due, paid], i) => (
           <div key={i} className="relative flex-1 h-full flex items-end">
             <div
-              className={`relative w-full rounded-t-md overflow-hidden bg-brand-amber origin-bottom scale-y-0 group-data-[in=true]/in:scale-y-100 ${grow}`}
+              className={`relative w-full rounded-t-md overflow-hidden bg-brand-coral origin-bottom scale-y-0 group-data-[in=true]/in:scale-y-100 ${grow}`}
               style={{ height: `${due}%`, transitionDelay: `${i * 60}ms` }}
             >
-              <div className="absolute inset-x-0 bottom-0 bg-brand-dark dark:!bg-brand-green" style={{ height: `${(paid / due) * 100}%` }} />
+              <div className="absolute inset-x-0 bottom-0 bg-brand-green" style={{ height: `${(paid / due) * 100}%` }} />
             </div>
           </div>
         ))}
       </div>
       <p className="mt-3 border-t border-line pt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
         <span className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-sm bg-brand-dark dark:!bg-brand-green" /> Paid to you
+          <span className="w-2.5 h-2.5 rounded-sm bg-brand-green" /> Paid to you
         </span>
         <span className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-sm bg-brand-amber" /> Missing
+          <span className="w-2.5 h-2.5 rounded-sm bg-brand-coral" /> Missing
         </span>
       </p>
     </InView>
@@ -105,7 +105,7 @@ function Returns() {
           </p>
           <span className="mt-1.5 block h-2 rounded-full bg-wash overflow-hidden">
             <span
-              className={`block h-full rounded-full bg-brand-amber origin-left scale-x-0 group-data-[in=true]/in:scale-x-100 ${grow}`}
+              className={`block h-full rounded-full bg-brand-coral origin-left scale-x-0 group-data-[in=true]/in:scale-x-100 ${grow}`}
               style={{ width: `${share * 2}%`, transitionDelay: `${i * 120}ms` }}
             />
           </span>

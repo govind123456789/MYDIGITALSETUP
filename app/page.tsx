@@ -139,7 +139,7 @@ export default function HomePage() {
     <>
       <section className="relative px-4 sm:px-6 pt-[4.5rem]">
         <div
-          className="absolute inset-x-0 top-0 h-[46rem] bg-gradient-to-b from-[#DCEBF7] to-transparent dark:from-[#0E2A45]"
+          className="absolute inset-x-0 top-0 h-[46rem] bg-gradient-to-b from-brand-gold/[.13] to-transparent dark:from-brand-gold/[.07]"
           aria-hidden="true"
         />
         <div className="relative max-w-6xl mx-auto pt-14 sm:pt-20">
@@ -236,11 +236,11 @@ export default function HomePage() {
             {plans.map((p) => (
               <div
                 key={p.name}
-                className={`rounded-2xl p-7 sm:p-8 flex flex-col text-ink ${p.popular ? "bg-night shadow-lift" : "bg-card border border-line"}`}
+                className={`rounded-2xl p-7 sm:p-8 flex flex-col text-ink ${p.popular ? "bg-night shadow-lift ring-2 ring-brand-gold" : "bg-card border border-line"}`}
               >
                 <h3 className="font-display text-xl font-semibold">{p.name}</h3>
                 <p className="mt-5 font-display text-5xl leading-none font-semibold">{p.price}</p>
-                <p className={`mt-3 ${p.popular ? "text-accent" : "text-muted"}`}>{p.note}</p>
+                <p className={`mt-3 ${p.popular ? "font-semibold text-gold" : "text-muted"}`}>{p.note}</p>
                 <ul className="mt-7 mb-9 space-y-3">
                   {p.features.map((f) => (
                     <li key={f} className="flex gap-3">

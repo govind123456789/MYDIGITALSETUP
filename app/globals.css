@@ -6,19 +6,21 @@
    --page, --wash, --card and --night are backgrounds. The other four are for what sits on them. */
 :root {
   color-scheme: light;
-  --page: 250 251 253;
-  --wash: 239 244 249;
+  --page: 251 251 250;
+  --wash: 242 243 244;
   --card: 255 255 255;
-  --night: 15 46 76;
+  --night: 13 27 46;
+  --button: #0d1b2e;
   --loss: #b42318;
   --warn: #9a3412;
 }
 .dark {
   color-scheme: dark;
-  --page: 7 15 25;
-  --wash: 11 22 35;
-  --card: 15 28 44;
-  --night: 13 35 58;
+  --page: 8 9 12;
+  --wash: 13 15 20;
+  --card: 18 21 27;
+  --night: 15 31 51;
+  --button: #2b3444;
   --loss: #ff9b8f;
   --warn: #fdba74;
 }
@@ -28,18 +30,20 @@
 .bg-white,
 .bg-card,
 .bg-page {
-  --ink: 11 34 57;
-  --muted: 76 95 116;
-  --line: 219 227 236;
+  --ink: 13 24 39;
+  --muted: 84 93 105;
+  --line: 224 226 229;
   --accent: 11 116 64;
+  --gold: 122 95 14;
 }
 .dark,
 .dark .bg-card,
 .dark .bg-page {
-  --ink: 234 241 248;
-  --muted: 157 176 196;
-  --line: 33 51 72;
+  --ink: 238 240 243;
+  --muted: 163 170 181;
+  --line: 38 42 51;
   --accent: 87 224 138;
+  --gold: 212 175 55;
 }
 .hero-gradient,
 .bg-brand-dark,
@@ -47,17 +51,18 @@
 [class*="bg-night"],
 .from-brand-dark {
   --ink: 255 255 255;
-  --muted: 172 191 210;
-  --line: 44 76 110;
+  --muted: 178 188 201;
+  --line: 45 60 80;
   --accent: 87 224 138;
+  --gold: 212 175 55;
 }
 
-/* Navy buttons need a lighter navy to stand out on dark pages. */
+/* Dark buttons need a lighter shade to stand out on dark pages. */
 .dark .bg-brand-dark {
-  background-color: #1d4a75;
+  background-color: var(--button);
 }
 .dark .bg-brand-darker {
-  background-color: #040a12;
+  background-color: #050608;
 }
 
 body {
@@ -107,10 +112,11 @@ h1, h2, h3 {
   .dark .bg-page {
     --page: 255 255 255;
     --card: 255 255 255;
-    --ink: 11 34 57;
-    --muted: 76 95 116;
-    --line: 219 227 236;
+    --ink: 13 24 39;
+    --muted: 84 93 105;
+    --line: 224 226 229;
     --accent: 11 116 64;
+  --gold: 122 95 14;
   }
   body {
     background: #fff;

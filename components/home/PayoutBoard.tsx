@@ -41,7 +41,7 @@ function Status({ order, age }: { order: Order; age: number }) {
       </span>
     );
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-amber/25 px-2 py-0.5 text-ink">
+    <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-coral/25 px-2 py-0.5 text-ink">
       <CircleAlert size={14} /> {rupees(gap(order))} short
     </span>
   );

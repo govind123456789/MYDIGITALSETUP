@@ -16,17 +16,19 @@ const config: Config = {
         muted: surface("muted"),
         line: surface("line"),
         accent: surface("accent"), // green that stays readable on the surface it sits on
+        gold: surface("gold"), // gold text, for the brand and Nabla-X only
         page: surface("page"),
         wash: surface("wash"),
         card: surface("card"),
         night: surface("night"),
         brand: {
-          // All four come from the logo.
-          dark: "#0F2E4C",
-          darker: "#0A2138",
+          // Gold is the brand, green is money and actions, coral is a problem to fix.
+          dark: "#0D1B2E",
+          darker: "#070D16",
+          gold: "#D4AF37",
           green: "#3ECF6B",
           mint: "#7FE8A3",
-          amber: "#F5B942",
+          coral: "#F2785C",
         },
       },
       fontFamily: {

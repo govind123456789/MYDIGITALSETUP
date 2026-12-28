@@ -99,7 +99,7 @@ export default function BrandLogo({ dark, animated }: { dark?: boolean; animated
           aria-hidden="true"
         >
           {marks.parcel.map(([d, width], i) => (
-            <path key={i} d={d} strokeWidth={width} className={i < 4 ? "fill-current stroke-current" : "fill-brand-green stroke-brand-green"} />
+            <path key={i} d={d} strokeWidth={width} className={i < 4 ? "fill-current stroke-current" : "fill-brand-gold stroke-brand-gold"} />
           ))}
         </svg>
         <span
@@ -118,7 +118,7 @@ export default function BrandLogo({ dark, animated }: { dark?: boolean; animated
           open ? "opacity-100 delay-300" : "invisible opacity-0"
         }`}
       >
-        A Nabla-<span className={`font-bold ${dark ? "text-[#D4AF37]" : "text-[#80640F] dark:text-[#D4AF37]"}`}>X</span> Company
+        A Nabla-<span className="font-bold text-gold">X</span> Company
       </a>
     </span>
   );

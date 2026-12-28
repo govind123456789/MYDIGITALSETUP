@@ -25,7 +25,7 @@ export default function SampleSheet({ sheet }: { sheet: Sheet }) {
             {sheet.rows.map((row, i) => (
               <tr
                 key={row.join()}
-                className={`border-b border-line align-top ${sheet.flag?.includes(i) ? "bg-brand-amber/20 animate-flag" : ""}`}
+                className={`border-b border-line align-top ${sheet.flag?.includes(i) ? "bg-brand-coral/20 animate-flag" : ""}`}
                 style={{ animationDelay: `${0.5 + i * 0.25}s` }}
               >
                 {row.map((cell, j) => (

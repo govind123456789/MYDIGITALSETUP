@@ -690,7 +690,7 @@ Settlement: ${inr(calc.netSettlement)}`;
         .sw-copy-btn-cyber {
           margin-top: 14px;
           white-space: nowrap;
-          background: #1d4a75;
+          background: var(--button);
           color: #ffffff;
           border: none;
           padding: 7px 14px;
@@ -702,7 +702,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           transition: all 0.3s ease;
         }
         .sw-copy-btn-cyber:hover {
-          background: #0f2e4c;
+          background: rgb(var(--night));
 
 
         }
@@ -940,7 +940,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           width: 100%;
           white-space: nowrap;
           padding: 11px;
-          background: #1d4a75;
+          background: var(--button);
           color: #ffffff;
           border: none;
           border-radius: 10px;
@@ -950,7 +950,7 @@ Settlement: ${inr(calc.netSettlement)}`;
 
           transition: all 0.3s ease;
         }
-        .sw-breakeven-btn-cyber:hover { background: #0f2e4c; }
+        .sw-breakeven-btn-cyber:hover { background: rgb(var(--night)); }
         .sw-breakeven-result-cyber {
           margin-top: 14px;
           text-align: center;
