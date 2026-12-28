@@ -1,25 +1,26 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import FaqList from "@/components/FaqList";
 import GlobalMarketMap from "@/components/GlobalMarketMap";
 import MarketplaceLogos from "@/components/MarketplaceLogos";
+import ParcelHero from "@/components/home/ParcelHero";
 import PayoutBoard from "@/components/home/PayoutBoard";
 import ServiceTiles from "@/components/home/ServiceTiles";
+import WhyTiles from "@/components/home/WhyTiles";
 import { h2, primary, secondary } from "@/components/page/styles";
+import { VIDEO_SRC } from "@/lib/heroVideo";
 import { platformGroups } from "@/lib/platforms";
 import { serviceGroups } from "@/lib/services";
 
 const whatsapp =
   "https://wa.me/919828160900?text=Hi%20My%20Digital%20Setups!%20I'm%20interested%20in%20growing%20my%20business%20across%20marketplaces.";
 
-const marketplaceCount = platformGroups.flatMap((g) => g.items).length;
+// Checked when the site is built.
+const heroVideo = existsSync(join(process.cwd(), "public", VIDEO_SRC)) ? VIDEO_SRC : null;
 
-const stats = [
-  { value: "3+", label: "Years of online experience" },
-  { value: String(marketplaceCount), label: "Marketplaces we work with" },
-  { value: "100+", label: "Sellers served across India" },
-  { value: "24 hours", label: "To start onboarding" },
-];
+const marketplaceCount = platformGroups.flatMap((g) => g.items).length;
 
 const audiences = [
   {
@@ -54,13 +55,6 @@ const audiences = [
       { name: "Account management", href: "/pricing" },
     ],
   },
-];
-
-const promises = [
-  { title: "One account manager", desc: "One person for strategy, daily work, reports and problems." },
-  { title: "Weekly reports", desc: "What we did, what changed, and what we will do next." },
-  { title: "Work built around your category", desc: "Fees, rules and buyers differ by product, so the plan does too." },
-  { title: "Setup to daily running", desc: "Accounts, listings, ads, orders, returns and payments under one team." },
 ];
 
 const steps = [
@@ -134,38 +128,19 @@ function More({ href, children }: { href: string; children: React.ReactNode }) {
 export default function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-darker text-ink px-4 sm:px-6 pt-[4.5rem] pb-52">
-        <div
-          className="absolute inset-0 bg-[radial-gradient(48rem_30rem_at_0%_0%,rgb(212_175_55/.16),transparent),radial-gradient(52rem_36rem_at_100%_100%,rgb(212_175_55/.34),transparent)]"
-          aria-hidden="true"
-        />
-        <div className="relative max-w-6xl mx-auto pt-14 sm:pt-20">
-          <h1 className="font-display text-[2.75rem] sm:text-6xl lg:text-[5.25rem] font-semibold leading-[0.98]">
-            Sell on every marketplace. <span className="sm:block pb-[.12em] text-gradient-gold">Get paid for every order.</span>
-          </h1>
-          <div className="mt-8 grid lg:grid-cols-[1fr_auto] gap-8 lg:items-end">
-            <p className="text-lg sm:text-xl text-muted max-w-xl">
-              We set up and run your seller accounts, then check every fee, return and payout so the money you earn reaches
-              you.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/services/account-audit" className={primary}>
-                Get a free account audit
-              </Link>
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 ${secondary}`}>
-                <MessageCircle size={18} /> WhatsApp us
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className="relative -mt-40 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <PayoutBoard />
-        </div>
-      </div>
+      <ParcelHero video={heroVideo} marketplaceCount={marketplaceCount} whatsapp={whatsapp} />
 
       <MarketplaceLogos count={marketplaceCount} />
+
+      <section className="px-4 sm:px-6 pt-20 md:pt-28">
+        <div className="max-w-6xl mx-auto">
+          <h2 className={`${h2} max-w-3xl`}>We check that every order was paid</h2>
+          <p className="mt-5 mb-10 md:mb-14 text-lg text-muted max-w-xl">
+            Each payout is matched to its order. When money is missing, we claim it back.
+          </p>
+          <PayoutBoard />
+        </div>
+      </section>
 
       <section className="px-4 sm:px-6 py-20 md:py-28">
         <div className="max-w-6xl mx-auto">
@@ -201,29 +176,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 sm:px-6 py-20 md:py-28 bg-wash">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1fr] gap-14 lg:gap-20">
-          <div className="lg:sticky lg:top-32 self-start">
-            <h2 className={h2}>One team that answers for it all</h2>
-            <dl className="mt-10 md:mt-14 grid grid-cols-2 gap-x-8 gap-y-9">
-              {stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse justify-end">
-                  <dt className="mt-1 text-sm text-muted">{s.label}</dt>
-                  <dd className="font-display text-4xl sm:text-5xl font-semibold whitespace-nowrap">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <ul className="space-y-4 sm:space-y-5">
-            {promises.map((p) => (
-              <li key={p.title} className="rounded-2xl bg-card border border-line p-6 sm:p-7">
-                <h3 className="font-display text-xl sm:text-2xl font-semibold">{p.title}</h3>
-                <p className="mt-2 text-muted">{p.desc}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <WhyTiles marketplaceCount={marketplaceCount} />
 
       <section className="px-4 sm:px-6 py-20 md:py-28">
         <div className="max-w-6xl mx-auto">
