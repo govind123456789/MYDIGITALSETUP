@@ -14,17 +14,18 @@ const config: Config = {
         ink: surface("ink"),
         muted: surface("muted"),
         line: surface("line"),
-        accent: surface("accent"), // gold that stays readable on the surface it sits on
-        page: "#F6F8F5",
-        wash: "#E8EEE8",
+        accent: surface("accent"), // green that stays readable on the surface it sits on
+        page: "#FFFFFF",
+        wash: "#F2F6FA",
         card: "#FFFFFF",
-        night: "#0C1F19",
+        night: "#0F2E4C",
         brand: {
-          dark: "#0C1F19",
-          darker: "#081712",
-          gold: "#D4AF37", // shared with Nabla-X
-          goldLight: "#F1D97B",
+          // All four come from the logo.
+          dark: "#0F2E4C",
+          darker: "#0A2138",
           green: "#3ECF6B",
+          mint: "#7FE8A3",
+          amber: "#F5B942",
         },
       },
       fontFamily: {
@@ -32,14 +33,12 @@ const config: Config = {
         mono: ["var(--font-geist-mono)", "ui-monospace", "Menlo", "monospace"],
         display: ["var(--font-archivo)", "var(--font-archivo-rupee)", "var(--font-geist-sans)", "sans-serif"],
       },
+      borderRadius: { xl: "0.75rem", "2xl": "0.875rem" },
       animation: {
-        marquee: "marquee 30s linear infinite",
+        flag: "flag 0.5s ease-out both",
       },
       keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
+        flag: { from: { backgroundColor: "transparent" } },
       },
     },
   },

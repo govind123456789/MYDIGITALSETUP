@@ -417,11 +417,11 @@ Settlement: ${inr(calc.netSettlement)}`;
     <section className="py-24 px-6 bg-page">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
-            Estimate your <span className="text-gradient-gold">marketplace profit</span>
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3">
+            Estimate your marketplace profit
           </h2>
           <p className="text-muted text-sm">
-            Premium P&amp;L Analytics Model — pick your marketplace &amp; category to auto-fill industry-average fees.
+            Pick your marketplace &amp; category to auto-fill industry-average fees.
           </p>
         </div>
 
@@ -558,7 +558,7 @@ Settlement: ${inr(calc.netSettlement)}`;
             </div>
             <div className="sw-breakeven-result-cyber">
               Required Selling Price:{" "}
-              <span style={{ color: calc.requiredSP === null ? "#ef4444" : "#d4af37" }}>
+              <span style={{ color: calc.requiredSP === null ? "#b42318" : "#0b7440" }}>
                 {calc.requiredSP === null ? "Not achievable with current fees" : inr(calc.requiredSP)}
               </span>
             </div>
@@ -603,12 +603,12 @@ Settlement: ${inr(calc.netSettlement)}`;
             </div>
             <div className="sw-breakdown-row-cyber">
               <span>Reverse Shipping Loss (Fixed ₹161/RTO)</span>
-              <span style={{ color: "#ff4d4d" }}>{inr(calc.returnLoss)}</span>
+              <span style={{ color: "#b42318" }}>{inr(calc.returnLoss)}</span>
             </div>
             {productLossToggle && (
               <div className="sw-breakdown-row-cyber">
                 <span>Product Damage/Loss Cost</span>
-                <span style={{ color: "#ff4d4d" }}>{inr(calc.inventoryLoss)}</span>
+                <span style={{ color: "#b42318" }}>{inr(calc.inventoryLoss)}</span>
               </div>
             )}
           </div>
@@ -637,10 +637,10 @@ Settlement: ${inr(calc.netSettlement)}`;
               </div>
             </div>
             <button className="sw-send-whatsapp-btn-cyber" onClick={sendReportOnWhatsapp} type="button">
-              📲 Send Report &amp; Get Free Consultation
+              Send Report &amp; Get Free Consultation
             </button>
             <button className="sw-share-btn-cyber" onClick={shareMyReport} type="button">
-              📤 Share My Report (WhatsApp/Save)
+              Share My Report (WhatsApp/Save)
             </button>
             <div className="sw-lead-disclaimer-cyber">We'll WhatsApp you this report + a free 10-min consultation offer. No spam.</div>
           </div>
@@ -658,63 +658,62 @@ Settlement: ${inr(calc.netSettlement)}`;
           max-width: 600px;
           margin: 30px auto 0;
           padding: 30px;
-          background: #0c1f19;
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: #ffffff;
+          border: 1px solid #d8e1ea;
           border-radius: 20px;
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
           font-family: inherit;
-          color: #e5e6e8;
+          color: #0f2e4c;
           position: relative;
           overflow: hidden;
         }
         .sw-calc-header-cyber {
           text-align: center;
           margin-bottom: 25px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          border-bottom: 1px solid #d8e1ea;
           padding-bottom: 20px;
           position: relative;
         }
         .sw-calc-header-cyber h3 {
           margin: 0;
           font-size: 24px;
-          color: #ffffff;
+          color: #0f2e4c;
           font-weight: 700;
         }
         .sw-calc-header-cyber p {
           margin: 5px 0 0;
-          font-size: 11px;
-          color: #d4af37;
-          text-transform: uppercase;
-          letter-spacing: 2px;
+          font-size: 12px;
+          color: #0b7440;
+          
+          letter-spacing: 0;
         }
         .sw-copy-btn-cyber {
-          position: absolute;
-          right: 0;
-          top: 0;
-          background: #d4af37;
-          color: #081712;
+          margin-top: 14px;
+          white-space: nowrap;
+          background: #0f2e4c;
+          color: #ffffff;
           border: none;
           padding: 7px 14px;
           font-size: 12px;
           font-weight: 600;
           border-radius: 8px;
           cursor: pointer;
-          box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+
           transition: all 0.3s ease;
         }
         .sw-copy-btn-cyber:hover {
-          background: #e0bd4a;
-          transform: translateY(-2px);
-          box-shadow: 0 0 25px rgba(212, 175, 55, 0.7);
+          background: #0a2138;
+
+
         }
         .sw-calc-section-cyber { margin-bottom: 25px; }
         .sw-section-title-cyber {
           font-size: 13px;
           font-weight: 700;
-          color: #a9bab1;
-          text-transform: uppercase;
+          color: #4e6278;
+          
           margin-bottom: 15px;
-          letter-spacing: 1px;
+          letter-spacing: 0;
         }
         .sw-input-row-cyber {
           display: table;
@@ -736,17 +735,17 @@ Settlement: ${inr(calc.netSettlement)}`;
           font-size: 12px;
           font-weight: 600;
           margin-bottom: 6px;
-          color: #a9bab1;
+          color: #4e6278;
         }
         .sw-input-field-cyber input,
         .sw-input-field-cyber select {
           width: 100%;
           padding: 11px 14px;
-          border: 1px solid rgba(255, 255, 255, 0.2);
+          border: 1px solid #a9b8c7;
           border-radius: 10px;
           font-size: 15px;
-          background: #081712;
-          color: #ffffff;
+          background: #ffffff;
+          color: #0f2e4c;
           box-sizing: border-box;
           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -757,15 +756,15 @@ Settlement: ${inr(calc.netSettlement)}`;
         }
         .sw-input-field-cyber input:focus,
         .sw-input-field-cyber select:focus {
-          border-color: #d4af37;
+          border-color: #0f2e4c;
           outline: none;
-          background: #0f261f;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25), 0 0 10px rgba(212, 175, 55, 0.2);
+          background: #ffffff;
+
+
         }
         .sw-preset-note-cyber {
-          font-size: 11px;
-          color: #a9bab1;
+          font-size: 12px;
+          color: #4e6278;
           margin-top: -4px;
           font-style: italic;
         }
@@ -780,8 +779,8 @@ Settlement: ${inr(calc.netSettlement)}`;
           transition: all 0.3s ease;
         }
         .sw-toggle-container-cyber:hover {
-          box-shadow: 0 0 15px rgba(234, 88, 12, 0.15);
-          transform: translateY(-1px);
+
+
         }
         .sw-switch-label-cyber {
           position: relative;
@@ -796,7 +795,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           position: absolute;
           cursor: pointer;
           top: 0; left: 0; right: 0; bottom: 0;
-          background-color: rgba(255, 255, 255, 0.2);
+          background-color: #a9b8c7;
           transition: 0.3s;
           border-radius: 20px;
         }
@@ -811,10 +810,10 @@ Settlement: ${inr(calc.netSettlement)}`;
         }
         .sw-switch-label-cyber input:checked + .sw-slider-cyber {
           background-color: #ea580c;
-          box-shadow: 0 0 12px rgba(234, 88, 12, 0.6);
+
         }
         .sw-switch-label-cyber input:checked + .sw-slider-cyber:before { transform: translateX(20px); }
-        .sw-toggle-text-cyber { font-size: 13px; color: #f97316; font-weight: 500; }
+        .sw-toggle-text-cyber { font-size: 13px; color: #9a3412; font-weight: 500; }
         .sw-results-dashboard-cyber {
           display: table;
           width: 100%;
@@ -830,41 +829,41 @@ Settlement: ${inr(calc.netSettlement)}`;
           box-sizing: border-box;
           vertical-align: top;
           transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-          background: #081712;
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: #f2f6fa;
+          border: 1px solid #d8e1ea;
         }
-        .sw-result-card-cyber:hover { transform: translateY(-8px) scale(1.03); }
-        .total-fees-cyber { border-color: #eab308; box-shadow: 0 5px 15px rgba(234, 179, 8, 0.05); }
-        .total-fees-cyber:hover { box-shadow: 0 10px 30px rgba(234, 179, 8, 0.25), 0 0 15px rgba(234, 179, 8, 0.2); }
-        .settlement-cyber { border-color: #6e92b3; box-shadow: 0 5px 15px rgba(110, 146, 179, 0.05); }
-        .settlement-cyber:hover { box-shadow: 0 10px 30px rgba(110, 146, 179, 0.3), 0 0 15px rgba(110, 146, 179, 0.2); }
-        .positive-profit-cyber { border-color: #10b981; box-shadow: 0 5px 15px rgba(16, 185, 129, 0.05); }
-        .positive-profit-cyber:hover { box-shadow: 0 10px 35px rgba(16, 185, 129, 0.35), 0 0 20px rgba(16, 185, 129, 0.25); }
-        .negative-loss-cyber { border-color: #ef4444; box-shadow: 0 5px 15px rgba(239, 68, 68, 0.05); }
-        .negative-loss-cyber:hover { box-shadow: 0 10px 35px rgba(239, 68, 68, 0.4), 0 0 20px rgba(239, 68, 68, 0.3); }
-        .res-title-cyber { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; color: #a9bab1; }
-        .res-value-cyber { display: block; font-size: 21px; font-weight: 800; margin-bottom: 5px; color: #ffffff; }
-        .res-sub-cyber { display: block; font-size: 11px; font-weight: 500; color: #a9bab1; }
+        .sw-result-card-cyber:hover { }
+        .total-fees-cyber { border-color: #eab308; }
+        .total-fees-cyber:hover { }
+        .settlement-cyber { border-color: #6e92b3; }
+        .settlement-cyber:hover { }
+        .positive-profit-cyber { border-color: #10b981; }
+        .positive-profit-cyber:hover { }
+        .negative-loss-cyber { border-color: #ef4444; }
+        .negative-loss-cyber:hover { }
+        .res-title-cyber { display: block; font-size: 12px; font-weight: 700;  margin-bottom: 8px; color: #4e6278; }
+        .res-value-cyber { display: block; font-size: 21px; font-weight: 800; margin-bottom: 5px; color: #0f2e4c; }
+        .res-sub-cyber { display: block; font-size: 12px; font-weight: 500; color: #4e6278; }
         .sw-breakdown-sheet-cyber {
           margin-top: 30px;
-          background: #081712;
+          background: #f2f6fa;
           border-radius: 12px;
           padding: 18px;
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          border: 1px solid #d8e1ea;
         }
         .sw-breakdown-row-cyber {
           display: flex;
           justify-content: space-between;
           font-size: 13.5px;
           padding: 10px 0;
-          color: #a9bab1;
-          border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+          color: #4e6278;
+          border-bottom: 1px dashed #d8e1ea;
         }
         .sw-breakdown-row-cyber:last-child { border-bottom: none; }
         .highlight-row-cyber {
           font-weight: 700;
-          color: #d4af37;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+          color: #0b7440;
+          border-bottom: 1px solid #a9b8c7;
           padding-bottom: 12px;
           margin-bottom: 6px;
         }
@@ -880,7 +879,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           gap: 12px;
           flex-wrap: wrap;
         }
-        .sw-cta-banner-cyber span { font-size: 13px; color: #fca5a5; font-weight: 600; }
+        .sw-cta-banner-cyber span { font-size: 13px; color: #b42318; font-weight: 600; }
         .sw-cta-btn-cyber {
           background: #dc2626;
           color: #fff !important;
@@ -890,10 +889,10 @@ Settlement: ${inr(calc.netSettlement)}`;
           padding: 10px 16px;
           border-radius: 8px;
           white-space: nowrap;
-          box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+
           transition: all 0.3s ease;
         }
-        .sw-cta-btn-cyber:hover { background: #f87171; transform: translateY(-2px); }
+        .sw-cta-btn-cyber:hover { background: #b91c1c; }
         .sw-lead-section-cyber {
           margin-top: 28px;
           padding: 20px;
@@ -905,75 +904,76 @@ Settlement: ${inr(calc.netSettlement)}`;
           width: 100%;
           margin-top: 8px;
           padding: 13px;
-          background: #10b981;
-          color: #081712;
+          background: #0b7440;
+          color: #ffffff;
           border: none;
           border-radius: 10px;
           font-size: 14px;
           font-weight: 700;
           cursor: pointer;
-          box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+
           transition: all 0.3s ease;
         }
-        .sw-send-whatsapp-btn-cyber:hover { background: #34d399; transform: translateY(-2px); }
+        .sw-send-whatsapp-btn-cyber:hover { background: #095c33; }
         .sw-share-btn-cyber {
           width: 100%;
           margin-top: 10px;
           padding: 13px;
           background: transparent;
-          color: #d4af37;
-          border: 1px solid #d4af37;
+          color: #0b7440;
+          border: 1px solid #0b7440;
           border-radius: 10px;
           font-size: 14px;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.3s ease;
         }
-        .sw-share-btn-cyber:hover { background: rgba(212, 175, 55, 0.1); transform: translateY(-2px); }
-        .sw-lead-disclaimer-cyber { font-size: 11px; color: #a9bab1; margin-top: 8px; text-align: center; }
+        .sw-share-btn-cyber:hover { background: rgba(15, 46, 76, 0.1); }
+        .sw-lead-disclaimer-cyber { font-size: 12px; color: #4e6278; margin-top: 8px; text-align: center; }
         .sw-reverse-box-cyber {
-          background: rgba(212, 175, 55, 0.05);
-          border: 1px solid rgba(212, 175, 55, 0.25);
+          background: rgba(15, 46, 76, 0.05);
+          border: 1px solid rgba(15, 46, 76, 0.25);
           border-radius: 14px;
           padding: 18px;
         }
         .sw-breakeven-btn-cyber {
           width: 100%;
+          white-space: nowrap;
           padding: 11px;
-          background: #d4af37;
-          color: #081712;
+          background: #0f2e4c;
+          color: #ffffff;
           border: none;
           border-radius: 10px;
           font-size: 13px;
           font-weight: 700;
           cursor: pointer;
-          box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+
           transition: all 0.3s ease;
         }
-        .sw-breakeven-btn-cyber:hover { background: #e0bd4a; transform: translateY(-2px); }
+        .sw-breakeven-btn-cyber:hover { background: #0a2138; }
         .sw-breakeven-result-cyber {
           margin-top: 14px;
           text-align: center;
           font-size: 15px;
           font-weight: 700;
-          color: #a9bab1;
+          color: #4e6278;
         }
-        .sw-breakeven-result-cyber span { font-size: 19px; text-shadow: 0 0 8px rgba(212, 175, 55, 0.3); }
+        .sw-breakeven-result-cyber span { font-size: 19px; }
         .sw-calc-note-cyber {
           margin-top: 25px;
           padding: 14px;
           font-size: 12px;
           line-height: 1.6;
-          color: #a9bab1;
-          background: #081712;
+          color: #4e6278;
+          background: #f2f6fa;
           border-radius: 10px;
-          border-left: 4px solid rgba(255, 255, 255, 0.2);
+          
         }
         @media (max-width: 500px) {
           .sw-input-field-cyber { display: block; width: 100%; padding: 0 !important; margin-bottom: 12px; }
           .sw-results-dashboard-cyber { display: block; border-spacing: 0; }
           .sw-result-card-cyber { display: block; width: 100%; margin-bottom: 15px; }
-          .sw-copy-btn-cyber { position: static; display: block; width: 100%; margin-top: 10px; text-align: center; }
+          .sw-copy-btn-cyber { display: block; width: 100%; margin-top: 10px; text-align: center; }
           .sw-cta-banner-cyber { flex-direction: column; align-items: stretch; text-align: center; }
         }
       `}</style>

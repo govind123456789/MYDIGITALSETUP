@@ -41,12 +41,12 @@ export default async function ServicePage({ params }: Props) {
           </nav>
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="font-display text-4xl md:text-5xl font-bold leading-[1.08] text-white">{d.title}</h1>
+              <h1 className="font-display text-4xl md:text-5xl font-semibold leading-[1.08] text-white">{d.title}</h1>
               <p className="mt-5 text-lg text-white/80 max-w-xl">{d.intro}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
                   href="#enquire"
-                  className="bg-brand-gold text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
+                  className="bg-brand-green text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
                 >
                   {button}
                 </a>
@@ -66,11 +66,11 @@ export default async function ServicePage({ params }: Props) {
       <section className="px-6 py-20">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[2fr_3fr] gap-12">
           <div>
-            <h2 className="font-display text-2xl md:text-3xl font-bold">Why it matters</h2>
+            <h2 className="font-display text-2xl md:text-3xl font-semibold">Why it matters</h2>
             <p className="mt-4 text-muted leading-relaxed max-w-prose">{d.problem}</p>
           </div>
           <div>
-            <h2 className="font-display text-2xl md:text-3xl font-bold">What you get</h2>
+            <h2 className="font-display text-2xl md:text-3xl font-semibold">What you get</h2>
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {d.includes.map((x) => (
                 <li key={x} className="flex gap-3 py-3.5">
@@ -85,11 +85,11 @@ export default async function ServicePage({ params }: Props) {
 
       <section className="px-6 py-20 bg-wash">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-2xl md:text-3xl font-bold">How it works</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-semibold">How it works</h2>
           <ol className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
             {d.steps.map((s, i) => (
               <li key={s.title} className="border-t-4 border-brand-dark pt-4">
-                <h3 className="font-display font-bold text-lg">
+                <h3 className="font-display font-semibold text-lg">
                   {i + 1}. {s.title}
                 </h3>
                 <p className="mt-1.5 text-muted">{s.desc}</p>
@@ -103,7 +103,7 @@ export default async function ServicePage({ params }: Props) {
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12">
           <div className="space-y-10">
             <div>
-              <h2 className="font-display text-2xl font-bold">What we need from you</h2>
+              <h2 className="font-display text-2xl font-semibold">What we need from you</h2>
               <ul className="mt-4 list-disc pl-5 space-y-2 text-muted">
                 {d.need.map((x) => (
                   <li key={x}>{x}</li>
@@ -111,11 +111,11 @@ export default async function ServicePage({ params }: Props) {
               </ul>
             </div>
             <div>
-              <h2 className="font-display text-2xl font-bold">How we charge</h2>
+              <h2 className="font-display text-2xl font-semibold">How we charge</h2>
               <p className="mt-4 text-muted max-w-prose">{d.chargeNote}</p>
             </div>
             <div>
-              <h2 className="font-display text-2xl font-bold">Common questions</h2>
+              <h2 className="font-display text-2xl font-semibold">Common questions</h2>
               <dl className="mt-4 space-y-5">
                 {d.faqs.map((f) => (
                   <div key={f.q}>
@@ -127,7 +127,7 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </div>
           <div className="bg-card border border-line rounded-xl p-6 sm:p-8 self-start">
-            <h2 className="font-display text-2xl font-bold mb-5">{button}</h2>
+            <h2 className="font-display text-2xl font-semibold mb-5">{button}</h2>
             <ServiceEnquiry service={service.name} button={button} />
           </div>
         </div>
@@ -135,13 +135,13 @@ export default async function ServicePage({ params }: Props) {
 
       <section className="px-6 pb-24">
         <div className="max-w-6xl mx-auto border-t border-line pt-10">
-          <h2 className="font-display text-xl font-bold">Works well with</h2>
+          <h2 className="font-display text-xl font-semibold">Works well with</h2>
           <ul className="mt-5 grid md:grid-cols-3 gap-6">
             {d.related.map(getService).map(
               (r) =>
                 r && (
                   <li key={r.slug}>
-                    <Link href={r.href} className="font-semibold underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-accent">
+                    <Link href={r.href} className="font-semibold underline decoration-brand-green decoration-2 underline-offset-4 hover:text-accent">
                       {r.name}
                     </Link>
                     <p className="mt-1.5 text-sm text-muted">{r.short}</p>

@@ -9,7 +9,7 @@ export default function ServiceIndex() {
       {serviceGroups.map((g) => (
         <section key={g.id} aria-labelledby={`group-${g.id}`} className="grid lg:grid-cols-[1fr_3fr] gap-x-10 gap-y-5 py-10">
           <div>
-            <h3 id={`group-${g.id}`} className="font-display text-2xl font-bold">
+            <h3 id={`group-${g.id}`} className="font-display text-2xl font-semibold">
               {g.title}
             </h3>
             <p className="mt-1.5 text-muted">{g.intro}</p>

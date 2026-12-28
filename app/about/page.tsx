@@ -6,7 +6,6 @@ import {
   MapPin,
   Phone,
   CheckCircle2,
-  Star,
   Target,
   Eye,
   Gem,
@@ -89,46 +88,24 @@ export default function AboutPage() {
     <>
       {/* ================= HERO ================= */}
       <section className="hero-gradient relative px-6 pt-32 pb-24 overflow-hidden">
-        <div className="max-w-6xl mx-auto">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="font-display text-4xl md:text-6xl font-bold text-white leading-tight max-w-3xl"
-          >
-            We Don&apos;t Just Market Brands —{" "}
-            <span className="text-gradient-gold">We Build Businesses</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.25 }}
-            className="text-white/70 max-w-xl mt-6"
-          >
-            My Digital Setups began with hands-on marketplace operations work in
-            Meerut &amp; Falna. Today we manage seller growth across Amazon,
-            Flipkart, Meesho, Myntra, and leading quick commerce platforms — from
-            two dedicated offices in North &amp; West India.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="mt-14 bg-brand-darker border border-white/10 rounded-2xl p-6 max-w-md ml-auto"
-          >
-            <div className="space-y-3">
-              {offices.map((office) => (
-                <div key={office.city} className="flex items-center gap-3">
-                  <span className="w-2.5 h-2.5 rounded-full bg-brand-gold shrink-0" />
-                  <span className="text-sm font-semibold text-white">
-                    {office.city}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[3fr_2fr] gap-12 lg:gap-20 items-end">
+          <div>
+            <h1 className="font-display text-4xl md:text-6xl font-semibold text-white leading-[1.05]">
+              We don&apos;t just market brands. We build businesses.
+            </h1>
+            <p className="text-lg text-white/80 max-w-xl mt-6">
+              My Digital Setups began with hands-on marketplace work in Meerut and Falna. Today we manage seller growth
+              across Amazon, Flipkart, Meesho, Myntra and the leading quick commerce platforms.
+            </p>
+          </div>
+          <ul className="divide-y divide-line border-y border-line">
+            {offices.map((office) => (
+              <li key={office.city} className="py-5">
+                <p className="font-display text-lg font-semibold text-white">{office.city}</p>
+                <p className="mt-1 text-white/80">{office.address}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -139,9 +116,9 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="border border-line rounded-2xl p-8 md:p-10 shadow-sm"
+            className="border border-line rounded-2xl p-8 md:p-10"
           >
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-6">
+            <h2 className="font-display text-2xl md:text-3xl font-semibold text-ink mb-6">
               Our Story
             </h2>
             <div className="space-y-5 text-muted leading-relaxed">
@@ -194,10 +171,10 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-card border border-line rounded-2xl p-8 text-center shadow-sm"
+                className="bg-card border border-line rounded-2xl p-8 text-center"
               >
                 <item.icon className="text-accent mx-auto mb-4" size={28} />
-                <h3 className="font-display font-bold text-ink mb-2">
+                <h3 className="font-display font-semibold text-ink mb-2">
                   {item.title}
                 </h3>
                 <p className="text-sm text-muted">{item.text}</p>
@@ -217,7 +194,7 @@ export default function AboutPage() {
       {/* ================= OUR OFFICES ================= */}
       <section className="py-24 px-6 bg-page">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink text-center mb-14">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink text-center mb-14">
             Our Offices
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
@@ -228,7 +205,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="border border-line rounded-2xl overflow-hidden shadow-sm"
+                className="border border-line rounded-2xl overflow-hidden"
               >
                 <iframe
                   title={`Map - ${office.city}`}
@@ -240,7 +217,7 @@ export default function AboutPage() {
                   className="w-full border-0"
                 />
                 <div className="p-6">
-                  <h3 className="font-display font-bold text-lg text-ink mb-1">
+                  <h3 className="font-display font-semibold text-lg text-ink mb-1">
                     {office.city}
                   </h3>
                   <p className="text-xs font-semibold text-accent mb-3">
@@ -267,10 +244,7 @@ export default function AboutPage() {
       {/* ================= OUR TEAM ================= */}
       <section className="py-24 px-6 bg-wash">
         <div className="max-w-6xl mx-auto text-center">
-          <span className="inline-block text-accent text-xs font-semibold uppercase tracking-widest mb-4">
-            Our Team
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3">
             The People Behind Your Growth
           </h2>
           <p className="text-muted max-w-xl mx-auto mb-14">
@@ -286,12 +260,12 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-card border border-line rounded-2xl p-6 shadow-sm"
+                className="bg-card border border-line rounded-2xl p-6"
               >
-                <div className="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-brand-gold to-brand-goldLight text-brand-dark font-display font-bold text-xl">
+                <div className="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center bg-wash text-brand-dark font-display font-semibold text-xl">
                   {member.initial}
                 </div>
-                <h3 className="font-display font-bold text-ink">
+                <h3 className="font-display font-semibold text-ink">
                   {member.name}
                 </h3>
                 <p className="text-xs text-muted mt-1">{member.role}</p>
@@ -305,10 +279,7 @@ export default function AboutPage() {
       <section className="py-24 px-6 bg-page">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block text-accent text-xs font-semibold uppercase tracking-widest mb-4">
-              Our Work
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3">
               What We Deliver for Clients
             </h2>
             <p className="text-muted max-w-xl mx-auto">
@@ -324,9 +295,9 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="border border-line rounded-2xl p-8 shadow-sm"
+                className="border border-line rounded-2xl p-8"
               >
-                <h3 className="font-display font-bold text-lg text-ink mb-3">
+                <h3 className="font-display font-semibold text-lg text-ink mb-3">
                   {item.title}
                 </h3>
                 <p className="text-muted text-sm">{item.desc}</p>
@@ -340,8 +311,8 @@ export default function AboutPage() {
       <section className="py-24 px-6 bg-wash">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
-              Frequently Asked <span className="text-gradient-gold">Questions</span>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink">
+              Frequently Asked Questions
             </h2>
           </div>
 
@@ -353,7 +324,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-card border border-line rounded-2xl p-6 shadow-sm"
+                className="bg-card border border-line rounded-2xl p-6"
               >
                 <div className="flex items-start gap-3 mb-2">
                   <CheckCircle2 size={18} className="text-accent shrink-0 mt-0.5" />
@@ -368,18 +339,8 @@ export default function AboutPage() {
 
       {/* ================= CTA ================= */}
       <section className="py-24 px-6 bg-night relative overflow-hidden">
-        <motion.div
-          animate={{ opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute w-[34rem] h-[34rem] rounded-full bg-brand-gold/20 blur-[130px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-        />
         <div className="max-w-2xl mx-auto text-center relative z-10">
-          <div className="flex justify-center gap-1 mb-5">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} size={16} className="text-accent fill-brand-gold" />
-            ))}
-          </div>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-white mb-4">
             Join Our Growing Sellers
           </h2>
           <p className="text-white/60 mb-8">
@@ -388,7 +349,7 @@ export default function AboutPage() {
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="tel:+919828160900"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-gold to-brand-goldLight text-brand-dark px-8 py-4 rounded-full font-semibold hover:shadow-[0_0_30px_rgba(212,175,55,0.35)] transition-shadow"
+              className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-mint text-brand-dark px-8 py-4 rounded-lg font-semibold"
             >
               Call +91 9828160900
             </a>
@@ -396,13 +357,13 @@ export default function AboutPage() {
               href="https://wa.me/919828160900?text=Hi%20My%20Digital%20Setups!%20I'm%20interested%20in%20growing%20my%20business%20across%20marketplaces."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-green-500 text-brand-dark px-8 py-4 rounded-full font-semibold hover:bg-green-400 transition-colors"
+              className="inline-flex items-center gap-2 border border-white/30 text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/10 transition-colors"
             >
               WhatsApp Now
             </a>
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 border border-white/20 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-2 border border-white/20 text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/10 transition-colors"
             >
               Fill Contact Form ↓
             </Link>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { detailedServices } from "@/lib/services";
 import Link from "next/link";
-import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   MapPin,
   Phone,
@@ -94,21 +94,6 @@ export default function ContactPage() {
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  const mvX = useMotionValue(0);
-  const mvY = useMotionValue(0);
-  const formRotateX = useSpring(useTransform(mvY, [-0.5, 0.5], [5, -5]), { stiffness: 150, damping: 20 });
-  const formRotateY = useSpring(useTransform(mvX, [-0.5, 0.5], [-5, 5]), { stiffness: 150, damping: 20 });
-
-  function handleTiltMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mvX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mvY.set((e.clientY - rect.top) / rect.height - 0.5);
-  }
-  function handleTiltLeave() {
-    mvX.set(0);
-    mvY.set(0);
-  }
-
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) {
@@ -154,9 +139,9 @@ export default function ContactPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="font-display text-4xl md:text-5xl font-bold text-white mb-4"
+          className="font-display text-4xl md:text-5xl font-semibold text-white mb-4"
         >
-          Let's Start Your <span className="text-gradient-gold">Growth Journey</span>
+          Tell us what you sell
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
@@ -175,7 +160,7 @@ export default function ContactPage() {
         >
           <a
             href="tel:+919828160900"
-            className="flex items-center gap-2 bg-brand-gold text-brand-dark font-semibold px-5 py-3 rounded-full hover:bg-brand-goldLight transition-colors"
+            className="flex items-center gap-2 bg-brand-green text-brand-dark font-semibold px-5 py-3 rounded-lg hover:bg-brand-mint transition-colors"
           >
             <Phone size={16} /> Call Now
           </a>
@@ -183,13 +168,13 @@ export default function ContactPage() {
             href={`https://wa.me/919828160900?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-white/10 border border-white/20 text-white font-semibold px-5 py-3 rounded-full hover:bg-white/20 transition-colors"
+            className="flex items-center gap-2 bg-white/10 border border-white/20 text-white font-semibold px-5 py-3 rounded-lg hover:bg-white/20 transition-colors"
           >
             <MessageCircle size={16} /> WhatsApp
           </a>
           <a
             href="mailto:mydigitalsetups@gmail.com"
-            className="flex items-center gap-2 bg-white/10 border border-white/20 text-white font-semibold px-5 py-3 rounded-full hover:bg-white/20 transition-colors"
+            className="flex items-center gap-2 bg-white/10 border border-white/20 text-white font-semibold px-5 py-3 rounded-lg hover:bg-white/20 transition-colors"
           >
             <Mail size={16} /> Email Us
           </a>
@@ -199,18 +184,18 @@ export default function ContactPage() {
       {/* ================= QUICK CONTACT INFO CARDS ================= */}
       <section className="py-16 px-6 bg-page border-b border-line">
         <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="text-center p-6 rounded-2xl border border-line shadow-sm">
+          <div className="text-center p-6 rounded-2xl border border-line">
             <Phone className="mx-auto text-accent mb-3" size={26} />
             <h3 className="font-display font-semibold text-ink mb-1">Phone / WhatsApp</h3>
             <p className="text-muted text-sm">+91-9828160900</p>
             <p className="text-muted text-sm">+91-7078588977</p>
           </div>
-          <div className="text-center p-6 rounded-2xl border border-line shadow-sm">
+          <div className="text-center p-6 rounded-2xl border border-line">
             <Mail className="mx-auto text-accent mb-3" size={26} />
             <h3 className="font-display font-semibold text-ink mb-1">Email</h3>
             <p className="text-muted text-sm">mydigitalsetups@gmail.com</p>
           </div>
-          <div className="text-center p-6 rounded-2xl border border-line shadow-sm">
+          <div className="text-center p-6 rounded-2xl border border-line">
             <Clock className="mx-auto text-accent mb-3" size={26} />
             <h3 className="font-display font-semibold text-ink mb-1">Office Hours</h3>
             <p className="text-muted text-sm">Mon–Sat, 10AM–7PM IST</p>
@@ -219,65 +204,44 @@ export default function ContactPage() {
       </section>
 
       {/* ================= CONTACT FORM ================= */}
-      <section className="relative py-28 px-6 bg-brand-darker overflow-hidden">
-        <motion.div
-          animate={{ opacity: [0.25, 0.45, 0.25] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute w-[36rem] h-[36rem] rounded-full bg-brand-gold/10 blur-[140px] -top-40 -left-40 pointer-events-none"
-        />
-        <motion.div
-          animate={{ opacity: [0.2, 0.4, 0.2] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute w-[30rem] h-[30rem] rounded-full bg-brand-goldLight/10 blur-[130px] -bottom-40 -right-20 pointer-events-none"
-        />
+      <section className="py-20 md:py-28 px-6 bg-wash">
 
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="text-center mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-3">
-              Tell us about your <span className="text-gradient-gold">business</span>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-3">
+              Tell us about your business
             </h2>
-            <p className="text-white/50">
+            <p className="text-muted">
               Fields marked with * are required. We'll get back to you within 24 hours.
             </p>
           </div>
 
-          <motion.div
-            onMouseMove={handleTiltMove}
-            onMouseLeave={handleTiltLeave}
-            style={{ rotateX: formRotateX, rotateY: formRotateY, transformPerspective: 1200 }}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative rounded-[28px] p-[1px] bg-gradient-to-br from-brand-gold/50 via-white/10 to-transparent shadow-[0_30px_90px_-25px_rgba(0,0,0,0.85)]"
-          >
-            <div className="rounded-[27px] bg-night/95 backdrop-blur-xl px-6 py-8 md:px-10 md:py-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+          <div className="bg-card border border-line rounded-2xl p-6 md:p-10">
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <FloatField icon={User} name="name" label="Full name*" required value={form.name} onChange={handleChange} />
-                  <FloatField icon={Phone} name="phone" label="Mobile / WhatsApp*" required value={form.phone} onChange={handleChange} />
+                  <FormField name="name" label="Full name*" required value={form.name} onChange={handleChange} />
+                  <FormField name="phone" label="Mobile / WhatsApp*" required value={form.phone} onChange={handleChange} />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <FloatField icon={Mail} name="email" type="email" label="Email address*" required value={form.email} onChange={handleChange} />
-                  <FloatField icon={Briefcase} name="businessName" label="Business / brand name" value={form.businessName} onChange={handleChange} />
+                  <FormField name="email" type="email" label="Email address*" required value={form.email} onChange={handleChange} />
+                  <FormField name="businessName" label="Business / brand name" value={form.businessName} onChange={handleChange} />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <FloatField icon={MapPin} name="city" label="City" value={form.city} onChange={handleChange} />
-                  <FloatSelect
-                    icon={Layers}
+                  <FormField name="city" label="City" value={form.city} onChange={handleChange} />
+                  <FormSelect
                     name="interestedService"
                     label="Service interested in*"
                     required
                     value={form.interestedService}
                     onChange={handleChange}
                     options={services}
-                    placeholder="Select a service*"
+                    placeholder="Select a service"
                   />
                 </div>
 
-                <FloatSelect
-                  icon={MessageCircle}
+                <FormSelect
                   name="preferredContact"
                   label="Preferred way to reach you"
                   value={form.preferredContact}
@@ -285,8 +249,7 @@ export default function ContactPage() {
                   options={["No preference", "Phone call", "WhatsApp", "Email"]}
                 />
 
-                <FloatTextArea
-                  icon={MessageSquare}
+                <FormTextArea
                   name="message"
                   label="How can we help?*"
                   required
@@ -295,30 +258,27 @@ export default function ContactPage() {
                   onChange={handleChange}
                 />
 
-                <motion.button
-                  whileHover={{ scale: 1.02, boxShadow: "0 15px 40px -10px rgba(212,175,55,0.55)" }}
-                  whileTap={{ scale: 0.97 }}
+                <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-brand-gold to-brand-goldLight text-brand-dark font-bold py-4 rounded-xl shadow-[0_10px_30px_-8px_rgba(212,175,55,0.5)] transition-all disabled:opacity-50"
+                  className="w-full flex items-center justify-center gap-2 bg-brand-dark text-white font-semibold py-4 rounded-lg hover:bg-brand-darker transition-colors disabled:opacity-60"
                 >
                   <Send size={16} />
                   {status === "sending" ? "Sending..." : "Submit enquiry"}
-                </motion.button>
+                </button>
 
                 {status === "sent" && (
-                  <p className="text-green-400 text-sm text-center bg-green-500/10 border border-green-500/30 rounded-lg py-2.5">
-                    Thanks! We'll get back to you soon. ✅
+                  <p role="status" className="text-green-800 text-center bg-green-50 border border-green-300 rounded-lg py-2.5">
+                    Thanks! We'll get back to you soon.
                   </p>
                 )}
                 {status === "error" && (
-                  <p className="text-red-400 text-sm text-center bg-red-500/10 border border-red-500/30 rounded-lg py-2.5">
+                  <p role="alert" className="text-red-800 text-center bg-red-50 border border-red-300 rounded-lg py-2.5">
                     Something went wrong. Please try again.
                   </p>
                 )}
               </form>
-            </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -326,8 +286,8 @@ export default function ContactPage() {
       <section className="py-24 px-6 bg-page">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
-              Our <span className="text-gradient-gold">Offices</span>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink">
+              Our Offices
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
@@ -338,7 +298,7 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-card border border-line rounded-2xl overflow-hidden shadow-sm"
+                className="bg-card border border-line rounded-2xl overflow-hidden"
               >
                 <iframe
                   title={`Map - ${office.city}`}
@@ -352,7 +312,7 @@ export default function ContactPage() {
                   className="w-full border-0"
                 />
                 <div className="p-6">
-                  <h3 className="font-display font-bold text-lg text-ink mb-3">
+                  <h3 className="font-display font-semibold text-lg text-ink mb-3">
                     {office.city}
                   </h3>
                   <p className="flex items-start gap-2 text-sm text-muted mb-2">
@@ -398,8 +358,8 @@ export default function ContactPage() {
       <section className="py-24 px-6 bg-wash">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
-              Quick <span className="text-gradient-gold">questions</span>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink">
+              Quick questions
             </h2>
           </div>
 
@@ -411,7 +371,7 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-card border border-line rounded-2xl p-6 shadow-sm"
+                className="bg-card border border-line rounded-2xl p-6"
               >
                 <div className="flex items-start gap-3 mb-2">
                   <CheckCircle2 size={18} className="text-accent shrink-0 mt-0.5" />
@@ -427,136 +387,54 @@ export default function ContactPage() {
   );
 }
 
-/* ---------- PREMIUM FORM FIELD COMPONENTS ---------- */
+/* ---------- FORM FIELDS ---------- */
 
-function FloatField({
-  icon: Icon,
-  name,
-  label,
-  value,
-  onChange,
-  type = "text",
-  required = false,
-}: {
-  icon: LucideIcon;
+const fieldClass =
+  "mt-1.5 w-full bg-white border border-ink/25 rounded-lg px-4 py-3 text-ink outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
+
+type FieldProps<E> = {
   name: string;
   label: string;
   value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  type?: string;
+  onChange: (e: React.ChangeEvent<E>) => void;
   required?: boolean;
-}) {
+};
+
+function FormField({ label, type = "text", ...input }: FieldProps<HTMLInputElement> & { type?: string }) {
   return (
-    <div className="relative">
-      <Icon size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-accent/70 pointer-events-none" />
-      <input
-        id={name}
-        name={name}
-        type={type}
-        required={required}
-        value={value}
-        onChange={onChange}
-        placeholder=" "
-        className="peer w-full bg-black/30 border border-white/10 rounded-xl pl-11 pr-4 pt-5 pb-2 text-white outline-none focus:border-brand-gold focus:shadow-[0_0_0_3px_rgba(212,175,55,0.15)] transition-all shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)]"
-      />
-      <label
-        htmlFor={name}
-        className="absolute left-11 top-1/2 -translate-y-1/2 text-white/40 text-sm transition-all pointer-events-none peer-focus:top-3 peer-focus:translate-y-0 peer-focus:text-[11px] peer-focus:text-accent peer-[:not(:placeholder-shown)]:top-3 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:text-white/50"
-      >
-        {label}
-      </label>
-    </div>
+    <label className="block font-medium">
+      {label}
+      <input type={type} className={fieldClass} {...input} />
+    </label>
   );
 }
 
-function FloatTextArea({
-  icon: Icon,
-  name,
-  label,
-  value,
-  onChange,
-  rows = 4,
-  required = false,
-}: {
-  icon: LucideIcon;
-  name: string;
-  label: string;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
-  rows?: number;
-  required?: boolean;
-}) {
+function FormTextArea({ label, ...input }: FieldProps<HTMLTextAreaElement> & { rows?: number }) {
   return (
-    <div className="relative">
-      <Icon size={16} className="absolute left-4 top-4 text-accent/70 pointer-events-none" />
-      <textarea
-        id={name}
-        name={name}
-        required={required}
-        rows={rows}
-        value={value}
-        onChange={onChange}
-        placeholder=" "
-        className="peer w-full bg-black/30 border border-white/10 rounded-xl pl-11 pr-4 pt-6 pb-2 text-white outline-none focus:border-brand-gold focus:shadow-[0_0_0_3px_rgba(212,175,55,0.15)] transition-all shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)] resize-none"
-      />
-      <label
-        htmlFor={name}
-        className="absolute left-11 top-4 text-white/40 text-sm transition-all pointer-events-none peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-accent peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:text-white/50"
-      >
-        {label}
-      </label>
-    </div>
+    <label className="block font-medium">
+      {label}
+      <textarea className={fieldClass} {...input} />
+    </label>
   );
 }
 
-function FloatSelect({
-  icon: Icon,
-  name,
+function FormSelect({
   label,
-  value,
-  onChange,
   options,
-  required = false,
   placeholder,
-}: {
-  icon: LucideIcon;
-  name: string;
-  label: string;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
-  options: string[];
-  required?: boolean;
-  placeholder?: string;
-}) {
+  ...input
+}: FieldProps<HTMLSelectElement> & { options: string[]; placeholder?: string }) {
   return (
-    <div>
-      <label className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/40 mb-2">
-        <Icon size={13} className="text-accent/70" /> {label}
-      </label>
-      <div className="relative">
-        <select
-          name={name}
-          required={required}
-          value={value}
-          onChange={onChange}
-          className="w-full appearance-none bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white/80 outline-none focus:border-brand-gold focus:shadow-[0_0_0_3px_rgba(212,175,55,0.15)] transition-all shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)]"
-        >
-          {placeholder && (
-            <option value="" className="bg-night">
-              {placeholder}
-            </option>
-          )}
-          {options.map((o) => (
-            <option key={o} value={o} className="bg-night">
-              {o}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          size={16}
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-accent/70 pointer-events-none"
-        />
-      </div>
-    </div>
+    <label className="block font-medium">
+      {label}
+      <select className={fieldClass} {...input}>
+        {placeholder && <option value="">{placeholder}</option>}
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

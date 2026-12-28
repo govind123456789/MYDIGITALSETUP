@@ -53,9 +53,9 @@ export default function AdminUsersPage() {
             placeholder="Search by name or email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="bg-black/30 border border-white/10 rounded-lg px-4 py-2 outline-none focus:border-brand-gold"
+            className="bg-black/30 border border-white/10 rounded-lg px-4 py-2 outline-none focus:border-brand-green"
           />
-          <button onClick={exportCSV} className="bg-brand-gold text-brand-dark px-4 py-2 rounded-lg font-semibold">
+          <button onClick={exportCSV} className="bg-brand-green text-brand-dark px-4 py-2 rounded-lg font-semibold">
             Export CSV
           </button>
         </div>

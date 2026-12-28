@@ -9,8 +9,6 @@ import ProfitCalculator from "@/components/ProfitCalculator";
 
 type Plan = {
   name: string;
-  ribbon: string;
-  ribbonColor: string;
   priceINR: number;
   priceUSD: number;
   tagline: string;
@@ -21,8 +19,6 @@ type Plan = {
 const plans: Plan[] = [
   {
     name: "Startup",
-    ribbon: "STARTUP",
-    ribbonColor: "from-sky-500 to-blue-600",
     priceINR: 9999,
     priceUSD: 120,
     tagline: "For India Marketplace",
@@ -45,8 +41,6 @@ const plans: Plan[] = [
   },
   {
     name: "Silver",
-    ribbon: "SILVER",
-    ribbonColor: "from-amber-300 to-yellow-500",
     priceINR: 14999,
     priceUSD: 180,
     tagline: "For India Marketplace",
@@ -72,8 +66,6 @@ const plans: Plan[] = [
   },
   {
     name: "Gold",
-    ribbon: "GOLD",
-    ribbonColor: "from-emerald-400 to-green-600",
     priceINR: 24990,
     priceUSD: 299,
     tagline: "For India Marketplace",
@@ -99,8 +91,6 @@ const plans: Plan[] = [
   },
   {
     name: "Premium",
-    ribbon: "PREMIUM",
-    ribbonColor: "from-orange-400 to-orange-600",
     priceINR: 41500,
     priceUSD: 499,
     tagline: "For India Marketplace",
@@ -125,8 +115,6 @@ const plans: Plan[] = [
   },
   {
     name: "Platinum",
-    ribbon: "PLATINUM",
-    ribbonColor: "from-rose-400 to-pink-600",
     priceINR: 82999,
     priceUSD: 999,
     tagline: "For India Marketplace",
@@ -162,19 +150,14 @@ export default function PricingPage() {
       {/* ================= HERO ================= */}
       <section className="relative overflow-hidden hero-gradient px-6 pt-32 pb-20 text-center">
         {/* floating glow orbs */}
-        <motion.div
-          className="absolute -top-20 -left-20 w-72 h-72 bg-brand-gold/20 rounded-full blur-3xl"
-          animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
 
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="relative font-display text-4xl md:text-5xl font-bold text-white mb-3"
+          className="relative font-display text-4xl md:text-5xl font-semibold text-white mb-3"
         >
-          Account Management <span className="text-gradient-gold">Services</span>
+          Account Management Services
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
@@ -194,7 +177,7 @@ export default function PricingPage() {
         >
           <button
             onClick={() => setCurrency("inr")}
-            className={`relative flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-semibold transition-colors z-10 ${
+            className={`relative flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-semibold transition-colors z-10 ${
               currency === "inr" ? "text-brand-dark" : "text-white/70"
             }`}
           >
@@ -205,11 +188,11 @@ export default function PricingPage() {
                 transition={{ type: "spring", duration: 0.4 }}
               />
             )}
-            <IndianRupee size={14} /> India Rupee
+            <IndianRupee size={14} /> Indian Rupee
           </button>
           <button
             onClick={() => setCurrency("usd")}
-            className={`relative flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-semibold transition-colors z-10 ${
+            className={`relative flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-semibold transition-colors z-10 ${
               currency === "usd" ? "text-brand-dark" : "text-white/70"
             }`}
           >
@@ -226,74 +209,29 @@ export default function PricingPage() {
       </section>
 
       {/* ================= PRICING CARDS ================= */}
-      <section className="py-24 px-6 bg-brand-darker">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 items-start">
-          {plans.map((plan, i) => (
-            <motion.div
-              key={plan.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              whileHover={{ y: -10 }}
-              className={`relative flex flex-col bg-night border rounded-2xl p-6 overflow-hidden ${
-                plan.popular
-                  ? "border-brand-gold shadow-[0_0_35px_rgba(212,175,55,0.25)] lg:scale-105"
-                  : "border-white/10"
-              }`}
-            >
-              {plan.popular && (
-                <motion.span
-                  initial={{ opacity: 0, y: -8 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="absolute top-0 left-1/2 -translate-x-1/2 bg-brand-gold text-brand-dark text-[10px] font-bold uppercase tracking-widest px-4 py-1 rounded-b-lg"
-                >
-                  Most Popular
-                </motion.span>
-              )}
+      <section className="py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto grid gap-px bg-line border border-line rounded-2xl overflow-hidden sm:grid-cols-2 xl:grid-cols-5">
+          {plans.map((plan) => (
+            <div key={plan.name} className={`flex flex-col p-6 ${plan.popular ? "bg-night text-white" : "bg-card"}`}>
+              <h2 className="flex items-center justify-between gap-2 font-display font-semibold text-xl">
+                {plan.name}
+                {plan.popular && <span className="text-sm font-medium text-brand-mint">Most popular</span>}
+              </h2>
+              <p className="mt-5 font-display text-4xl font-semibold">
+                {currency === "inr" ? `₹${plan.priceINR.toLocaleString("en-IN")}` : `$${plan.priceUSD}`}
+              </p>
+              <p className="mt-1 text-sm text-muted">a month, {plan.tagline.charAt(0).toLowerCase() + plan.tagline.slice(1)}</p>
 
-              {/* corner ribbon */}
-              <div
-                className={`absolute top-0 right-0 w-28 h-28 overflow-hidden pointer-events-none`}
-              >
-                <div
-                  className={`absolute top-[18px] right-[-34px] w-[140px] rotate-45 bg-gradient-to-r ${plan.ribbonColor} text-white text-[10px] font-bold uppercase tracking-widest text-center py-1 shadow-md`}
-                >
-                  {plan.ribbon}
-                </div>
-              </div>
-
-              <h3 className="text-muted font-display font-semibold text-lg mt-3">{plan.name}</h3>
-
-              <div className="mt-2 mb-1">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={currency}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
-                    className="font-display text-3xl font-bold text-white inline-block"
-                  >
-                    {currency === "inr" ? `₹${plan.priceINR.toLocaleString("en-IN")}` : `$${plan.priceUSD}`}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-              <p className="text-xs text-muted mb-6">{plan.tagline}</p>
-
-              <ul className="space-y-2.5 mb-8 flex-1">
+              <ul className="space-y-2.5 mt-7 mb-8 flex-1">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-[13px] text-muted leading-snug">
-                    <Check size={14} className="text-accent mt-0.5 shrink-0" />
+                  <li key={f} className="flex items-start gap-2.5 text-sm">
+                    <Check size={16} className="text-accent mt-0.5 shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
               </ul>
 
-              <motion.a
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
+              <a
                 href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
                   `Hi, I'm interested in the ${plan.name} plan (${
                     currency === "inr" ? `₹${plan.priceINR}` : `$${plan.priceUSD}`
@@ -301,15 +239,13 @@ export default function PricingPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`text-center border rounded-full py-2.5 text-xs font-bold uppercase tracking-widest transition-colors ${
-                  plan.popular
-                    ? "bg-brand-gold border-brand-gold text-brand-dark hover:bg-brand-goldLight"
-                    : "border-white/20 text-white hover:bg-white hover:text-brand-dark"
+                className={`text-center rounded-lg py-3 font-semibold transition-colors ${
+                  plan.popular ? "bg-brand-green text-brand-dark hover:bg-brand-mint" : "border border-ink/25 hover:border-ink"
                 }`}
               >
-                Send Message
-              </motion.a>
-            </motion.div>
+                Ask about {plan.name}
+              </a>
+            </div>
           ))}
         </div>
       </section>
@@ -323,7 +259,7 @@ export default function PricingPage() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-display text-3xl md:text-4xl font-bold text-white mb-6 max-w-xl mx-auto"
+          className="font-display text-3xl md:text-4xl font-semibold text-white mb-6 max-w-xl mx-auto"
         >
           Not sure which plan fits your business?
         </motion.h2>
@@ -336,9 +272,9 @@ export default function PricingPage() {
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-white text-ink px-8 py-3.5 rounded-full font-semibold hover:bg-brand-gold transition-colors inline-block"
+          className="bg-white text-ink px-8 py-3.5 rounded-lg font-semibold hover:bg-brand-green transition-colors inline-block"
         >
-          Talk to Us →
+          Talk to us
         </a>
       </section>
     </>

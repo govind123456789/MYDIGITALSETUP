@@ -34,11 +34,11 @@ export default function ForgotPasswordPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-black/30 border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-brand-gold"
+              className="w-full bg-black/30 border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-brand-green"
             />
             <button
               type="submit"
-              className="w-full bg-brand-gold text-brand-dark font-semibold py-3 rounded-lg hover:scale-[1.02] transition-transform"
+              className="w-full bg-brand-green text-brand-dark font-semibold py-3 rounded-lg hover:scale-[1.02] transition-transform"
             >
               Send Reset Link
             </button>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { MapPin, ChevronDown, ChevronRight, Star } from "lucide-react";
+import { MapPin, ChevronDown, ChevronRight } from "lucide-react";
 
 /* ---------- DATA ---------- */
 
@@ -136,9 +136,9 @@ export default function PanIndiaPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="font-display text-4xl md:text-6xl font-bold leading-tight max-w-3xl text-white"
+            className="font-display text-4xl md:text-6xl font-semibold leading-tight max-w-3xl text-white"
           >
-            <span className="text-gradient-gold">Make Your Business Online</span>
+            Make Your Business Online
             {" — "}
             <span className="text-white">Anywhere in India</span>
           </motion.h1>
@@ -161,7 +161,7 @@ export default function PanIndiaPage() {
           >
             <Link
               href="/contact-us"
-              className="bg-gradient-to-r from-brand-gold to-brand-goldLight text-brand-dark px-7 py-3.5 rounded-full font-semibold hover:shadow-[0_0_30px_rgba(212,175,55,0.35)] transition-shadow"
+              className="bg-brand-green hover:bg-brand-mint text-brand-dark px-7 py-3.5 rounded-lg font-semibold"
             >
               Free Local Consultation
             </Link>
@@ -173,20 +173,17 @@ export default function PanIndiaPage() {
       </section>
 
       {/* ================= INTRO ================= */}
-      <section className="py-20 px-6 bg-brand-darker text-center">
-        <span className="inline-block text-accent text-xs font-semibold uppercase tracking-widest mb-4">
-          Pan-India Service
-        </span>
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+      <section className="py-20 px-6 bg-wash text-center">
+        <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-4">
           One Growth Team — Wherever You Do Business in India
         </h2>
-        <p className="text-white/60 max-w-2xl mx-auto">
+        <p className="text-muted max-w-2xl mx-auto">
           Remote-first coordination backed by our teams in Meerut and Rajasthan.
         </p>
       </section>
 
       {/* ================= COVERAGE REGIONS ================= */}
-      <section className="py-20 px-6 bg-night">
+      <section className="py-20 px-6 bg-page">
         <div className="max-w-6xl mx-auto space-y-16">
           {regions.map((region, ri) => (
             <motion.div
@@ -198,26 +195,26 @@ export default function PanIndiaPage() {
             >
               <div className="flex items-center gap-2 mb-2">
                 <MapPin size={18} className="text-accent" />
-                <h3 className="font-display text-xl md:text-2xl font-bold text-accent">
+                <h3 className="font-display text-xl md:text-2xl font-semibold text-accent">
                   {region.title}
                 </h3>
               </div>
-              <p className="text-white/60 max-w-3xl mb-6">{region.desc}</p>
+              <p className="text-muted max-w-3xl mb-6">{region.desc}</p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {region.areas.map((area) => (
                   <div
                     key={area.city}
-                    className="bg-night border border-white/10 rounded-xl p-5"
+                    className="bg-card border border-line rounded-xl p-5"
                   >
-                    <h4 className="font-display font-semibold text-white mb-3">
+                    <h4 className="font-display font-semibold text-ink mb-3">
                       {area.city}
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {area.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs text-white/70 bg-white/5 border border-white/10 rounded-full px-3 py-1"
+                          className="text-xs text-ink bg-wash rounded px-3 py-1"
                         >
                           {tag}
                         </span>
@@ -232,27 +229,27 @@ export default function PanIndiaPage() {
       </section>
 
       {/* ================= OUR PHYSICAL OFFICES ================= */}
-      <section className="py-20 px-6 bg-brand-darker">
+      <section className="py-20 px-6 bg-wash">
         <div className="max-w-4xl mx-auto">
-          <h3 className="font-display text-xl font-bold text-white mb-6">
+          <h3 className="font-display text-xl font-semibold text-ink mb-6">
             Our Physical Offices
           </h3>
           <div className="space-y-4 mb-8">
             {offices.map((office) => (
               <div
                 key={office.name}
-                className="bg-night border border-white/10 rounded-xl p-6"
+                className="bg-card border border-line rounded-xl p-6"
               >
-                <h4 className="font-display font-bold text-accent mb-1">
+                <h4 className="font-display font-semibold text-accent mb-1">
                   {office.name}
                 </h4>
-                <p className="text-white/70 text-sm">{office.address}</p>
-                <p className="text-white/60 text-sm mt-1">{office.tag}</p>
+                <p className="text-muted text-sm">{office.address}</p>
+                <p className="text-muted text-sm mt-1">{office.tag}</p>
               </div>
             ))}
           </div>
 
-          <p className="text-white/50 text-sm leading-relaxed">
+          <p className="text-muted text-sm leading-relaxed">
             My Digital Setups is a pan-India marketplace management and
             business growth agency helping sellers go online across India.
             With offices in Meerut and Falna (Rajasthan), we serve ecommerce
@@ -278,7 +275,7 @@ export default function PanIndiaPage() {
       <section className="py-24 px-6 bg-wash">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3">
               Pan-India Service FAQs
             </h2>
             <p className="text-muted">
@@ -294,7 +291,7 @@ export default function PanIndiaPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
-                className="bg-card border border-line rounded-2xl overflow-hidden shadow-sm"
+                className="bg-card border border-line rounded-2xl overflow-hidden"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
@@ -330,18 +327,8 @@ export default function PanIndiaPage() {
 
       {/* ================= CTA ================= */}
       <section className="py-24 px-6 bg-night relative overflow-hidden">
-        <motion.div
-          animate={{ opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute w-[34rem] h-[34rem] rounded-full bg-brand-gold/20 blur-[130px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-        />
         <div className="max-w-2xl mx-auto text-center relative z-10">
-          <div className="flex justify-center gap-1 mb-5">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} size={16} className="text-accent fill-brand-gold" />
-            ))}
-          </div>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-white mb-4">
             Ready to Grow Anywhere in India?
           </h2>
           <p className="text-white/60 mb-8">
@@ -350,7 +337,7 @@ export default function PanIndiaPage() {
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="tel:+919828160900"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-gold to-brand-goldLight text-brand-dark px-8 py-4 rounded-full font-semibold hover:shadow-[0_0_30px_rgba(212,175,55,0.35)] transition-shadow"
+              className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-mint text-brand-dark px-8 py-4 rounded-lg font-semibold"
             >
               Call +91 9828160900
             </a>
@@ -358,13 +345,13 @@ export default function PanIndiaPage() {
               href="https://wa.me/919828160900?text=Hi%20My%20Digital%20Setups!%20I'm%20interested%20in%20growing%20my%20business%20across%20marketplaces."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-green-500 text-brand-dark px-8 py-4 rounded-full font-semibold hover:bg-green-400 transition-colors"
+              className="inline-flex items-center gap-2 border border-white/30 text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/10 transition-colors"
             >
               WhatsApp Now
             </a>
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 border border-white/20 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-2 border border-white/20 text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/10 transition-colors"
             >
               Fill Contact Form ↓
             </Link>

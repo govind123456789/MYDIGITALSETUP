@@ -1,5 +1,6 @@
 import Link from "next/link";
-import BrandLogo from "@/components/BrandLogo";
+import { Facebook, Instagram } from "lucide-react";
+import BrandLogo, { NablaXLogo } from "@/components/BrandLogo";
 import { platformGroups } from "@/lib/platforms";
 import { serviceGroups } from "@/lib/services";
 
@@ -20,12 +21,37 @@ const columns = [
   },
 ];
 
+const social = [
+  { name: "Instagram", href: "https://www.instagram.com/mydigital_setups", Icon: Instagram },
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61592303164597", Icon: Facebook },
+];
+
 export default function Footer() {
   return (
     <footer className="bg-brand-darker text-ink">
       <div className="max-w-6xl mx-auto px-6 pt-14 pb-10">
         <div className="flex flex-col lg:flex-row lg:justify-between gap-8 pb-10 border-b border-line">
-          <BrandLogo className="self-start" />
+          <div>
+            <div className="flex items-center gap-3 sm:gap-4">
+              <BrandLogo dark />
+              <span className="h-8 w-px bg-line" aria-hidden="true" />
+              <NablaXLogo dark compact />
+            </div>
+            <div className="mt-6 flex gap-3">
+              {social.map(({ name, href, Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  className="grid place-items-center w-11 h-11 rounded-lg border border-line text-white hover:bg-white/10 transition-colors"
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
+          </div>
           <address className="not-italic text-sm text-muted grid sm:grid-cols-3 gap-6">
             <p>
               Shyam Plaza, Baghpat Road
