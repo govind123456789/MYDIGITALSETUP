@@ -1,0 +1,123 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import Providers from "./providers";
+
+const siteUrl = "https://mydigitalsetups.in";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "My Digital Setups | E-Commerce Account Management & Website Development Agency",
+    template: "%s | My Digital Setups",
+  },
+  description:
+    "My Digital Setups helps Indian businesses grow online with Amazon, Flipkart, Meesho & Myntra account management, website development, SEO, and GST/business registration — serving Meerut, Falna (Rajasthan) & Pan-India.",
+  keywords: [
+    "e-commerce account management",
+    "Amazon seller account management India",
+    "Flipkart account management",
+    "Meesho account management",
+    "marketplace account management agency",
+    "website development Meerut",
+    "digital marketing Rajasthan",
+    "GST registration agency",
+  ],
+  authors: [{ name: "My Digital Setups" }],
+  creator: "My Digital Setups",
+  publisher: "My Digital Setups",
+  formatDetection: { email: false, address: false, telephone: true },
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: siteUrl,
+    siteName: "My Digital Setups",
+    title: "My Digital Setups | E-Commerce Account Management & Website Development Agency",
+    description:
+      "Amazon, Flipkart, Meesho & Myntra account management, website development, SEO and business registration for Indian sellers — Pan-India service.",
+    images: [{ url: "/images/logo-dark-bg.svg", width: 160, height: 40, alt: "My Digital Setups" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "My Digital Setups | E-Commerce Growth Agency",
+    description:
+      "Amazon, Flipkart, Meesho & Myntra account management, website development, SEO and business registration for Indian sellers.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+};
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "My Digital Setups",
+  url: siteUrl,
+  logo: `${siteUrl}/images/logo-dark-bg.svg`,
+  image: `${siteUrl}/images/logo-dark-bg.svg`,
+  description:
+    "E-commerce account management (Amazon, Flipkart, Meesho, Myntra, Nykaa, Blinkit and more), website development, SEO/SMO, and business registration services (GST, IEC, Trademark, MSME) for sellers across India.",
+  email: "mydigitalsetups@gmail.com",
+  telephone: "+91-9468810901",
+  priceRange: "₹₹",
+  areaServed: { "@type": "Country", name: "India" },
+  sameAs: [
+    "https://www.instagram.com/mydigital_setups",
+    "https://www.facebook.com/profile.php?id=61592303164597",
+  ],
+  location: [
+    {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Shyam Plaza, Baghpat Road",
+        addressLocality: "Meerut",
+        addressRegion: "Uttar Pradesh",
+        postalCode: "250002",
+        addressCountry: "IN",
+      },
+      telephone: "+91-7078588977",
+    },
+    {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Falna",
+        addressRegion: "Rajasthan",
+        postalCode: "306116",
+        addressCountry: "IN",
+      },
+      telephone: "+91-9468810901",
+    },
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+      </head>
+      <body className="bg-white text-brand-dark font-sans antialiased">
+        <Providers>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <WhatsAppButton />
+        </Providers>
+      </body>
+    </html>
+  );
+}

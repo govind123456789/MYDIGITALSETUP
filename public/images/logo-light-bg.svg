@@ -1,0 +1,55 @@
+<svg width="820" height="170" viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cart wheels -->
+  <circle cx="70" cy="140" r="16" fill="#0f2e4c" stroke="#3ecf6b" stroke-width="3"/>
+  <circle cx="70" cy="140" r="6" fill="#3ecf6b"/>
+  <circle cx="128" cy="140" r="16" fill="#0f2e4c" stroke="#3ecf6b" stroke-width="3"/>
+  <circle cx="128" cy="140" r="6" fill="#3ecf6b"/>
+
+  <!-- Cart handle -->
+  <path d="M18 22 h30 c8 0 12 4 14 10 l4 12" fill="none" stroke="#0f2e4c" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Price tag -->
+  <path d="M40 55 l16 -14 l14 2 l2 14 l-16 14 z" fill="#8fd97a" stroke="#0f2e4c" stroke-width="2.5"/>
+  <circle cx="48" cy="55" r="2.5" fill="#0f2e4c"/>
+
+  <!-- Cart basket -->
+  <path d="M46 62 h120 l-14 68 c-1 5 -5 8 -10 8 h-72 c-5 0 -9 -3 -10 -8 z"
+        fill="none" stroke="#3ecf6b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- basket grid lines -->
+  <line x1="60" y1="62" x2="70" y2="138" stroke="#3ecf6b" stroke-width="2.5" opacity="0.8"/>
+  <line x1="80" y1="62" x2="86" y2="138" stroke="#3ecf6b" stroke-width="2.5" opacity="0.8"/>
+  <line x1="100" y1="62" x2="102" y2="138" stroke="#3ecf6b" stroke-width="2.5" opacity="0.8"/>
+  <line x1="120" y1="62" x2="118" y2="138" stroke="#3ecf6b" stroke-width="2.5" opacity="0.8"/>
+  <line x1="140" y1="62" x2="134" y2="138" stroke="#3ecf6b" stroke-width="2.5" opacity="0.8"/>
+  <line x1="50" y1="82" x2="152" y2="82" stroke="#3ecf6b" stroke-width="2.5" opacity="0.8"/>
+  <line x1="48" y1="103" x2="150" y2="103" stroke="#3ecf6b" stroke-width="2.5" opacity="0.8"/>
+  <line x1="45" y1="124" x2="147" y2="124" stroke="#3ecf6b" stroke-width="2.5" opacity="0.8"/>
+
+  <!-- Wifi signal -->
+  <g transform="translate(78,8)">
+    <path d="M0 34 a34 34 0 0 1 68 0" fill="none" stroke="#3ecf6b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M10 34 a24 24 0 0 1 48 0" fill="none" stroke="#57e08a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M20 34 a14 14 0 0 1 28 0" fill="none" stroke="#7fe8a3" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="34" cy="36" r="6" fill="#3ecf6b"/>
+  </g>
+
+  <!-- Stars -->
+  <g fill="#f5b942">
+    <path d="M100 8 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z"/>
+    <path d="M132 2 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z"/>
+    <path d="M158 22 l2.5 6 6 0.7 -4.3 4.3 1 6 -5.2 -2.6 -5.2 2.6 1 -6 -4.3 -4.3 6 -0.7 z"/>
+  </g>
+
+  <!-- Cursor arrow pointing to text -->
+  <path d="M168 60 l38 22 -15 4 9 16 -9 5 -9 -16 -12 10 z" fill="#0f2e4c" stroke="#e8f5ee" stroke-width="1.5"/>
+
+  <!-- Wordmark -->
+  <text x="235" y="95" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="46" fill="#0f2e4c">My Digital Setups</text>
+
+  <!-- Underline -->
+  <line x1="235" y1="106" x2="800" y2="106" stroke="#0f2e4c" stroke-width="3"/>
+
+  <!-- Tagline -->
+  <text x="235" y="130" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="17" letter-spacing="2" fill="#5b6b7a">WEBSITES &amp; E-COMMERCE</text>
+  <text x="235" y="152" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="17" letter-spacing="4" fill="#5b6b7a">SOLUTIONS</text>
+</svg>
