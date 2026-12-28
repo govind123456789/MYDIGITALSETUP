@@ -35,6 +35,7 @@ export function toggleMotion() {
   } catch {
     // Storage is blocked: the choice lasts until the page is reloaded.
   }
+  document.documentElement.classList.toggle("still", paused);
   listeners.forEach((listener) => listener());
 }
 
