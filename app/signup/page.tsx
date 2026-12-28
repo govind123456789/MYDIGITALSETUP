@@ -67,9 +67,9 @@ export default function SignupPage() {
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md bg-white/[0.03] border border-white/10 rounded-2xl p-8 backdrop-blur-sm"
       >
-        <span className="text-brand-gold text-xs uppercase tracking-widest">Get started</span>
+        <span className="text-accent text-xs uppercase tracking-widest">Get started</span>
         <h1 className="font-display text-2xl font-semibold mt-2 mb-2">Create your account</h1>
-        <p className="text-zinc-400 text-sm mb-6">
+        <p className="text-muted text-sm mb-6">
           Join My Digital Setups and grow your business online.
         </p>
 
@@ -99,9 +99,9 @@ export default function SignupPage() {
           </button>
         </form>
 
-        <p className="text-sm text-zinc-400 mt-6 text-center">
+        <p className="text-sm text-muted mt-6 text-center">
           Already have an account?{" "}
-          <Link href="/login" className="text-brand-gold hover:underline">Log in</Link>
+          <Link href="/login" className="text-accent hover:underline">Log in</Link>
         </p>
       </motion.div>
     </section>

@@ -92,7 +92,7 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="bg-nx-card text-zinc-50">
+    <main className="bg-page text-ink">
       <section className="bg-brand-darker pt-36 pb-16 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
@@ -101,8 +101,8 @@ export default function PrivacyPolicyPage() {
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-5"
           >
-            <Lock size={15} className="text-brand-gold" />
-            <span className="text-xs font-medium text-gray-300">Legal</span>
+            <Lock size={15} className="text-accent" />
+            <span className="text-xs font-medium text-muted">Legal</span>
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
@@ -112,7 +112,7 @@ export default function PrivacyPolicyPage() {
           >
             Privacy Policy
           </motion.h1>
-          <p className="text-zinc-400 text-sm">Last updated: July 2026</p>
+          <p className="text-muted text-sm">Last updated: July 2026</p>
         </div>
       </section>
 
@@ -126,12 +126,12 @@ export default function PrivacyPolicyPage() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.4, delay: (i % 4) * 0.05 }}
             >
-              <h2 className="text-lg md:text-xl font-semibold text-zinc-50 mb-3">
+              <h2 className="text-lg md:text-xl font-semibold text-ink mb-3">
                 {sec.title}
               </h2>
               <div className="space-y-3">
                 {sec.body.map((p, j) => (
-                  <p key={j} className="text-zinc-400 text-sm md:text-base leading-relaxed">
+                  <p key={j} className="text-muted text-sm md:text-base leading-relaxed">
                     {p}
                   </p>
                 ))}
@@ -140,9 +140,9 @@ export default function PrivacyPolicyPage() {
           ))}
         </div>
 
-        <div className="mt-14 flex items-start gap-3 bg-nx-card border border-white/10 rounded-2xl p-5">
-          <ShieldCheck size={20} className="text-brand-gold shrink-0 mt-0.5" />
-          <p className="text-sm text-zinc-400 leading-relaxed">
+        <div className="mt-14 flex items-start gap-3 bg-wash border border-line rounded-2xl p-5">
+          <ShieldCheck size={20} className="text-accent shrink-0 mt-0.5" />
+          <p className="text-sm text-muted leading-relaxed">
             We take your privacy seriously. If you have any concerns about how your data is handled,
             reach out to us before sharing sensitive business documents or credentials.
           </p>

@@ -5,7 +5,7 @@ export default function AdminContentPage() {
   return (
     <section className="min-h-screen px-6 pt-28 pb-12 max-w-3xl mx-auto">
       <h1 className="text-3xl font-bold mb-2">Site Content Editor</h1>
-      <p className="text-zinc-400">
+      <p className="text-muted">
         Not built yet. Plan: add input fields here for each SiteContent key
         (hero_heading, stat_clients, stat_stores, stat_happy_clients, etc.),
         save via a PUT /api/content route, then update app/page.tsx to fetch

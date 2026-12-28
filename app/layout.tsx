@@ -17,11 +17,20 @@ const geistMono = localFont({
   weight: "100 900",
   preload: false,
 });
-const instrumentSerif = localFont({
-  src: "./fonts/InstrumentSerif-Italic.woff2",
-  variable: "--font-serif-display",
-  weight: "400",
-  style: "italic",
+const archivo = localFont({
+  src: "./fonts/Archivo-Variable.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
+// The main file has no rupee sign, so prices take it from this small one.
+const archivoRupee = localFont({
+  src: "./fonts/Archivo-Rupee.woff2",
+  variable: "--font-archivo-rupee",
+  weight: "100 900",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
 const siteUrl = "https://mydigitalsetups.in";
@@ -123,14 +132,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${archivoRupee.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
       </head>
-      <body className="bg-nx-base text-zinc-200 font-sans antialiased">
+      <body className="bg-page text-ink font-sans antialiased">
         <Providers>
           <Navbar />
           <main>{children}</main>

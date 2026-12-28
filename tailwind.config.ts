@@ -1,5 +1,8 @@
 import type { Config } from "tailwindcss";
 
+// Text and line colours come from CSS variables in globals.css, which flip on dark surfaces.
+const surface = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -8,25 +11,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ink: surface("ink"),
+        muted: surface("muted"),
+        line: surface("line"),
+        accent: surface("accent"), // gold that stays readable on the surface it sits on
+        page: "#F6F8F5",
+        wash: "#E8EEE8",
+        card: "#FFFFFF",
+        night: "#0C1F19",
         brand: {
-          dark: "#08080A", // text on gold and white
-          darker: "#050505",
-          gold: "#D4AF37",
+          dark: "#0C1F19",
+          darker: "#081712",
+          gold: "#D4AF37", // shared with Nabla-X
           goldLight: "#F1D97B",
-          green: "#3ECF6B", // My Digital Setups green, used in the logo
-        },
-        // Dark surfaces shared with the Nabla-X site.
-        nx: {
-          base: "#08080A",
-          alt: "#0B0C0F",
-          card: "#101114",
-          raised: "#17181C",
+          green: "#3ECF6B",
         },
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "Menlo", "monospace"],
-        serif: ["var(--font-serif-display)", "Georgia", "serif"],
+        display: ["var(--font-archivo)", "var(--font-archivo-rupee)", "var(--font-geist-sans)", "sans-serif"],
       },
       animation: {
         marquee: "marquee 30s linear infinite",

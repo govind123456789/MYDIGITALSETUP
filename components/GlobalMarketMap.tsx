@@ -36,10 +36,10 @@ export default function GlobalMarketMap() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="py-24 px-6 bg-nx-base text-white overflow-hidden">
+    <section className="py-24 px-6 bg-night text-white overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
-          <span className="inline-block bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+          <span className="inline-block bg-brand-gold/10 border border-brand-gold/30 text-accent text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
             Global Market
           </span>
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">
@@ -97,7 +97,7 @@ export default function GlobalMarketMap() {
                 >
                   <span className="absolute -left-1 -top-1 w-2 h-2 sm:-left-1.5 sm:-top-1.5 sm:w-3 sm:h-3">
                     <span className="absolute inset-0 rounded-full bg-brand-gold motion-safe:animate-ping opacity-60" />
-                    <span className="absolute inset-0 rounded-full bg-brand-gold ring-2 ring-nx-base" />
+                    <span className="absolute inset-0 rounded-full bg-brand-gold ring-2 ring-night" />
                   </span>
                   <span
                     className={`absolute ${m.label} whitespace-nowrap rounded bg-brand-darker/80 px-1.5 py-0.5 text-[10px] sm:text-sm font-medium leading-tight`}
@@ -115,7 +115,7 @@ export default function GlobalMarketMap() {
             <Link
               key={p.href}
               href={p.href}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold hover:border-brand-gold hover:text-brand-gold transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold hover:border-brand-gold hover:text-accent transition-colors"
             >
               {p.name} <ArrowRight size={14} />
             </Link>

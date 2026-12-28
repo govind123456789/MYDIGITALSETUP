@@ -167,19 +167,7 @@ export default function PricingPage() {
           animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
-        <motion.div
-          className="absolute -bottom-24 -right-10 w-80 h-80 bg-purple-600/20 rounded-full blur-3xl"
-          animate={{ x: [0, -25, 0], y: [0, -15, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        />
 
-        <motion.span
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-5"
-        >
-          Simple, Transparent Pricing
-        </motion.span>
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -207,13 +195,13 @@ export default function PricingPage() {
           <button
             onClick={() => setCurrency("inr")}
             className={`relative flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-semibold transition-colors z-10 ${
-              currency === "inr" ? "text-zinc-50" : "text-white/70"
+              currency === "inr" ? "text-brand-dark" : "text-white/70"
             }`}
           >
             {currency === "inr" && (
               <motion.span
                 layoutId="currency-pill"
-                className="absolute inset-0 bg-nx-card rounded-full -z-10"
+                className="absolute inset-0 bg-card rounded-full -z-10"
                 transition={{ type: "spring", duration: 0.4 }}
               />
             )}
@@ -222,13 +210,13 @@ export default function PricingPage() {
           <button
             onClick={() => setCurrency("usd")}
             className={`relative flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-semibold transition-colors z-10 ${
-              currency === "usd" ? "text-zinc-50" : "text-white/70"
+              currency === "usd" ? "text-brand-dark" : "text-white/70"
             }`}
           >
             {currency === "usd" && (
               <motion.span
                 layoutId="currency-pill"
-                className="absolute inset-0 bg-nx-card rounded-full -z-10"
+                className="absolute inset-0 bg-card rounded-full -z-10"
                 transition={{ type: "spring", duration: 0.4 }}
               />
             )}
@@ -248,7 +236,7 @@ export default function PricingPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
               whileHover={{ y: -10 }}
-              className={`relative flex flex-col bg-[#12141a] border rounded-2xl p-6 overflow-hidden ${
+              className={`relative flex flex-col bg-night border rounded-2xl p-6 overflow-hidden ${
                 plan.popular
                   ? "border-brand-gold shadow-[0_0_35px_rgba(212,175,55,0.25)] lg:scale-105"
                   : "border-white/10"
@@ -276,7 +264,7 @@ export default function PricingPage() {
                 </div>
               </div>
 
-              <h3 className="text-gray-300 font-display font-semibold text-lg mt-3">{plan.name}</h3>
+              <h3 className="text-muted font-display font-semibold text-lg mt-3">{plan.name}</h3>
 
               <div className="mt-2 mb-1">
                 <AnimatePresence mode="wait">
@@ -292,12 +280,12 @@ export default function PricingPage() {
                   </motion.span>
                 </AnimatePresence>
               </div>
-              <p className="text-xs text-zinc-400 mb-6">{plan.tagline}</p>
+              <p className="text-xs text-muted mb-6">{plan.tagline}</p>
 
               <ul className="space-y-2.5 mb-8 flex-1">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-[13px] text-gray-300 leading-snug">
-                    <Check size={14} className="text-brand-gold mt-0.5 shrink-0" />
+                  <li key={f} className="flex items-start gap-2 text-[13px] text-muted leading-snug">
+                    <Check size={14} className="text-accent mt-0.5 shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -348,7 +336,7 @@ export default function PricingPage() {
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-white text-brand-dark px-8 py-3.5 rounded-full font-semibold hover:bg-brand-gold transition-colors inline-block"
+          className="bg-white text-ink px-8 py-3.5 rounded-full font-semibold hover:bg-brand-gold transition-colors inline-block"
         >
           Talk to Us →
         </a>

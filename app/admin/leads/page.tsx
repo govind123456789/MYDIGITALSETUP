@@ -17,7 +17,7 @@ const statusColors: Record<string, string> = {
   new: "bg-blue-500/20 text-blue-300",
   contacted: "bg-yellow-500/20 text-yellow-300",
   converted: "bg-green-500/20 text-green-300",
-  closed: "bg-gray-500/20 text-gray-300",
+  closed: "bg-gray-500/20 text-muted",
 };
 
 export default function AdminLeadsPage() {
@@ -43,12 +43,12 @@ export default function AdminLeadsPage() {
       <h1 className="text-3xl font-bold mb-6">Leads &amp; Inquiries ({leads.length})</h1>
 
       {loading ? (
-        <p className="text-zinc-400">Loading leads...</p>
+        <p className="text-muted">Loading leads...</p>
       ) : (
         <div className="overflow-x-auto bg-white/5 border border-white/10 rounded-2xl">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-zinc-400 border-b border-white/10">
+              <tr className="text-left text-muted border-b border-white/10">
                 <th className="p-4">Name</th>
                 <th className="p-4">Phone</th>
                 <th className="p-4">Source</th>

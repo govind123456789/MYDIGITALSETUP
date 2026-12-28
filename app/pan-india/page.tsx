@@ -132,18 +132,11 @@ export default function PanIndiaPage() {
       {/* ================= HERO ================= */}
       <section className="hero-gradient px-6 pt-32 pb-20">
         <div className="max-w-5xl mx-auto">
-          <motion.span
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-6"
-          >
-            Pan-India business growth
-          </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="font-display text-4xl md:text-6xl font-bold leading-tight max-w-3xl"
+            className="font-display text-4xl md:text-6xl font-bold leading-tight max-w-3xl text-white"
           >
             <span className="text-gradient-gold">Make Your Business Online</span>
             {" — "}
@@ -173,15 +166,15 @@ export default function PanIndiaPage() {
               Free Local Consultation
             </Link>
             <p className="text-sm text-white/50 flex items-center gap-2">
-              Home <ChevronRight size={14} /> <span className="text-brand-gold">Pan-India Service</span>
+              Home <ChevronRight size={14} /> <span className="text-accent">Pan-India Service</span>
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* ================= INTRO ================= */}
-      <section className="py-20 px-6 bg-[#0d0e11] text-center">
-        <span className="inline-block text-brand-gold text-xs font-semibold uppercase tracking-widest mb-4">
+      <section className="py-20 px-6 bg-brand-darker text-center">
+        <span className="inline-block text-accent text-xs font-semibold uppercase tracking-widest mb-4">
           Pan-India Service
         </span>
         <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
@@ -193,7 +186,7 @@ export default function PanIndiaPage() {
       </section>
 
       {/* ================= COVERAGE REGIONS ================= */}
-      <section className="py-20 px-6 bg-[#101114]">
+      <section className="py-20 px-6 bg-night">
         <div className="max-w-6xl mx-auto space-y-16">
           {regions.map((region, ri) => (
             <motion.div
@@ -204,8 +197,8 @@ export default function PanIndiaPage() {
               transition={{ delay: ri * 0.05 }}
             >
               <div className="flex items-center gap-2 mb-2">
-                <MapPin size={18} className="text-brand-gold" />
-                <h3 className="font-display text-xl md:text-2xl font-bold text-brand-gold">
+                <MapPin size={18} className="text-accent" />
+                <h3 className="font-display text-xl md:text-2xl font-bold text-accent">
                   {region.title}
                 </h3>
               </div>
@@ -215,7 +208,7 @@ export default function PanIndiaPage() {
                 {region.areas.map((area) => (
                   <div
                     key={area.city}
-                    className="bg-nx-card border border-white/10 rounded-xl p-5"
+                    className="bg-night border border-white/10 rounded-xl p-5"
                   >
                     <h4 className="font-display font-semibold text-white mb-3">
                       {area.city}
@@ -239,7 +232,7 @@ export default function PanIndiaPage() {
       </section>
 
       {/* ================= OUR PHYSICAL OFFICES ================= */}
-      <section className="py-20 px-6 bg-[#0d0e11]">
+      <section className="py-20 px-6 bg-brand-darker">
         <div className="max-w-4xl mx-auto">
           <h3 className="font-display text-xl font-bold text-white mb-6">
             Our Physical Offices
@@ -248,9 +241,9 @@ export default function PanIndiaPage() {
             {offices.map((office) => (
               <div
                 key={office.name}
-                className="bg-nx-card border border-white/10 rounded-xl p-6"
+                className="bg-night border border-white/10 rounded-xl p-6"
               >
-                <h4 className="font-display font-bold text-brand-gold mb-1">
+                <h4 className="font-display font-bold text-accent mb-1">
                   {office.name}
                 </h4>
                 <p className="text-white/70 text-sm">{office.address}</p>
@@ -269,11 +262,11 @@ export default function PanIndiaPage() {
             marketing agency pan-India&quot;, or &quot;quick commerce
             onboarding&quot; — one coordinated team handles strategy,
             execution, and reporting. Call{" "}
-            <a href="tel:+919828160900" className="text-brand-gold font-semibold">
+            <a href="tel:+919828160900" className="text-accent font-semibold">
               +91 9828160900
             </a>{" "}
             or email{" "}
-            <a href="mailto:info@mydigitalsetups.in" className="text-brand-gold font-semibold">
+            <a href="mailto:info@mydigitalsetups.in" className="text-accent font-semibold">
               info@mydigitalsetups.in
             </a>
             .
@@ -282,13 +275,13 @@ export default function PanIndiaPage() {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="py-24 px-6 bg-nx-alt">
+      <section className="py-24 px-6 bg-wash">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50 mb-3">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
               Pan-India Service FAQs
             </h2>
-            <p className="text-zinc-400">
+            <p className="text-muted">
               Clear answers for businesses working with us from anywhere in India
             </p>
           </div>
@@ -301,18 +294,18 @@ export default function PanIndiaPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
-                className="bg-nx-card border border-white/10 rounded-2xl overflow-hidden shadow-sm"
+                className="bg-card border border-line rounded-2xl overflow-hidden shadow-sm"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="w-full flex items-center justify-between gap-4 p-6 text-left"
                 >
-                  <h3 className="font-display font-semibold text-zinc-50">
+                  <h3 className="font-display font-semibold text-ink">
                     {f.q}
                   </h3>
                   <ChevronDown
                     size={18}
-                    className={`text-brand-gold shrink-0 transition-transform duration-200 ${
+                    className={`text-accent shrink-0 transition-transform duration-200 ${
                       openFaq === i ? "rotate-180" : ""
                     }`}
                   />
@@ -325,7 +318,7 @@ export default function PanIndiaPage() {
                       exit={{ height: 0, opacity: 0 }}
                       className="overflow-hidden"
                     >
-                      <p className="text-zinc-400 text-sm px-6 pb-6">{f.a}</p>
+                      <p className="text-muted text-sm px-6 pb-6">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -336,7 +329,7 @@ export default function PanIndiaPage() {
       </section>
 
       {/* ================= CTA ================= */}
-      <section className="py-24 px-6 bg-nx-card relative overflow-hidden">
+      <section className="py-24 px-6 bg-night relative overflow-hidden">
         <motion.div
           animate={{ opacity: [0.3, 0.5, 0.3] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -345,7 +338,7 @@ export default function PanIndiaPage() {
         <div className="max-w-2xl mx-auto text-center relative z-10">
           <div className="flex justify-center gap-1 mb-5">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} size={16} className="text-brand-gold fill-brand-gold" />
+              <Star key={i} size={16} className="text-accent fill-brand-gold" />
             ))}
           </div>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">

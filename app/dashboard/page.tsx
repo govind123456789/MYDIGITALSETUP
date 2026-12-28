@@ -9,13 +9,13 @@ export default async function DashboardPage() {
       <h1 className="text-3xl font-bold mb-2">
         Welcome{session?.user?.name ? `, ${session.user.name}` : ""} 👋
       </h1>
-      <p className="text-zinc-400 mb-8">
+      <p className="text-muted mb-8">
         This is your customer dashboard. Build out: your service requests, their
         status, and a button to raise a new request here.
       </p>
 
       <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
-        <p className="text-sm text-zinc-400">Logged in as: {session?.user?.email}</p>
+        <p className="text-sm text-muted">Logged in as: {session?.user?.email}</p>
       </div>
     </section>
   );

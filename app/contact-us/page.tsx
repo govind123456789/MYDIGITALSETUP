@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { detailedServices } from "@/lib/services";
 import Link from "next/link";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 import {
@@ -49,9 +50,9 @@ const services = [
   "BigBasket",
   "eBay Global",
   "Etsy Global",
-  "Website Development",
-  "SEO / SMO",
-  "Business Registration (GST/IEC/Trademark/MSME/FSSAI)",
+  ...detailedServices.map((s) => s.name),
+  "Product compliance",
+  "Monthly account management",
   "Multiple Services",
 ];
 
@@ -149,13 +150,6 @@ export default function ContactPage() {
     <>
       {/* ================= HERO ================= */}
       <section className="hero-gradient px-6 pt-32 pb-20 text-center">
-        <motion.span
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-5"
-        >
-          Get In Touch
-        </motion.span>
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -203,29 +197,29 @@ export default function ContactPage() {
       </section>
 
       {/* ================= QUICK CONTACT INFO CARDS ================= */}
-      <section className="py-16 px-6 bg-nx-base border-b border-white/10">
+      <section className="py-16 px-6 bg-page border-b border-line">
         <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="text-center p-6 rounded-2xl border border-white/10 shadow-sm">
-            <Phone className="mx-auto text-brand-gold mb-3" size={26} />
-            <h3 className="font-display font-semibold text-zinc-50 mb-1">Phone / WhatsApp</h3>
-            <p className="text-zinc-400 text-sm">+91-9828160900</p>
-            <p className="text-zinc-400 text-sm">+91-7078588977</p>
+          <div className="text-center p-6 rounded-2xl border border-line shadow-sm">
+            <Phone className="mx-auto text-accent mb-3" size={26} />
+            <h3 className="font-display font-semibold text-ink mb-1">Phone / WhatsApp</h3>
+            <p className="text-muted text-sm">+91-9828160900</p>
+            <p className="text-muted text-sm">+91-7078588977</p>
           </div>
-          <div className="text-center p-6 rounded-2xl border border-white/10 shadow-sm">
-            <Mail className="mx-auto text-brand-gold mb-3" size={26} />
-            <h3 className="font-display font-semibold text-zinc-50 mb-1">Email</h3>
-            <p className="text-zinc-400 text-sm">mydigitalsetups@gmail.com</p>
+          <div className="text-center p-6 rounded-2xl border border-line shadow-sm">
+            <Mail className="mx-auto text-accent mb-3" size={26} />
+            <h3 className="font-display font-semibold text-ink mb-1">Email</h3>
+            <p className="text-muted text-sm">mydigitalsetups@gmail.com</p>
           </div>
-          <div className="text-center p-6 rounded-2xl border border-white/10 shadow-sm">
-            <Clock className="mx-auto text-brand-gold mb-3" size={26} />
-            <h3 className="font-display font-semibold text-zinc-50 mb-1">Office Hours</h3>
-            <p className="text-zinc-400 text-sm">Mon–Sat, 10AM–7PM IST</p>
+          <div className="text-center p-6 rounded-2xl border border-line shadow-sm">
+            <Clock className="mx-auto text-accent mb-3" size={26} />
+            <h3 className="font-display font-semibold text-ink mb-1">Office Hours</h3>
+            <p className="text-muted text-sm">Mon–Sat, 10AM–7PM IST</p>
           </div>
         </div>
       </section>
 
       {/* ================= CONTACT FORM ================= */}
-      <section className="relative py-28 px-6 bg-[#08090b] overflow-hidden">
+      <section className="relative py-28 px-6 bg-brand-darker overflow-hidden">
         <motion.div
           animate={{ opacity: [0.25, 0.45, 0.25] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -239,9 +233,6 @@ export default function ContactPage() {
 
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="text-center mb-12">
-            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
-              Send Us Your Enquiry
-            </span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-3">
               Tell us about your <span className="text-gradient-gold">business</span>
             </h2>
@@ -259,7 +250,7 @@ export default function ContactPage() {
             viewport={{ once: true }}
             className="relative rounded-[28px] p-[1px] bg-gradient-to-br from-brand-gold/50 via-white/10 to-transparent shadow-[0_30px_90px_-25px_rgba(0,0,0,0.85)]"
           >
-            <div className="rounded-[27px] bg-[#111318]/95 backdrop-blur-xl px-6 py-8 md:px-10 md:py-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <div className="rounded-[27px] bg-night/95 backdrop-blur-xl px-6 py-8 md:px-10 md:py-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <FloatField icon={User} name="name" label="Full name*" required value={form.name} onChange={handleChange} />
@@ -332,13 +323,10 @@ export default function ContactPage() {
       </section>
 
       {/* ================= OFFICES + MAPS ================= */}
-      <section className="py-24 px-6 bg-nx-base">
+      <section className="py-24 px-6 bg-page">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
-              Find Us
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
               Our <span className="text-gradient-gold">Offices</span>
             </h2>
           </div>
@@ -350,7 +338,7 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-nx-card border border-white/10 rounded-2xl overflow-hidden shadow-sm"
+                className="bg-card border border-line rounded-2xl overflow-hidden shadow-sm"
               >
                 <iframe
                   title={`Map - ${office.city}`}
@@ -364,18 +352,18 @@ export default function ContactPage() {
                   className="w-full border-0"
                 />
                 <div className="p-6">
-                  <h3 className="font-display font-bold text-lg text-zinc-50 mb-3">
+                  <h3 className="font-display font-bold text-lg text-ink mb-3">
                     {office.city}
                   </h3>
-                  <p className="flex items-start gap-2 text-sm text-zinc-400 mb-2">
-                    <MapPin size={16} className="text-brand-gold mt-0.5 shrink-0" />{" "}
+                  <p className="flex items-start gap-2 text-sm text-muted mb-2">
+                    <MapPin size={16} className="text-accent mt-0.5 shrink-0" />{" "}
                     {office.address}
                   </p>
                   <a
                     href={`tel:${office.phone}`}
-                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-brand-gold transition-colors"
+                    className="flex items-center gap-2 text-sm text-muted hover:text-accent transition-colors"
                   >
-                    <Phone size={16} className="text-brand-gold shrink-0" /> {office.phone}
+                    <Phone size={16} className="text-accent shrink-0" /> {office.phone}
                   </a>
                 </div>
               </motion.div>
@@ -385,21 +373,21 @@ export default function ContactPage() {
       </section>
 
       {/* ================= PAN-INDIA NOTE ================= */}
-      <section className="py-16 px-6 bg-nx-base border-t border-white/10">
+      <section className="py-16 px-6 bg-page border-t border-line">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-zinc-400 max-w-3xl mx-auto">
+          <p className="text-muted max-w-3xl mx-auto">
             My Digital Setups provides Pan-India service for ecommerce, quick
             commerce, digital marketing, and business compliance. Strategy,
             execution, and reporting work smoothly through calls, WhatsApp,
             email, and a dedicated account manager. Call{" "}
-            <a href="tel:+919828160900" className="text-brand-gold font-semibold">
+            <a href="tel:+919828160900" className="text-accent font-semibold">
               +91 9828160900
             </a>
             .
           </p>
           <Link
             href="/pan-india"
-            className="inline-block mt-4 text-brand-gold font-semibold hover:opacity-80 transition-opacity"
+            className="inline-block mt-4 text-accent font-semibold hover:opacity-80 transition-opacity"
           >
             Explore our Pan-India coverage →
           </Link>
@@ -407,13 +395,10 @@ export default function ContactPage() {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="py-24 px-6 bg-nx-alt">
+      <section className="py-24 px-6 bg-wash">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
-              FAQs
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
               Quick <span className="text-gradient-gold">questions</span>
             </h2>
           </div>
@@ -426,13 +411,13 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm"
+                className="bg-card border border-line rounded-2xl p-6 shadow-sm"
               >
                 <div className="flex items-start gap-3 mb-2">
-                  <CheckCircle2 size={18} className="text-brand-gold shrink-0 mt-0.5" />
-                  <h3 className="font-display font-semibold text-zinc-50">{f.q}</h3>
+                  <CheckCircle2 size={18} className="text-accent shrink-0 mt-0.5" />
+                  <h3 className="font-display font-semibold text-ink">{f.q}</h3>
                 </div>
-                <p className="text-zinc-400 text-sm pl-8">{f.a}</p>
+                <p className="text-muted text-sm pl-8">{f.a}</p>
               </motion.div>
             ))}
           </div>
@@ -463,7 +448,7 @@ function FloatField({
 }) {
   return (
     <div className="relative">
-      <Icon size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold/70 pointer-events-none" />
+      <Icon size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-accent/70 pointer-events-none" />
       <input
         id={name}
         name={name}
@@ -476,7 +461,7 @@ function FloatField({
       />
       <label
         htmlFor={name}
-        className="absolute left-11 top-1/2 -translate-y-1/2 text-white/40 text-sm transition-all pointer-events-none peer-focus:top-3 peer-focus:translate-y-0 peer-focus:text-[11px] peer-focus:text-brand-gold peer-[:not(:placeholder-shown)]:top-3 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:text-white/50"
+        className="absolute left-11 top-1/2 -translate-y-1/2 text-white/40 text-sm transition-all pointer-events-none peer-focus:top-3 peer-focus:translate-y-0 peer-focus:text-[11px] peer-focus:text-accent peer-[:not(:placeholder-shown)]:top-3 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:text-white/50"
       >
         {label}
       </label>
@@ -503,7 +488,7 @@ function FloatTextArea({
 }) {
   return (
     <div className="relative">
-      <Icon size={16} className="absolute left-4 top-4 text-brand-gold/70 pointer-events-none" />
+      <Icon size={16} className="absolute left-4 top-4 text-accent/70 pointer-events-none" />
       <textarea
         id={name}
         name={name}
@@ -516,7 +501,7 @@ function FloatTextArea({
       />
       <label
         htmlFor={name}
-        className="absolute left-11 top-4 text-white/40 text-sm transition-all pointer-events-none peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-brand-gold peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:text-white/50"
+        className="absolute left-11 top-4 text-white/40 text-sm transition-all pointer-events-none peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-accent peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:text-white/50"
       >
         {label}
       </label>
@@ -546,7 +531,7 @@ function FloatSelect({
   return (
     <div>
       <label className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/40 mb-2">
-        <Icon size={13} className="text-brand-gold/70" /> {label}
+        <Icon size={13} className="text-accent/70" /> {label}
       </label>
       <div className="relative">
         <select
@@ -557,19 +542,19 @@ function FloatSelect({
           className="w-full appearance-none bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white/80 outline-none focus:border-brand-gold focus:shadow-[0_0_0_3px_rgba(212,175,55,0.15)] transition-all shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)]"
         >
           {placeholder && (
-            <option value="" className="bg-[#111318]">
+            <option value="" className="bg-night">
               {placeholder}
             </option>
           )}
           {options.map((o) => (
-            <option key={o} value={o} className="bg-[#111318]">
+            <option key={o} value={o} className="bg-night">
               {o}
             </option>
           ))}
         </select>
         <ChevronDown
           size={16}
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-brand-gold/70 pointer-events-none"
+          className="absolute right-4 top-1/2 -translate-y-1/2 text-accent/70 pointer-events-none"
         />
       </div>
     </div>

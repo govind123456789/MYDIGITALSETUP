@@ -16,15 +16,15 @@ const logos = [
 
 export default function MarketplaceMarquee() {
   return (
-    <section className="relative bg-nx-base py-10 border-y border-white/10 overflow-hidden">
-      <p className="text-center text-xs uppercase tracking-widest text-zinc-400 font-semibold mb-6">
+    <section className="relative bg-page py-10 border-y border-line overflow-hidden">
+      <p className="text-center text-sm text-muted font-semibold mb-6">
         Trusted across every major marketplace
       </p>
 
       <div className="relative group">
         {/* edge fades so logos scroll in/out smoothly instead of a hard cut */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-20 md:w-28 bg-gradient-to-r from-nx-base to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 md:w-28 bg-gradient-to-l from-nx-base to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-20 md:w-28 bg-gradient-to-r from-page to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 md:w-28 bg-gradient-to-l from-page to-transparent z-10" />
 
         <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
           {/* first set */}

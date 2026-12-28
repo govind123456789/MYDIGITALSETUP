@@ -93,7 +93,7 @@ function NykaaMockup() {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="relative rounded-[2rem] border border-white/15 bg-nx-card/80 backdrop-blur-sm shadow-2xl p-4"
+        className="relative rounded-[2rem] border border-white/15 bg-night/80 backdrop-blur-sm shadow-2xl p-4"
       >
         {/* screen header */}
         <div style={{ transform: "translateZ(30px)" }} className="flex items-center justify-between mb-4">
@@ -125,7 +125,7 @@ function NykaaMockup() {
             className="flex items-center gap-3 bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2.5 mb-2.5"
           >
             <div className="w-8 h-8 rounded-lg bg-brand-gold/15 flex items-center justify-center shrink-0">
-              <o.icon size={15} className="text-brand-gold" />
+              <o.icon size={15} className="text-accent" />
             </div>
             <div className="text-left">
               <p className="text-[11px] font-semibold text-white">{o.label}</p>
@@ -138,7 +138,7 @@ function NykaaMockup() {
         <div style={{ transform: "translateZ(34px)" }} className="bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2.5">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-[10px] text-white/60">Pink Friday readiness</span>
-            <span className="text-[10px] text-brand-gold font-semibold">Live</span>
+            <span className="text-[10px] text-accent font-semibold">Live</span>
           </div>
           <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
             <motion.div
@@ -176,7 +176,7 @@ export default function NykaaPage() {
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="relative overflow-hidden px-6 pt-32 pb-28 bg-nx-card">
+      <section className="relative overflow-hidden px-6 pt-32 pb-28 bg-night">
         <div className="absolute inset-0 -z-0 overflow-hidden pointer-events-none">
           <motion.div
             animate={{ scale: [1, 1.1, 1], opacity: [0.25, 0.4, 0.25] }}
@@ -345,7 +345,7 @@ export default function NykaaPage() {
       </section>
 
       {/* ================= STATS ================= */}
-      <section className="py-16 px-6 bg-nx-base border-b border-white/10">
+      <section className="py-16 px-6 bg-page border-b border-line">
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
           {stats.map((s) => (
             <StatCounter key={s.label} value={s.value} suffix={s.suffix} label={s.label} />
@@ -354,13 +354,10 @@ export default function NykaaPage() {
       </section>
 
       {/* ================= WHY NYKAA ================= */}
-      <section className="py-24 px-6 bg-nx-alt">
+      <section className="py-24 px-6 bg-wash">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
-              Why Sell With Us
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
               Built to get your brand <span className="text-gradient-gold">trusted in beauty</span>
             </h2>
           </div>
@@ -374,19 +371,16 @@ export default function NykaaPage() {
       </section>
 
       {/* ================= PROCESS ================= */}
-      <section className="py-24 px-6 bg-nx-base">
+      <section className="py-24 px-6 bg-page">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
-              Onboarding Process
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
               Live on Nykaa in <span className="text-gradient-gold">4 simple steps</span>
             </h2>
           </div>
 
           <div className="relative">
-            <div className="hidden sm:block absolute left-[27px] top-3 bottom-3 w-px bg-white/10" />
+            <div className="hidden sm:block absolute left-[27px] top-3 bottom-3 w-px bg-line" />
             <div className="space-y-10">
               {processSteps.map((s, i) => (
                 <motion.div
@@ -397,12 +391,12 @@ export default function NykaaPage() {
                   transition={{ delay: i * 0.12, duration: 0.5 }}
                   className="relative flex gap-6 items-start"
                 >
-                  <div className="relative z-10 w-14 h-14 shrink-0 rounded-full bg-nx-raised text-brand-gold font-display font-bold flex items-center justify-center">
+                  <div className="relative z-10 w-14 h-14 shrink-0 rounded-full bg-brand-dark text-accent font-display font-bold flex items-center justify-center">
                     {s.num}
                   </div>
                   <div className="pt-2">
-                    <h3 className="font-display font-semibold text-lg text-zinc-50 mb-1">{s.title}</h3>
-                    <p className="text-zinc-400">{s.desc}</p>
+                    <h3 className="font-display font-semibold text-lg text-ink mb-1">{s.title}</h3>
+                    <p className="text-muted">{s.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -412,13 +406,10 @@ export default function NykaaPage() {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="py-24 px-6 bg-nx-alt">
+      <section className="py-24 px-6 bg-wash">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
-              FAQs
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
               Common <span className="text-gradient-gold">questions</span>
             </h2>
           </div>
@@ -431,13 +422,13 @@ export default function NykaaPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm"
+                className="bg-card border border-line rounded-2xl p-6 shadow-sm"
               >
                 <div className="flex items-start gap-3 mb-2">
-                  <CheckCircle2 size={18} className="text-brand-gold shrink-0 mt-0.5" />
-                  <h3 className="font-display font-semibold text-zinc-50">{f.q}</h3>
+                  <CheckCircle2 size={18} className="text-accent shrink-0 mt-0.5" />
+                  <h3 className="font-display font-semibold text-ink">{f.q}</h3>
                 </div>
-                <p className="text-zinc-400 text-sm pl-8">{f.a}</p>
+                <p className="text-muted text-sm pl-8">{f.a}</p>
               </motion.div>
             ))}
           </div>
@@ -445,7 +436,7 @@ export default function NykaaPage() {
       </section>
 
       {/* ================= CTA ================= */}
-      <section className="py-24 px-6 bg-nx-card relative overflow-hidden">
+      <section className="py-24 px-6 bg-night relative overflow-hidden">
         <motion.div
           animate={{ opacity: [0.3, 0.5, 0.3] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -454,7 +445,7 @@ export default function NykaaPage() {
         <div className="max-w-2xl mx-auto text-center relative z-10">
           <div className="flex justify-center gap-1 mb-5">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} size={16} className="text-brand-gold fill-brand-gold" />
+              <Star key={i} size={16} className="text-accent fill-brand-gold" />
             ))}
           </div>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
@@ -511,7 +502,7 @@ function TiltCard({
     >
       <motion.div
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm h-full"
+        className="bg-card border border-line rounded-2xl p-6 shadow-sm h-full"
       >
         <div
           style={{ transform: "translateZ(24px)" }}
@@ -519,10 +510,10 @@ function TiltCard({
         >
           <feature.icon size={20} className="text-[#FC2779]" />
         </div>
-        <h3 style={{ transform: "translateZ(16px)" }} className="font-display font-semibold text-zinc-50 mb-2">
+        <h3 style={{ transform: "translateZ(16px)" }} className="font-display font-semibold text-ink mb-2">
           {feature.title}
         </h3>
-        <p style={{ transform: "translateZ(10px)" }} className="text-sm text-zinc-400">
+        <p style={{ transform: "translateZ(10px)" }} className="text-sm text-muted">
           {feature.desc}
         </p>
       </motion.div>

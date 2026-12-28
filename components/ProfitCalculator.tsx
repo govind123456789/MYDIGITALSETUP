@@ -414,16 +414,13 @@ Settlement: ${inr(calc.netSettlement)}`;
   )}`;
 
   return (
-    <section className="py-24 px-6 bg-nx-base">
+    <section className="py-24 px-6 bg-page">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
-            <Calculator size={14} /> Profit Calculator
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50 mb-3">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
             Estimate your <span className="text-gradient-gold">marketplace profit</span>
           </h2>
-          <p className="text-zinc-400 text-sm">
+          <p className="text-muted text-sm">
             Premium P&amp;L Analytics Model — pick your marketplace &amp; category to auto-fill industry-average fees.
           </p>
         </div>
@@ -661,7 +658,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           max-width: 600px;
           margin: 30px auto 0;
           padding: 30px;
-          background: #101114;
+          background: #0c1f19;
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 20px;
           box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -695,7 +692,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           right: 0;
           top: 0;
           background: #d4af37;
-          color: #08080a;
+          color: #081712;
           border: none;
           padding: 7px 14px;
           font-size: 12px;
@@ -714,7 +711,7 @@ Settlement: ${inr(calc.netSettlement)}`;
         .sw-section-title-cyber {
           font-size: 13px;
           font-weight: 700;
-          color: #a1a1aa;
+          color: #a9bab1;
           text-transform: uppercase;
           margin-bottom: 15px;
           letter-spacing: 1px;
@@ -739,7 +736,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           font-size: 12px;
           font-weight: 600;
           margin-bottom: 6px;
-          color: #a1a1aa;
+          color: #a9bab1;
         }
         .sw-input-field-cyber input,
         .sw-input-field-cyber select {
@@ -748,7 +745,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           border: 1px solid rgba(255, 255, 255, 0.2);
           border-radius: 10px;
           font-size: 15px;
-          background: #08080a;
+          background: #081712;
           color: #ffffff;
           box-sizing: border-box;
           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -762,13 +759,13 @@ Settlement: ${inr(calc.netSettlement)}`;
         .sw-input-field-cyber select:focus {
           border-color: #d4af37;
           outline: none;
-          background: #0b0c0f;
+          background: #0f261f;
           transform: translateY(-2px);
           box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25), 0 0 10px rgba(212, 175, 55, 0.2);
         }
         .sw-preset-note-cyber {
           font-size: 11px;
-          color: #a1a1aa;
+          color: #a9bab1;
           margin-top: -4px;
           font-style: italic;
         }
@@ -833,7 +830,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           box-sizing: border-box;
           vertical-align: top;
           transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-          background: #08080a;
+          background: #081712;
           border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .sw-result-card-cyber:hover { transform: translateY(-8px) scale(1.03); }
@@ -845,12 +842,12 @@ Settlement: ${inr(calc.netSettlement)}`;
         .positive-profit-cyber:hover { box-shadow: 0 10px 35px rgba(16, 185, 129, 0.35), 0 0 20px rgba(16, 185, 129, 0.25); }
         .negative-loss-cyber { border-color: #ef4444; box-shadow: 0 5px 15px rgba(239, 68, 68, 0.05); }
         .negative-loss-cyber:hover { box-shadow: 0 10px 35px rgba(239, 68, 68, 0.4), 0 0 20px rgba(239, 68, 68, 0.3); }
-        .res-title-cyber { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; color: #a1a1aa; }
+        .res-title-cyber { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; color: #a9bab1; }
         .res-value-cyber { display: block; font-size: 21px; font-weight: 800; margin-bottom: 5px; color: #ffffff; }
-        .res-sub-cyber { display: block; font-size: 11px; font-weight: 500; color: #a1a1aa; }
+        .res-sub-cyber { display: block; font-size: 11px; font-weight: 500; color: #a9bab1; }
         .sw-breakdown-sheet-cyber {
           margin-top: 30px;
-          background: #08080a;
+          background: #081712;
           border-radius: 12px;
           padding: 18px;
           border: 1px solid rgba(255, 255, 255, 0.1);
@@ -860,7 +857,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           justify-content: space-between;
           font-size: 13.5px;
           padding: 10px 0;
-          color: #a1a1aa;
+          color: #a9bab1;
           border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
         }
         .sw-breakdown-row-cyber:last-child { border-bottom: none; }
@@ -909,7 +906,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           margin-top: 8px;
           padding: 13px;
           background: #10b981;
-          color: #08080a;
+          color: #081712;
           border: none;
           border-radius: 10px;
           font-size: 14px;
@@ -933,7 +930,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           transition: all 0.3s ease;
         }
         .sw-share-btn-cyber:hover { background: rgba(212, 175, 55, 0.1); transform: translateY(-2px); }
-        .sw-lead-disclaimer-cyber { font-size: 11px; color: #a1a1aa; margin-top: 8px; text-align: center; }
+        .sw-lead-disclaimer-cyber { font-size: 11px; color: #a9bab1; margin-top: 8px; text-align: center; }
         .sw-reverse-box-cyber {
           background: rgba(212, 175, 55, 0.05);
           border: 1px solid rgba(212, 175, 55, 0.25);
@@ -944,7 +941,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           width: 100%;
           padding: 11px;
           background: #d4af37;
-          color: #08080a;
+          color: #081712;
           border: none;
           border-radius: 10px;
           font-size: 13px;
@@ -959,7 +956,7 @@ Settlement: ${inr(calc.netSettlement)}`;
           text-align: center;
           font-size: 15px;
           font-weight: 700;
-          color: #a1a1aa;
+          color: #a9bab1;
         }
         .sw-breakeven-result-cyber span { font-size: 19px; text-shadow: 0 0 8px rgba(212, 175, 55, 0.3); }
         .sw-calc-note-cyber {
@@ -967,8 +964,8 @@ Settlement: ${inr(calc.netSettlement)}`;
           padding: 14px;
           font-size: 12px;
           line-height: 1.6;
-          color: #a1a1aa;
-          background: #08080a;
+          color: #a9bab1;
+          background: #081712;
           border-radius: 10px;
           border-left: 4px solid rgba(255, 255, 255, 0.2);
         }

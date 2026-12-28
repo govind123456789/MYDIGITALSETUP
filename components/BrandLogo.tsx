@@ -18,8 +18,8 @@ export default function BrandLogo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 whitespace-nowrap ${className}`}>
       <BrandMark className="h-8 w-auto" />
-      <span className="text-lg lg:text-base xl:text-lg font-light tracking-tight text-zinc-50">
-        My Digital <span className="font-medium text-brand-gold">Setups</span>
+      <span className="text-lg lg:text-base xl:text-lg font-display font-semibold text-white">
+        My Digital <span className="text-brand-gold">Setups</span>
       </span>
     </span>
   );
