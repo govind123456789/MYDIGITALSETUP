@@ -171,7 +171,7 @@ export default function ReviewInsights() {
         </div>
 
         <article className="bg-card border border-line rounded-xl p-6 sm:p-10 print:border-0 print:p-0">
-          <h2 ref={heading} tabIndex={-1} className="font-display text-3xl font-bold focus:outline-none break-words scroll-mt-28">
+          <h2 ref={heading} tabIndex={-1} className="font-display text-3xl font-semibold focus:outline-none break-words scroll-mt-28">
             {isSample ? "Sample report: steel lunch box" : name.trim() || "Your review report"}
           </h2>
           <p className="mt-2 text-muted">
@@ -207,7 +207,7 @@ export default function ReviewInsights() {
             </ul>
           )}
 
-          <h3 className="font-display text-2xl font-bold mt-12">What to fix, most common first</h3>
+          <h3 className="font-display text-2xl font-semibold mt-12">What to fix, most common first</h3>
           {report.complaints.length === 0 ? (
             <p className="mt-3 text-muted">We found no complaints we could sort into a topic.</p>
           ) : (
@@ -215,7 +215,7 @@ export default function ReviewInsights() {
               {report.complaints.map((c, i) => (
                 <li key={c.id} className="py-6 break-inside-avoid">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <h4 className="font-display text-lg font-bold">
+                    <h4 className="font-display text-lg font-semibold">
                       {i + 1}. {c.name}
                     </h4>
                     <p className="text-sm">
@@ -244,7 +244,7 @@ export default function ReviewInsights() {
 
           {report.praise.length > 0 && (
             <>
-              <h3 className="font-display text-2xl font-bold mt-12">What buyers like</h3>
+              <h3 className="font-display text-2xl font-semibold mt-12">What buyers like</h3>
               <p className="mt-2 text-muted">Say these things early in your title, bullets and photos.</p>
               <ul className="mt-4 divide-y divide-line border-y border-line">
                 {report.praise.slice(0, 5).map((p) => (
@@ -263,7 +263,7 @@ export default function ReviewInsights() {
 
           {report.unsorted.length > 0 && (
             <>
-              <h3 className="font-display text-2xl font-bold mt-12">Read these yourself</h3>
+              <h3 className="font-display text-2xl font-semibold mt-12">Read these yourself</h3>
               <p className="mt-2 text-muted">
                 {plural(report.unsorted.length, "unhappy review")} did not fit a topic
                 {report.unsorted.length > 10 && ". The first 10 are below"}.
@@ -372,7 +372,7 @@ export default function ReviewInsights() {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="bg-brand-gold text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
+          className="bg-brand-green text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
         >
           Make the report
         </button>

@@ -9,7 +9,7 @@ const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919828160900"
 const inputClass =
   "mt-1 w-full border border-line rounded-xl px-4 py-3 text-ink focus:outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
 const choiceClass =
-  "flex items-center gap-3 border border-line rounded-xl px-4 py-3 text-sm font-medium text-ink cursor-pointer hover:border-brand-gold has-[:checked]:border-brand-gold has-[:checked]:bg-brand-gold/10";
+  "flex items-center gap-3 border border-line rounded-xl px-4 py-3 text-sm font-medium text-ink cursor-pointer hover:border-brand-green has-[:checked]:border-brand-green has-[:checked]:bg-brand-green/10";
 
 export default function ComplianceChecker() {
   const [products, setProducts] = useState<ProductId[]>([]);
@@ -62,9 +62,9 @@ export default function ComplianceChecker() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-      <div className="bg-card border border-line rounded-2xl shadow-sm p-6 sm:p-8">
+      <div className="bg-card border border-line rounded-2xl p-6 sm:p-8">
         <fieldset>
-          <legend className="font-display text-lg font-bold text-ink mb-4">What do you sell?</legend>
+          <legend className="font-display text-lg font-semibold text-ink mb-4">What do you sell?</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {productTypes.map((p) => (
               <label key={p.id} className={choiceClass}>
@@ -80,7 +80,7 @@ export default function ComplianceChecker() {
           </div>
         </fieldset>
         <fieldset className="mt-8">
-          <legend className="font-display text-lg font-bold text-ink mb-4">Do any of these apply?</legend>
+          <legend className="font-display text-lg font-semibold text-ink mb-4">Do any of these apply?</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className={choiceClass}>
               <input
@@ -104,7 +104,7 @@ export default function ComplianceChecker() {
         </fieldset>
 
         <div className="mt-8 border-t border-line pt-6" aria-live="polite">
-          <h3 className="font-display text-lg font-bold text-ink mb-4">What to check</h3>
+          <h3 className="font-display text-lg font-semibold text-ink mb-4">What to check</h3>
           {checks.length === 0 ? (
             <p className="text-sm text-muted">Choose at least one product type to see your list.</p>
           ) : (
@@ -123,8 +123,8 @@ export default function ComplianceChecker() {
         </div>
       </div>
 
-      <div className="bg-card border border-line rounded-2xl shadow-sm p-6 sm:p-8">
-        <h3 className="font-display text-lg font-bold text-ink">Ask us to confirm it</h3>
+      <div className="bg-card border border-line rounded-2xl p-6 sm:p-8">
+        <h3 className="font-display text-lg font-semibold text-ink">Ask us to confirm it</h3>
         {status === "sent" ? (
           <p role="status" className="flex gap-3 text-ink mt-4">
             <CheckCircle2 size={22} className="text-green-600 shrink-0" />
@@ -181,7 +181,7 @@ export default function ComplianceChecker() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="w-full mt-5 bg-brand-gold text-brand-dark px-6 py-3.5 rounded-xl font-semibold hover:bg-brand-goldLight transition-colors disabled:opacity-60"
+              className="w-full mt-5 bg-brand-green text-brand-dark px-6 py-3.5 rounded-xl font-semibold hover:bg-brand-mint transition-colors disabled:opacity-60"
             >
               {status === "sending" ? "Sending..." : "Check my products"}
             </button>

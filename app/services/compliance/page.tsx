@@ -90,7 +90,7 @@ export default function CompliancePage() {
   return (
     <>
       <section className="hero-gradient px-6 pt-32 pb-20 text-center">
-        <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4 max-w-3xl mx-auto">
+        <h1 className="font-display text-4xl md:text-5xl font-semibold text-white mb-4 max-w-3xl mx-auto">
           Get your products ready to sell without paperwork trouble
         </h1>
         <p className="text-white/80 max-w-xl mx-auto mb-8">
@@ -98,7 +98,7 @@ export default function CompliancePage() {
         </p>
         <a
           href="#check"
-          className="inline-block bg-white text-ink px-7 py-3.5 rounded-full font-semibold hover:bg-brand-goldLight transition-colors"
+          className="inline-block bg-white text-ink px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
         >
           See what I need
         </a>
@@ -106,18 +106,18 @@ export default function CompliancePage() {
 
       <section className="py-20 px-6 bg-page">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink text-center mb-12">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink text-center mb-12">
             What we help with
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {services.map((s) => (
-              <div key={s.name} className="border border-line rounded-2xl shadow-sm p-6 sm:p-8">
+              <div key={s.name} className="border border-line rounded-2xl p-6 sm:p-8">
                 <div className="flex items-center gap-4 mb-5">
-                  <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-gold/10 flex items-center justify-center">
+                  <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-green/10 flex items-center justify-center">
                     <s.icon size={20} className="text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl font-bold text-ink">{s.name}</h3>
+                    <h3 className="font-display text-xl font-semibold text-ink">{s.name}</h3>
                     <p className="text-sm text-muted">{s.forWho}</p>
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export default function CompliancePage() {
       <section id="check" className="py-20 px-4 sm:px-6 bg-wash scroll-mt-16">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3">
               What might your products need?
             </h2>
             <p className="text-muted max-w-xl mx-auto">
@@ -148,7 +148,7 @@ export default function CompliancePage() {
 
       <section className="py-20 px-6 bg-page">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink text-center mb-12">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink text-center mb-12">
             How it works
           </h2>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -157,7 +157,7 @@ export default function CompliancePage() {
                 <span className="w-9 h-9 rounded-full bg-brand-dark text-white font-semibold flex items-center justify-center mb-4">
                   {i + 1}
                 </span>
-                <h3 className="font-display font-bold text-ink mb-1">{s.title}</h3>
+                <h3 className="font-display font-semibold text-ink mb-1">{s.title}</h3>
                 <p className="text-sm text-muted">{s.desc}</p>
               </li>
             ))}
@@ -167,7 +167,7 @@ export default function CompliancePage() {
 
       <section className="pt-20 pb-4 px-6 bg-wash">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-ink text-center mb-10">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink text-center mb-10">
             Common questions
           </h2>
           <div className="space-y-3">

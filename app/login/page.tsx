@@ -36,11 +36,6 @@ export default function LoginPage() {
   return (
     <section className="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-12 bg-grid overflow-hidden">
       <div className="absolute inset-0 -z-10 bg-[#0a0a0c]" />
-      <motion.div
-        animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[-10%] left-[-10%] w-[26rem] h-[26rem] rounded-full bg-brand-gold/15 blur-[110px] -z-10"
-      />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -62,7 +57,7 @@ export default function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors"
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors"
           />
           <input
             type="password"
@@ -70,12 +65,12 @@ export default function LoginPage() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors"
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors"
           />
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-brand-gold text-brand-dark font-semibold py-3 rounded-xl hover:shadow-[0_0_25px_rgba(212,175,55,0.35)] transition-shadow disabled:opacity-50"
+            className="w-full bg-brand-green text-brand-dark font-semibold py-3 rounded-xl disabled:opacity-50"
           >
             {loading ? "Logging in..." : "Log In"}
           </button>

@@ -9,7 +9,7 @@ const platforms = ["Amazon", "Flipkart", "Meesho", "Myntra", "Quick commerce", "
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919828160900";
 
 const optionClass =
-  "w-full text-left border border-line rounded-xl px-5 py-4 text-ink font-medium hover:border-brand-gold hover:bg-brand-gold/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-dark transition-colors";
+  "w-full text-left border border-line rounded-xl px-5 py-4 text-ink font-medium hover:border-brand-green hover:bg-brand-green/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-dark transition-colors";
 const inputClass =
   "w-full border border-line rounded-xl px-4 py-3 text-ink focus:outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
 
@@ -91,7 +91,7 @@ export default function HealthScorePage() {
   return (
     <>
       <section className="hero-gradient px-6 pt-32 pb-28 text-center">
-        <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
+        <h1 className="font-display text-4xl md:text-5xl font-semibold text-white mb-4">
           Free Seller Health Score
         </h1>
         <p className="text-white/80 max-w-xl mx-auto">
@@ -123,7 +123,7 @@ export default function HealthScorePage() {
               </div>
               <div className="h-1.5 rounded-full bg-wash mb-8" aria-hidden="true">
                 <div
-                  className="h-full rounded-full bg-brand-gold transition-[width] duration-300"
+                  className="h-full rounded-full bg-brand-green transition-[width] duration-300"
                   style={{ width: `${(answers.length / questions.length) * 100}%` }}
                 />
               </div>
@@ -131,7 +131,7 @@ export default function HealthScorePage() {
               <h2
                 ref={headingRef}
                 tabIndex={-1}
-                className="font-display text-xl sm:text-2xl font-bold text-ink focus:outline-none"
+                className="font-display text-xl sm:text-2xl font-semibold text-ink focus:outline-none"
               >
                 {step === 0 ? "Where do you sell the most?" : question.text}
               </h2>
@@ -170,16 +170,16 @@ export default function HealthScorePage() {
                 <h2
                   ref={headingRef}
                   tabIndex={-1}
-                  className="font-display text-xl font-bold text-ink focus:outline-none"
+                  className="font-display text-xl font-semibold text-ink focus:outline-none"
                 >
                   Your {platform === "Other" ? "store" : platform} health score
                 </h2>
-                <p className="font-display font-bold text-ink mt-3">
+                <p className="font-display font-semibold text-ink mt-3">
                   <span className="text-7xl">{result.score}</span>
                   <span className="text-2xl text-muted">/100</span>
                 </p>
                 <p
-                  className={`inline-block mt-3 px-4 py-1.5 rounded-full text-sm font-semibold ${
+                  className={`inline-block mt-3 px-4 py-1.5 rounded-lg text-sm font-semibold ${
                     result.band === "Strong"
                       ? "bg-green-100 text-green-800"
                       : result.band === "Needs work"
@@ -198,7 +198,7 @@ export default function HealthScorePage() {
                     <dd className="flex-1 flex items-center gap-3">
                       <span className="flex-1 h-2 rounded-full bg-wash" aria-hidden="true">
                         <span
-                          className="block h-full rounded-full bg-brand-gold"
+                          className="block h-full rounded-full bg-brand-green"
                           style={{ width: `${a.percent}%` }}
                         />
                       </span>
@@ -208,7 +208,7 @@ export default function HealthScorePage() {
                 ))}
               </dl>
 
-              <h3 className="font-display text-lg font-bold text-ink mt-10 mb-4">
+              <h3 className="font-display text-lg font-semibold text-ink mt-10 mb-4">
                 {result.fixes.length === 0
                   ? "Nothing urgent to fix"
                   : status === "sent"
@@ -235,7 +235,7 @@ export default function HealthScorePage() {
                       {(f.id === "licence" || f.id === "labels") && (
                         <Link
                           href="/services/compliance"
-                          className="inline-block mt-1 text-sm font-semibold text-ink underline decoration-brand-gold underline-offset-4"
+                          className="inline-block mt-1 text-sm font-semibold text-ink underline decoration-brand-green underline-offset-4"
                         >
                           See how we can help
                         </Link>
@@ -253,7 +253,7 @@ export default function HealthScorePage() {
                   </p>
                 ) : (
                   <form onSubmit={handleSubmit}>
-                    <h3 className="font-display text-lg font-bold text-ink">
+                    <h3 className="font-display text-lg font-semibold text-ink">
                       {hiddenCount > 0
                         ? `See ${hiddenCount} more ${hiddenCount === 1 ? "fix" : "fixes"}`
                         : "Talk through your score"}
@@ -309,7 +309,7 @@ export default function HealthScorePage() {
                     <button
                       type="submit"
                       disabled={status === "sending"}
-                      className="w-full mt-5 bg-brand-gold text-brand-dark px-6 py-3.5 rounded-xl font-semibold hover:bg-brand-goldLight transition-colors disabled:opacity-60"
+                      className="w-full mt-5 bg-brand-green text-brand-dark px-6 py-3.5 rounded-xl font-semibold hover:bg-brand-mint transition-colors disabled:opacity-60"
                     >
                       {status === "sending"
                         ? "Sending..."

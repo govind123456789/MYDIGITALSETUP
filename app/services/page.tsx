@@ -19,7 +19,7 @@ export default function ServicesPage() {
     <>
       <section className="hero-gradient px-6 pt-32 pb-20">
         <div className="max-w-6xl mx-auto">
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-white max-w-3xl leading-[1.08]">
+          <h1 className="font-display text-4xl md:text-5xl font-semibold text-white max-w-3xl leading-[1.08]">
             Everything it takes to sell online, and get paid for it
           </h1>
           <p className="mt-5 text-lg text-white/80 max-w-xl">
@@ -27,7 +27,7 @@ export default function ServicesPage() {
           </p>
           <Link
             href="/services/account-audit"
-            className="mt-8 inline-block bg-brand-gold text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
+            className="mt-8 inline-block bg-brand-green text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-mint transition-colors"
           >
             Start with a free audit
           </Link>
@@ -36,17 +36,17 @@ export default function ServicesPage() {
 
       <section className="px-6 py-20">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-10">What do you need done?</h2>
+          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10">What do you need done?</h2>
           <ServiceIndex />
         </div>
       </section>
 
       <section className="px-6 py-20 bg-wash">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold">Where do you want to sell?</h2>
+          <h2 className="font-display text-3xl md:text-4xl font-semibold">Where do you want to sell?</h2>
           {platformGroups.map((g) => (
             <div key={g.id} id={g.id} className="mt-12 scroll-mt-28">
-              <h3 className="font-display text-2xl font-bold">{g.title}</h3>
+              <h3 className="font-display text-2xl font-semibold">{g.title}</h3>
               <p className="mt-1.5 text-muted max-w-2xl">{g.intro}</p>
               <ul className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {g.items.map((p) => (
@@ -72,7 +72,7 @@ export default function ServicesPage() {
       <section className="px-6 py-20">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-3xl font-bold">Not sure where to start?</h2>
+            <h2 className="font-display text-3xl font-semibold">Not sure where to start?</h2>
             <p className="mt-2 text-muted">Tell us what you sell. We will suggest the first step, even if it is not a paid one.</p>
           </div>
           <Link

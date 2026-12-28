@@ -61,9 +61,9 @@ export default function LocationsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="font-display text-4xl md:text-5xl font-bold text-white mb-4"
+          className="font-display text-4xl md:text-5xl font-semibold text-white mb-4"
         >
-          Our <span className="text-gradient-gold">Office Locations</span>
+          Our Office Locations
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
@@ -85,7 +85,7 @@ export default function LocationsPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-card border border-line rounded-2xl overflow-hidden shadow-sm"
+              className="bg-card border border-line rounded-2xl overflow-hidden"
             >
               <iframe
                 title={`Map - ${office.city}`}
@@ -97,7 +97,7 @@ export default function LocationsPage() {
                 className="w-full border-0"
               />
               <div className="p-6">
-                <h3 className="font-display font-bold text-lg text-ink mb-3">{office.city}</h3>
+                <h3 className="font-display font-semibold text-lg text-ink mb-3">{office.city}</h3>
                 <p className="flex items-start gap-2 text-sm text-muted mb-2">
                   <MapPin size={16} className="text-accent mt-0.5 shrink-0" /> {office.address}
                 </p>
@@ -117,8 +117,8 @@ export default function LocationsPage() {
       <section className="py-24 px-6 bg-wash">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
-              Send us a <span className="text-gradient-gold">message</span>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3">
+              Send us a message
             </h2>
             <p className="text-muted">
               Fill the form below and our team will get back to you within 24 hours.
@@ -130,7 +130,7 @@ export default function LocationsPage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="space-y-4 bg-card border border-line rounded-2xl p-8 shadow-sm"
+            className="space-y-4 bg-card border border-line rounded-2xl p-8"
           >
             <input
               name="name"
@@ -138,7 +138,7 @@ export default function LocationsPage() {
               required
               value={form.name}
               onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
+              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-green transition-colors"
             />
             <input
               name="phone"
@@ -146,7 +146,7 @@ export default function LocationsPage() {
               required
               value={form.phone}
               onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
+              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-green transition-colors"
             />
             <input
               name="email"
@@ -154,7 +154,7 @@ export default function LocationsPage() {
               placeholder="Email (optional)"
               value={form.email}
               onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
+              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-green transition-colors"
             />
             <textarea
               name="message"
@@ -162,7 +162,7 @@ export default function LocationsPage() {
               rows={4}
               value={form.message}
               onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
+              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-green transition-colors"
             />
 
             <motion.button
@@ -170,7 +170,7 @@ export default function LocationsPage() {
               whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={status === "sending"}
-              className="w-full flex items-center justify-center gap-2 bg-brand-dark text-white font-semibold py-3 rounded-lg hover:bg-brand-gold hover:text-brand-dark transition-colors disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 bg-brand-dark text-white font-semibold py-3 rounded-lg hover:bg-brand-green hover:text-brand-dark transition-colors disabled:opacity-50"
             >
               <Send size={16} />
               {status === "sending" ? "Sending..." : "Send Message"}

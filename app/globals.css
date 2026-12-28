@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 /* Light by default. Dark surfaces set the same four names again, so text, lines
-   and gold stay readable wherever a component is placed. */
+   and green stay readable wherever a component is placed. */
 :root,
 .bg-white,
 .bg-card,
 .bg-page {
-  --ink: 12 31 25;
-  --muted: 78 96 87;
-  --line: 211 221 213;
-  --accent: 125 94 11;
+  --ink: 15 46 76;
+  --muted: 78 98 120;
+  --line: 216 225 234;
+  --accent: 11 116 64;
 }
 .hero-gradient,
 .bg-brand-dark,
@@ -19,13 +19,13 @@
 [class*="bg-night"],
 .from-brand-dark {
   --ink: 255 255 255;
-  --muted: 169 186 177;
-  --line: 40 66 56;
-  --accent: 212 175 55;
+  --muted: 172 191 210;
+  --line: 44 76 110;
+  --accent: 87 224 138;
 }
 
 body {
-  background-color: #f6f8f5;
+  background-color: #ffffff;
   color: rgb(var(--ink));
 }
 
@@ -34,7 +34,7 @@ h1, h2, h3 {
 }
 
 ::selection {
-  background: rgba(212, 175, 55, 0.4);
+  background: rgba(62, 207, 107, 0.35);
 }
 
 :focus-visible {
@@ -43,29 +43,13 @@ h1, h2, h3 {
 }
 
 .font-display {
-  font-stretch: 108%;
-  letter-spacing: -0.022em;
+  font-stretch: 104%;
+  letter-spacing: -0.028em;
 }
 
-/* Key words in a headline. */
-.text-gradient-gold {
-  color: rgb(var(--accent));
-}
-
-/* Page header. The bars along the bottom edge are the barcode on a shipping label. */
+/* Page header on inner pages. */
 .hero-gradient {
-  background-color: #0c1f19;
-}
-section.hero-gradient {
-  background-image: repeating-linear-gradient(
-    90deg,
-    #38451f 0 2px, transparent 2px 5px, #38451f 5px 6px, transparent 6px 10px,
-    #38451f 10px 14px, transparent 14px 16px, #38451f 16px 17px, transparent 17px 22px,
-    #38451f 22px 25px, transparent 25px 31px
-  );
-  background-size: 100% 14px;
-  background-position: bottom;
-  background-repeat: no-repeat;
+  background-color: #0f2e4c;
 }
 
 @media (prefers-reduced-motion: reduce) {

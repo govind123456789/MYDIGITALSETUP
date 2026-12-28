@@ -14,7 +14,7 @@ export default function ReviewInsightsPage() {
     <>
       <section className="no-print hero-gradient px-6 pt-32 pb-20">
         <div className="max-w-4xl mx-auto">
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-white leading-[1.08]">
+          <h1 className="font-display text-4xl md:text-5xl font-semibold text-white leading-[1.08]">
             See what your buyers keep complaining about
           </h1>
           <p className="mt-5 text-lg text-white/80 max-w-xl">

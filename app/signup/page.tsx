@@ -56,11 +56,6 @@ export default function SignupPage() {
   return (
     <section className="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-12 bg-grid overflow-hidden">
       <div className="absolute inset-0 -z-10 bg-[#0a0a0c]" />
-      <motion.div
-        animate={{ x: [0, -30, 0], y: [0, 20, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-[-10%] right-[-10%] w-[26rem] h-[26rem] rounded-full bg-brand-gold/15 blur-[110px] -z-10"
-      />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -77,24 +72,24 @@ export default function SignupPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <input name="name" placeholder="Full Name" required value={form.name} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors" />
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors" />
           <input name="email" type="email" placeholder="Email" required value={form.email} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors" />
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors" />
           <input name="phone" placeholder="Phone Number" required value={form.phone} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors" />
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors" />
           <input name="businessName" placeholder="Business Name (optional)" value={form.businessName} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors" />
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors" />
           <select name="interestedService" value={form.interestedService} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors">
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors">
             {services.map((s) => (
               <option key={s} value={s} className="bg-[#0a0a0c]">{s}</option>
             ))}
           </select>
           <input name="password" type="password" placeholder="Password" required value={form.password} onChange={handleChange}
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-gold transition-colors" />
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-brand-green transition-colors" />
 
           <button type="submit" disabled={loading}
-            className="w-full bg-brand-gold text-brand-dark font-semibold py-3 rounded-xl hover:shadow-[0_0_25px_rgba(212,175,55,0.35)] transition-shadow disabled:opacity-50">
+            className="w-full bg-brand-green text-brand-dark font-semibold py-3 rounded-xl disabled:opacity-50">
             {loading ? "Creating account..." : "Sign Up"}
           </button>
         </form>
