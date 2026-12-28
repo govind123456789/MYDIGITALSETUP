@@ -1,11 +1,9 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { MapPin, ChevronDown, ChevronRight } from "lucide-react";
-
-/* ---------- DATA ---------- */
+import ClosingPanel from "@/components/page/ClosingPanel";
+import Offices from "@/components/page/Offices";
+import PageHero from "@/components/page/PageHero";
+import Questions from "@/components/page/Questions";
+import { h2, primary, secondary, section, tile } from "@/components/page/styles";
 
 const regions = [
   {
@@ -74,19 +72,6 @@ const regions = [
   },
 ];
 
-const offices = [
-  {
-    name: "Meerut Office",
-    address: "Shyam Plaza, Baghpat Road, Meerut, UP — 250002",
-    tag: "Serving Meerut & Western UP",
-  },
-  {
-    name: "Rajasthan Office",
-    address: "Vijay Nagar, Falna (Pali), Rajasthan — 306116",
-    tag: "Serving Rajasthan & Western India",
-  },
-];
-
 const faqs = [
   {
     q: "How do I make my business online from anywhere in India?",
@@ -118,152 +103,60 @@ const faqs = [
   },
   {
     q: "How do I get started?",
-    a: "Call, WhatsApp, or fill the contact form below — our team will get back to you within 24 hours to plan the next steps.",
+    a: "Call, WhatsApp, or fill the contact form — our team will get back to you within 24 hours to plan the next steps.",
   },
 ];
 
-/* ---------- PAGE ---------- */
-
 export default function PanIndiaPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
   return (
     <>
-      {/* ================= HERO ================= */}
-      <section className="hero-gradient px-6 pt-32 pb-20">
-        <div className="max-w-5xl mx-auto">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="font-display text-4xl md:text-6xl font-semibold leading-tight max-w-3xl text-white"
-          >
-            Make Your Business Online
-            {" — "}
-            <span className="text-white">Anywhere in India</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.25 }}
-            className="text-white/70 max-w-xl mt-6"
-          >
-            My Digital Setups supports marketplace growth, quick commerce
-            onboarding, digital marketing, and compliance for sellers across
-            every state and major business hub in India.
-          </motion.p>
+      <PageHero
+        title="Take your business online from anywhere in India"
+        intro="Marketplace growth, quick commerce onboarding, digital marketing and compliance for sellers in every state and major business hub."
+      >
+        <Link href="/contact-us" className={primary}>
+          Free local consultation
+        </Link>
+        <a href="tel:+919828160900" className={secondary}>
+          Call +91 98281 60900
+        </a>
+      </PageHero>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35 }}
-            className="flex flex-wrap items-center gap-5 mt-8"
-          >
-            <Link
-              href="/contact-us"
-              className="bg-brand-gold hover:bg-brand-goldLight text-brand-dark px-7 py-3.5 rounded-lg font-semibold"
-            >
-              Free Local Consultation
-            </Link>
-            <p className="text-sm text-white/50 flex items-center gap-2">
-              Home <ChevronRight size={14} /> <span className="text-accent">Pan-India Service</span>
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ================= INTRO ================= */}
-      <section className="py-20 px-6 bg-wash text-center">
-        <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-4">
-          One Growth Team — Wherever You Do Business in India
-        </h2>
-        <p className="text-muted max-w-2xl mx-auto">
-          Remote-first coordination backed by our teams in Meerut and Rajasthan.
-        </p>
-      </section>
-
-      {/* ================= COVERAGE REGIONS ================= */}
-      <section className="py-20 px-6 bg-page">
-        <div className="max-w-6xl mx-auto space-y-16">
-          {regions.map((region, ri) => (
-            <motion.div
-              key={region.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: ri * 0.05 }}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <MapPin size={18} className="text-accent" />
-                <h3 className="font-display text-xl md:text-2xl font-semibold text-accent">
-                  {region.title}
-                </h3>
-              </div>
-              <p className="text-muted max-w-3xl mb-6">{region.desc}</p>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {region.areas.map((area) => (
-                  <div
-                    key={area.city}
-                    className="bg-card border border-line rounded-xl p-5"
-                  >
-                    <h4 className="font-display font-semibold text-ink mb-3">
-                      {area.city}
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {area.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs text-ink bg-wash rounded px-3 py-1"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ================= OUR PHYSICAL OFFICES ================= */}
-      <section className="py-20 px-6 bg-wash">
-        <div className="max-w-4xl mx-auto">
-          <h3 className="font-display text-xl font-semibold text-ink mb-6">
-            Our Physical Offices
-          </h3>
-          <div className="space-y-4 mb-8">
-            {offices.map((office) => (
-              <div
-                key={office.name}
-                className="bg-card border border-line rounded-xl p-6"
-              >
-                <h4 className="font-display font-semibold text-accent mb-1">
-                  {office.name}
-                </h4>
-                <p className="text-muted text-sm">{office.address}</p>
-                <p className="text-muted text-sm mt-1">{office.tag}</p>
-              </div>
+      <section className={section}>
+        <div className="max-w-6xl mx-auto">
+          <h2 className={`${h2} max-w-3xl`}>One team, wherever you do business</h2>
+          <p className="mt-5 text-lg text-muted max-w-2xl">
+            We work by call, WhatsApp and email, backed by our teams in Meerut and Rajasthan.
+          </p>
+          <div className="mt-16 md:mt-20 space-y-16 md:space-y-20">
+            {regions.map((r) => (
+              <section key={r.title} className="grid lg:grid-cols-[1fr_3fr] gap-x-10 gap-y-6">
+                <div>
+                  <h3 className="font-display text-2xl font-semibold leading-tight">{r.title}</h3>
+                  <p className="mt-2 text-muted">{r.desc}</p>
+                </div>
+                <ul className="grid sm:grid-cols-2 gap-4">
+                  {r.areas.map((a) => (
+                    <li key={a.city} className={`${tile} p-6 sm:last:odd:col-span-2`}>
+                      <h4 className="font-display text-xl font-semibold">{a.city}</h4>
+                      <p className="mt-2 text-muted">{a.tags.join(", ")}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
           </div>
+        </div>
+      </section>
 
-          <p className="text-muted text-sm leading-relaxed">
-            My Digital Setups is a pan-India marketplace management and
-            business growth agency helping sellers go online across India.
-            With offices in Meerut and Falna (Rajasthan), we serve ecommerce
-            sellers, D2C brands, and MSMEs nationwide — Amazon, Flipkart,
-            Meesho, Myntra, Blinkit, Zepto, and GST compliance. Whether you
-            search &quot;how to sell online in India&quot;, &quot;digital
-            marketing agency pan-India&quot;, or &quot;quick commerce
-            onboarding&quot; — one coordinated team handles strategy,
-            execution, and reporting. Call{" "}
-            <a href="tel:+919828160900" className="text-accent font-semibold">
-              +91 9828160900
-            </a>{" "}
-            or email{" "}
-            <a href="mailto:info@mydigitalsetups.in" className="text-accent font-semibold">
+      <section className={`${section} bg-wash`}>
+        <div className="max-w-6xl mx-auto">
+          <h2 className={`${h2} mb-10 md:mb-14`}>Our offices</h2>
+          <Offices />
+          <p className="mt-10 text-muted max-w-3xl">
+            My Digital Setups is a pan-India marketplace management and business growth agency. We help ecommerce sellers,
+            D2C brands and MSMEs with Amazon, Flipkart, Meesho, Myntra, Blinkit, Zepto and GST compliance. Email{" "}
+            <a href="mailto:info@mydigitalsetups.in" className="text-accent font-semibold hover:underline">
               info@mydigitalsetups.in
             </a>
             .
@@ -271,93 +164,13 @@ export default function PanIndiaPage() {
         </div>
       </section>
 
-      {/* ================= FAQ ================= */}
-      <section className="py-24 px-6 bg-wash">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3">
-              Pan-India Service FAQs
-            </h2>
-            <p className="text-muted">
-              Clear answers for businesses working with us from anywhere in India
-            </p>
-          </div>
+      <Questions faqs={faqs} />
 
-          <div className="space-y-4">
-            {faqs.map((f, i) => (
-              <motion.div
-                key={f.q}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="bg-card border border-line rounded-2xl overflow-hidden"
-              >
-                <button
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 p-6 text-left"
-                >
-                  <h3 className="font-display font-semibold text-ink">
-                    {f.q}
-                  </h3>
-                  <ChevronDown
-                    size={18}
-                    className={`text-accent shrink-0 transition-transform duration-200 ${
-                      openFaq === i ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                <AnimatePresence>
-                  {openFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="text-muted text-sm px-6 pb-6">{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= CTA ================= */}
-      <section className="py-24 px-6 bg-night relative overflow-hidden">
-        <div className="max-w-2xl mx-auto text-center relative z-10">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-white mb-4">
-            Ready to Grow Anywhere in India?
-          </h2>
-          <p className="text-white/60 mb-8">
-            Book your free strategy call today. No obligation.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="tel:+919828160900"
-              className="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldLight text-brand-dark px-8 py-4 rounded-lg font-semibold"
-            >
-              Call +91 9828160900
-            </a>
-            <a
-              href="https://wa.me/919828160900?text=Hi%20My%20Digital%20Setups!%20I'm%20interested%20in%20growing%20my%20business%20across%20marketplaces."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/30 text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/10 transition-colors"
-            >
-              WhatsApp Now
-            </a>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center gap-2 border border-white/20 text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/10 transition-colors"
-            >
-              Fill Contact Form ↓
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClosingPanel
+        title="Ready to grow, anywhere in India?"
+        text="Book your free strategy call today. No obligation."
+        button="Book a free call"
+      />
     </>
   );
 }

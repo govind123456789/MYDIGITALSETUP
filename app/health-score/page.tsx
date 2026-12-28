@@ -91,10 +91,10 @@ export default function HealthScorePage() {
   return (
     <>
       <section className="hero-gradient px-6 pt-32 pb-28 text-center">
-        <h1 className="font-display text-4xl md:text-5xl font-semibold text-white mb-4">
+        <h1 className="font-display text-[2.6rem] sm:text-6xl font-semibold leading-[1.02] text-white mb-5">
           Free Seller Health Score
         </h1>
-        <p className="text-white/80 max-w-xl mx-auto">
+        <p className="text-lg text-white/80 max-w-xl mx-auto">
           Answer {questions.length} quick questions about your store. Get a score out of 100 and the
           top 3 things to fix.
         </p>
@@ -112,7 +112,7 @@ export default function HealthScorePage() {
                   <button
                     type="button"
                     onClick={goBack}
-                    className="inline-flex items-center gap-1.5 font-medium hover:text-brand-dark"
+                    className="inline-flex items-center gap-1.5 font-medium hover:text-ink"
                   >
                     <ArrowLeft size={16} /> Back
                   </button>
@@ -347,7 +347,7 @@ export default function HealthScorePage() {
               <button
                 type="button"
                 onClick={restart}
-                className="mt-6 mx-auto flex items-center gap-2 text-sm font-medium text-muted hover:text-brand-dark"
+                className="mt-6 mx-auto flex items-center gap-2 text-sm font-medium text-muted hover:text-ink"
               >
                 <RotateCcw size={15} /> Start again
               </button>

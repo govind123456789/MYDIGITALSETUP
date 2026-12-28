@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import ServiceIndex from "@/components/ServiceIndex";
+import ClosingPanel from "@/components/page/ClosingPanel";
+import PageHero from "@/components/page/PageHero";
+import { h2, primary, section, tileLink } from "@/components/page/styles";
 import { platformGroups } from "@/lib/platforms";
 
 const description =
@@ -17,49 +20,38 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="hero-gradient px-6 pt-32 pb-20">
-        <div className="max-w-6xl mx-auto">
-          <h1 className="font-display text-4xl md:text-5xl font-semibold text-white max-w-3xl leading-[1.08]">
-            Everything it takes to sell online, and get paid for it
-          </h1>
-          <p className="mt-5 text-lg text-white/80 max-w-xl">
-            Pick one job or hand us the whole account. Every service page shows what you get, what we need and how we charge.
-          </p>
-          <Link
-            href="/services/account-audit"
-            className="mt-8 inline-block bg-brand-gold text-brand-dark px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
-          >
-            Start with a free audit
-          </Link>
-        </div>
-      </section>
+      <PageHero
+        title="Everything it takes to sell online, and get paid for it"
+        intro="Pick one job or hand us the whole account. Every service page shows what you get, what we need and how we charge."
+      >
+        <Link href="/services/account-audit" className={primary}>
+          Start with a free audit
+        </Link>
+      </PageHero>
 
-      <section className="px-6 py-20">
+      <section className={section}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10">What do you need done?</h2>
+          <h2 className={`${h2} mb-12 md:mb-16`}>What do you need done?</h2>
           <ServiceIndex />
         </div>
       </section>
 
-      <section className="px-6 py-20 bg-wash">
+      <section className={`${section} bg-wash`}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold">Where do you want to sell?</h2>
+          <h2 className={h2}>Where do you want to sell?</h2>
           {platformGroups.map((g) => (
-            <div key={g.id} id={g.id} className="mt-12 scroll-mt-28">
+            <div key={g.id} id={g.id} className="mt-14 scroll-mt-28">
               <h3 className="font-display text-2xl font-semibold">{g.title}</h3>
               <p className="mt-1.5 text-muted max-w-2xl">{g.intro}</p>
-              <ul className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <ul className={`mt-6 grid sm:grid-cols-2 gap-4 ${g.items.length % 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
                 {g.items.map((p) => (
                   <li key={p.href}>
-                    <Link
-                      href={p.href}
-                      className="group flex h-full items-start justify-between gap-3 bg-card border border-line rounded-lg p-5 hover:border-brand-dark transition-colors"
-                    >
+                    <Link href={p.href} className={`${tileLink} flex h-full items-start justify-between gap-3 p-6`}>
                       <span>
-                        <span className="block font-semibold">{p.name}</span>
-                        <span className="block mt-1 text-sm text-muted">{p.desc}</span>
+                        <span className="block font-display text-xl font-semibold">{p.name}</span>
+                        <span className="block mt-1.5 text-muted">{p.desc}</span>
                       </span>
-                      <ArrowRight size={18} className="shrink-0 mt-1 text-accent group-hover:translate-x-1 transition-transform" />
+                      <ArrowUpRight size={20} className="shrink-0 mt-1 text-muted group-hover:text-accent transition-colors" />
                     </Link>
                   </li>
                 ))}
@@ -69,20 +61,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="px-6 py-20">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <h2 className="font-display text-3xl font-semibold">Not sure where to start?</h2>
-            <p className="mt-2 text-muted">Tell us what you sell. We will suggest the first step, even if it is not a paid one.</p>
-          </div>
-          <Link
-            href="/contact-us"
-            className="shrink-0 text-center bg-brand-dark text-white px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-darker transition-colors"
-          >
-            Talk to us
-          </Link>
-        </div>
-      </section>
+      <ClosingPanel
+        title="Not sure where to start?"
+        text="Tell us what you sell. We will suggest the first step, even if it is not a paid one."
+      />
     </>
   );
 }

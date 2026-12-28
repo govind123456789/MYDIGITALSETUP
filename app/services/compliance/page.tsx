@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { BadgeCheck, Recycle, Tag, UtensilsCrossed } from "lucide-react";
 import ComplianceChecker from "@/components/ComplianceChecker";
+import ClosingPanel from "@/components/page/ClosingPanel";
+import PageHero from "@/components/page/PageHero";
+import Questions from "@/components/page/Questions";
+import Steps from "@/components/page/Steps";
+import { h2, h2Small, primary, section, tile } from "@/components/page/styles";
 
 const title = "FSSAI, BIS, EPR & Label Compliance for Online Sellers";
 const description =
@@ -89,39 +94,27 @@ const faqs = [
 export default function CompliancePage() {
   return (
     <>
-      <section className="hero-gradient px-6 pt-32 pb-20 text-center">
-        <h1 className="font-display text-4xl md:text-5xl font-semibold text-white mb-4 max-w-3xl mx-auto">
-          Get your products ready to sell without paperwork trouble
-        </h1>
-        <p className="text-white/80 max-w-xl mx-auto mb-8">
-          Help with FSSAI, BIS, EPR and pack labels for online sellers.
-        </p>
-        <a
-          href="#check"
-          className="inline-block bg-white text-ink px-7 py-3.5 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors"
-        >
+      <PageHero
+        title="Get your products ready to sell without paperwork trouble"
+        intro="Help with FSSAI, BIS, EPR and pack labels for online sellers."
+        trail={[{ name: "Services", href: "/services" }]}
+        here="Product compliance"
+      >
+        <a href="#check" className={primary}>
           See what I need
         </a>
-      </section>
+      </PageHero>
 
-      <section className="py-20 px-6 bg-page">
+      <section className={section}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink text-center mb-12">
-            What we help with
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <h2 className={h2}>What we help with</h2>
+          <div className="mt-10 md:mt-14 grid md:grid-cols-2 gap-4 sm:gap-5">
             {services.map((s) => (
-              <div key={s.name} className="border border-line rounded-2xl p-6 sm:p-8">
-                <div className="flex items-center gap-4 mb-5">
-                  <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-gold/10 flex items-center justify-center">
-                    <s.icon size={20} className="text-accent" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-xl font-semibold text-ink">{s.name}</h3>
-                    <p className="text-sm text-muted">{s.forWho}</p>
-                  </div>
-                </div>
-                <ul className="list-disc pl-5 space-y-2 text-ink marker:text-accent">
+              <div key={s.name} className={`${tile} p-6 sm:p-8`}>
+                <s.icon size={26} className="text-accent" />
+                <h3 className="mt-5 font-display text-2xl font-semibold">{s.name}</h3>
+                <p className="mt-1 text-muted">{s.forWho}</p>
+                <ul className="mt-5 list-disc pl-5 space-y-2 marker:text-accent">
                   {s.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
@@ -132,58 +125,35 @@ export default function CompliancePage() {
         </div>
       </section>
 
-      <section id="check" className="py-20 px-4 sm:px-6 bg-wash scroll-mt-16">
+      <section id="check" className={`${section} bg-wash scroll-mt-10`}>
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3">
-              What might your products need?
-            </h2>
-            <p className="text-muted max-w-xl mx-auto">
-              Tick what applies to you. This is a starting list, not a final answer.
-            </p>
-          </div>
+          <h2 className={`${h2} max-w-3xl`}>What might your products need?</h2>
+          <p className="mt-5 mb-10 md:mb-14 text-lg text-muted max-w-xl">
+            Tick what applies to you. This is a starting list, not a final answer.
+          </p>
           <ComplianceChecker />
         </div>
       </section>
 
-      <section className="py-20 px-6 bg-page">
+      <section className="px-4 sm:px-6 pt-20 md:pt-28">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink text-center mb-12">
-            How it works
-          </h2>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {steps.map((s, i) => (
-              <li key={s.title}>
-                <span className="w-9 h-9 rounded-full bg-brand-dark text-white font-semibold flex items-center justify-center mb-4">
-                  {i + 1}
-                </span>
-                <h3 className="font-display font-semibold text-ink mb-1">{s.title}</h3>
-                <p className="text-sm text-muted">{s.desc}</p>
-              </li>
-            ))}
-          </ol>
+          <h2 className={`${h2Small} mb-10 md:mb-12`}>How it works</h2>
+          <Steps steps={steps} />
         </div>
       </section>
 
-      <section className="pt-20 pb-4 px-6 bg-wash">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink text-center mb-10">
-            Common questions
-          </h2>
-          <div className="space-y-3">
-            {faqs.map((f) => (
-              <details key={f.q} className="bg-card border border-line rounded-xl px-5 py-4">
-                <summary className="font-semibold text-ink cursor-pointer">{f.q}</summary>
-                <p className="text-muted mt-3">{f.a}</p>
-              </details>
-            ))}
-          </div>
-          <p className="text-xs text-muted text-center mt-10 pb-12">
-            My Digital Setups is a private agency and is not part of FSSAI, BIS, CPCB or any government
-            body. Rules change, so we confirm the current position for your products before filing.
-          </p>
-        </div>
-      </section>
+      <Questions faqs={faqs}>
+        <p className="mt-8 text-sm text-muted max-w-prose">
+          My Digital Setups is a private agency and is not part of FSSAI, BIS, CPCB or any government body. Rules change, so
+          we confirm the current position for your products before filing.
+        </p>
+      </Questions>
+
+      <ClosingPanel
+        title="Want us to handle the paperwork?"
+        text="Tell us what you sell. You get a written quote before any work starts."
+        message="Hi My Digital Setups! I need help with product compliance."
+      />
     </>
   );
 }

@@ -414,10 +414,10 @@ Settlement: ${inr(calc.netSettlement)}`;
   )}`;
 
   return (
-    <section className="py-24 px-6 bg-page">
+    <section className="px-4 sm:px-6 py-20 md:py-28 bg-wash">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3">
+          <h2 className="font-display text-4xl md:text-[3.4rem] leading-[1.04] font-semibold text-ink mb-4">
             Estimate your marketplace profit
           </h2>
           <p className="text-muted text-sm">

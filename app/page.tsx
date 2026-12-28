@@ -5,6 +5,7 @@ import GlobalMarketMap from "@/components/GlobalMarketMap";
 import MarketplaceLogos from "@/components/MarketplaceLogos";
 import PayoutBoard from "@/components/home/PayoutBoard";
 import ServiceTiles from "@/components/home/ServiceTiles";
+import { h2, primary, secondary } from "@/components/page/styles";
 import { platformGroups } from "@/lib/platforms";
 import { serviceGroups } from "@/lib/services";
 
@@ -119,11 +120,7 @@ const faqs = [
   { q: "Can I get support across multiple marketplaces?", a: "Yes. The Growth and Combo plans cover several platforms, including Amazon, Flipkart and Meesho, under one account manager." },
 ];
 
-const h2 = "font-display text-4xl md:text-[3.4rem] leading-[1.04] font-semibold";
 const serviceCount = serviceGroups.flatMap((g) => g.services).length;
-
-const primary = "bg-brand-gold text-brand-dark px-7 py-4 rounded-lg font-semibold hover:bg-brand-goldLight transition-colors";
-const secondary = "border border-ink/25 px-7 py-4 rounded-lg font-semibold hover:border-ink transition-colors";
 
 function More({ href, children }: { href: string; children: React.ReactNode }) {
   return (

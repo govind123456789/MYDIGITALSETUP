@@ -1,134 +1,116 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Wallet, ShieldCheck } from "lucide-react";
+import LegalPage from "@/components/page/LegalPage";
 
 const sections = [
   {
-    title: "1. Advance Payment Policy",
+    title: "1. Acceptance of Terms",
     body: [
-      "My Digital Setups operates on a prepaid service model. Full or advance payment (as communicated at the time of onboarding) is mandatory before commencement of any service, including but not limited to marketplace account setup, quick-commerce onboarding, catalog management, advertising management, and website development.",
-      "No service, consultation deliverable, account access, or work output will be initiated, shared, or handed over until the applicable payment has been received and cleared in the Company's designated account.",
+      "By engaging My Digital Setups (\"the Company\", \"we\", \"us\", \"our\") for any marketplace account management, quick-commerce onboarding, website development, or related digital service, the client (\"you\", \"the Client\") agrees to be bound by these Terms & Conditions in full.",
+      "If you do not agree with any part of these Terms, you must not proceed with placing an order, making a payment, or otherwise availing our services. Continued use of our services after any update to these Terms constitutes acceptance of the revised Terms.",
     ],
   },
   {
-    title: "2. General Refund Policy",
+    title: "2. Nature of Services",
     body: [
-      "As our services involve immediate allocation of manpower, tools, third-party platform fees, and dedicated account-manager time from the moment an order is confirmed, payments made towards any service are strictly non-refundable once the service has commenced, in whole or in part.",
-      "By making payment, the Client acknowledges and accepts that they are purchasing a service (not a physical, returnable good) and that refund requests made after work has started will not be entertained, except as expressly stated in this policy.",
+      "My Digital Setups provides account management, catalog, advertising, and consultancy-based services for third-party marketplaces and quick-commerce platforms (including but not limited to Amazon, Flipkart, Meesho, Myntra, Nykaa, Blinkit, Zepto, Swiggy Instamart, and Big Basket), as well as website development and digital growth services.",
+      "We act solely as a service provider and consultant. We are an independent entity and are not an agent, employee, franchise, or official representative of any marketplace or quick-commerce platform mentioned on this website.",
     ],
   },
   {
-    title: "3. Cancellation Before Service Commencement",
+    title: "3. No Guarantee of Results",
     body: [
-      "If a Client wishes to cancel an order strictly before any work has commenced on their account (i.e., no account setup, catalog, listing, campaign, or development work has begun), a written cancellation request may be submitted within 24 hours of payment.",
-      "In such cases, the Company may, at its sole discretion, refund the amount paid after deducting a processing and administrative fee of up to 20% of the total amount paid. Payment gateway charges, if any, are non-refundable and will be deducted separately.",
+      "The Client acknowledges that sales, rankings, visibility, approvals, and account performance on third-party platforms depend on multiple external factors including but not limited to platform algorithms, policy changes, market competition, product quality, pricing, and consumer demand — none of which are within the Company's control.",
+      "We do not guarantee any specific outcome, sales figure, growth percentage, ranking position, or timeline. Any figures, projections, or examples shared during consultation, on this website, or in marketing material are illustrative only and do not constitute a warranty or assurance of results.",
     ],
   },
   {
-    title: "4. No Refund Once Work Has Commenced",
+    title: "4. Client Responsibilities",
     body: [
-      "Once any part of the service has commenced — including but not limited to account creation, document submission, catalog upload, listing creation, ad-campaign setup, design work, or development sprint — the amount paid for that service becomes non-refundable, regardless of the outcome, timeline, or Client's change of mind.",
-      "This applies even if the Client later decides to discontinue the service, becomes unresponsive, fails to provide required information/documents, or is unsatisfied with results, since results depend on multiple external factors outside the Company's control as detailed in our Terms &amp; Conditions.",
+      "The Client is solely responsible for providing accurate, complete, and lawful information, documents, product data, and credentials required to deliver the service. The Company shall not be liable for any delay, rejection, suspension, or penalty arising from incorrect, incomplete, false, or fraudulent information or documents provided by the Client.",
+      "The Client is responsible for ensuring their products, brand, and business comply with applicable laws, marketplace policies, and quality/safety standards. The Company is not responsible for verifying the legality, authenticity, or regulatory compliance of the Client's products.",
+      "The Client must maintain the confidentiality of any login credentials shared with the Company and agrees that the Company will not be held liable for any unauthorized access resulting from the Client's own negligence.",
     ],
   },
   {
-    title: "5. Account Suspension / Rejection by Marketplace",
+    title: "5. Third-Party Platform Policies",
     body: [
-      "In the event a marketplace or quick-commerce platform rejects, suspends, or delays account approval due to reasons attributable to the Client (incorrect/incomplete documents, policy violations, product category restrictions, GST/compliance issues, etc.), no refund will be issued, as the Company's service and effort in the application/setup process have already been rendered.",
-      "If such rejection is proven to be solely due to an error directly caused by the Company (and not the platform's independent policy decision or Client-provided information), the Company will, at its discretion, either re-attempt the service at no additional cost or offer a partial credit adjustable against future services. Cash refunds in such cases are not guaranteed.",
+      "All marketplaces and quick-commerce platforms operate under their own independent terms, policies, and account-suspension criteria which may change without prior notice. The Company has no control over such platforms' decisions, including but not limited to account suspension, listing takedown, deactivation, payment holds, or policy violations flagged by the platform.",
+      "The Company will make reasonable professional efforts to assist with compliance and resolution of such issues where possible, but is not liable for losses arising from actions taken independently by any third-party platform.",
     ],
   },
   {
-    title: "6. Monthly / Recurring Services",
+    title: "6. Limitation of Liability",
     body: [
-      "For services billed on a monthly or recurring basis (such as ongoing account management or advertising management), the fee for the current billing cycle is non-refundable once the cycle has commenced. Clients wishing to discontinue recurring services must provide written notice at least 15 days before the next billing cycle to avoid being charged for the following month.",
+      "To the maximum extent permitted by law, the Company's total liability arising out of or relating to the services provided shall not exceed the total service fee actually paid by the Client for the specific service in question during the preceding one (1) month.",
+      "Under no circumstances shall the Company be liable for any indirect, incidental, consequential, special, or punitive damages, including but not limited to loss of profit, loss of business, loss of data, loss of goodwill, or business interruption, even if advised of the possibility of such damages.",
+      "The Company shall not be liable for any loss or damage caused by delays, errors, or failures resulting from third-party platforms, payment gateways, courier/logistics partners, internet outages, or other circumstances beyond the Company's reasonable control.",
     ],
   },
   {
-    title: "7. Third-Party Costs",
+    title: "7. Force Majeure",
     body: [
-      "Any amount paid directly towards third-party costs on the Client's behalf — including but not limited to marketplace registration fees, advertising/ad-spend budgets, domain/hosting charges, or software subscriptions — is strictly non-refundable once paid to the respective third party, irrespective of the status of the Company's own service.",
+      "The Company shall not be held responsible for any failure or delay in performance caused by circumstances beyond its reasonable control, including but not limited to natural disasters, government action, internet or server outages, changes in marketplace policy, strikes, pandemics, or other events of force majeure.",
     ],
   },
   {
-    title: "8. Chargebacks & Payment Disputes",
+    title: "8. Intellectual Property",
     body: [
-      "Raising a chargeback or payment dispute with a bank or payment provider without first raising the concern with the Company directly is considered a breach of this policy. The Company reserves the right to contest any such chargeback with supporting evidence of work delivered and to suspend ongoing services until the dispute is resolved.",
+      "All content, designs, creatives, strategies, tools, and materials developed by the Company during the course of service delivery remain the intellectual property of My Digital Setups unless explicitly transferred in writing upon full and final payment.",
+      "The Client grants the Company a limited, non-exclusive right to use the Client's brand name, logo, and product images solely for the purpose of delivering the agreed services and, unless the Client objects in writing, for portfolio and marketing purposes.",
     ],
   },
   {
-    title: "9. How to Raise a Refund Request",
+    title: "9. Confidentiality",
     body: [
-      "Any eligible refund request (as per Clause 3 above) must be sent in writing to mydigitalsetups@gmail.com along with the payment reference/invoice number. Approved refunds, where applicable, will be processed within 7–10 business days to the original mode of payment.",
+      "Both parties agree to keep confidential any non-public business, financial, or strategic information shared during the course of the engagement, and to use such information solely for the purpose of fulfilling the services agreed upon.",
     ],
   },
   {
-    title: "10. Policy Updates",
+    title: "10. Payments",
     body: [
-      "The Company reserves the right to update or modify this Refund & Return Policy at any time without prior notice. The updated policy will be effective immediately upon being posted on this website and will apply to all payments made thereafter.",
+      "All services require payment in accordance with our Refund & Return Policy. Services will only commence upon receipt of the applicable advance/full payment as communicated at the time of onboarding.",
+      "Any delay in payment may result in a pause or termination of ongoing services without any liability to the Company for resulting business impact.",
+    ],
+  },
+  {
+    title: "11. Termination",
+    body: [
+      "The Company reserves the right to suspend or terminate services, without prior notice, in case of non-payment, provision of false information, abusive conduct, or any activity that is unlawful or damaging to the Company's reputation.",
+      "The Client may terminate services by providing written notice; however, any termination shall be subject to the Refund & Return Policy and no amount already utilised towards services rendered shall be refunded.",
+    ],
+  },
+  {
+    title: "12. Indemnification",
+    body: [
+      "The Client agrees to indemnify and hold harmless My Digital Setups, its owners, employees, and representatives from and against any claims, losses, damages, liabilities, and expenses (including legal fees) arising out of the Client's breach of these Terms, violation of any law, or infringement of any third-party right.",
+    ],
+  },
+  {
+    title: "13. Governing Law & Dispute Resolution",
+    body: [
+      "These Terms shall be governed by and construed in accordance with the laws of India. Subject to clause below, the courts at Meerut, Uttar Pradesh shall have exclusive jurisdiction over any disputes arising out of or in connection with these Terms.",
+      "Both parties agree to first attempt to resolve any dispute amicably through good-faith discussion. If a dispute is not resolved within 30 days, either party may refer the matter to arbitration under the Arbitration and Conciliation Act, 1996, with a sole arbitrator appointed mutually. The arbitration proceedings shall be conducted in English, and the seat of arbitration shall be Meerut, Uttar Pradesh.",
+    ],
+  },
+  {
+    title: "14. Amendments",
+    body: [
+      "The Company reserves the right to update or modify these Terms & Conditions at any time without prior notice. The revised Terms will be effective immediately upon being posted on this website. Continued use of our services constitutes acceptance of the amended Terms.",
+    ],
+  },
+  {
+    title: "15. Contact",
+    body: [
+      "For any questions regarding these Terms & Conditions, please reach out to us at mydigitalsetups@gmail.com or through the contact details listed on our Contact page.",
     ],
   },
 ];
 
-export default function RefundReturnPolicyPage() {
+export default function TermsPage() {
   return (
-    <main className="bg-page text-ink">
-      <section className="bg-brand-darker pt-36 pb-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-5"
-          >
-            <Wallet size={15} className="text-accent" />
-            <span className="text-xs font-medium text-muted">Legal</span>
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="text-3xl md:text-5xl font-bold text-white mb-4"
-          >
-            Refund &amp; Return Policy
-          </motion.h1>
-          <p className="text-muted text-sm">Last updated: July 2026</p>
-        </div>
-      </section>
-
-      <section className="max-w-4xl mx-auto px-6 py-16">
-        <div className="space-y-10">
-          {sections.map((sec, i) => (
-            <motion.div
-              key={sec.title}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: (i % 4) * 0.05 }}
-            >
-              <h2 className="text-lg md:text-xl font-semibold text-ink mb-3">
-                {sec.title}
-              </h2>
-              <div className="space-y-3">
-                {sec.body.map((p, j) => (
-                  <p key={j} className="text-muted text-sm md:text-base leading-relaxed">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="mt-14 flex items-start gap-3 bg-wash border border-line rounded-2xl p-5">
-          <ShieldCheck size={20} className="text-accent shrink-0 mt-0.5" />
-          <p className="text-sm text-muted leading-relaxed">
-            All services require advance payment before commencement. For any billing questions, please
-            contact us before making payment so we can clarify scope and timelines in advance.
-          </p>
-        </div>
-      </section>
-    </main>
+    <LegalPage
+      title="Terms and conditions"
+      sections={sections}
+      note="This document is provided as a general framework for the services offered by My Digital Setups and should be read alongside any specific service agreement or invoice shared with the Client."
+    />
   );
 }

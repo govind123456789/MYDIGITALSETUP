@@ -1,27 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Send } from "lucide-react";
-
-/* ---------- DATA ---------- */
-
-const offices = [
-  {
-    city: "Meerut, Uttar Pradesh",
-    address: "Shyam Plaza, Baghpat Road, Meerut, U.P. – 250002",
-    phone: "+91-7078588977",
-    mapQuery: "Shyam Plaza, Baghpat Road, Meerut, Uttar Pradesh 250002",
-  },
-  {
-    city: "Falna, Rajasthan",
-    address: "Falna (Pali), Rajasthan – 306116",
-    phone: "+91-9828160900",
-    mapQuery: "Falna, Pali, Rajasthan 306116",
-  },
-];
-
-/* ---------- PAGE ---------- */
+import Offices from "@/components/page/Offices";
+import PageHero from "@/components/page/PageHero";
+import { FormField, FormResult, FormTextArea } from "@/components/page/fields";
+import { h2Small, primary, section, tile } from "@/components/page/styles";
 
 export default function LocationsPage() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
@@ -55,138 +38,35 @@ export default function LocationsPage() {
 
   return (
     <>
-      {/* ================= HERO ================= */}
-      <section className="hero-gradient px-6 pt-32 pb-20 text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="font-display text-4xl md:text-5xl font-semibold text-white mb-4"
-        >
-          Our Office Locations
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.25 }}
-          className="text-white/70 max-w-xl mx-auto"
-        >
-          Visit us, call us, or drop a message below — our team responds within 24 hours.
-        </motion.p>
-      </section>
+      <PageHero title="Our offices" intro="Visit us, call us, or send a message below. Our team responds within 24 hours." />
 
-      {/* ================= OFFICES + MAPS ================= */}
-      <section className="py-24 px-6 bg-page">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-          {offices.map((office, i) => (
-            <motion.div
-              key={office.city}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-card border border-line rounded-2xl overflow-hidden"
-            >
-              <iframe
-                title={`Map - ${office.city}`}
-                src={`https://www.google.com/maps?q=${encodeURIComponent(office.mapQuery)}&output=embed`}
-                width="100%"
-                height="260"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full border-0"
-              />
-              <div className="p-6">
-                <h3 className="font-display font-semibold text-lg text-ink mb-3">{office.city}</h3>
-                <p className="flex items-start gap-2 text-sm text-muted mb-2">
-                  <MapPin size={16} className="text-accent mt-0.5 shrink-0" /> {office.address}
-                </p>
-                <a
-                  href={`tel:${office.phone}`}
-                  className="flex items-center gap-2 text-sm text-muted hover:text-accent transition-colors"
-                >
-                  <Phone size={16} className="text-accent shrink-0" /> {office.phone}
-                </a>
-              </div>
-            </motion.div>
-          ))}
+      <section className={section}>
+        <div className="max-w-6xl mx-auto">
+          <Offices />
         </div>
       </section>
 
-      {/* ================= CONTACT FORM ================= */}
-      <section className="py-24 px-6 bg-wash">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3">
-              Send us a message
-            </h2>
-            <p className="text-muted">
-              Fill the form below and our team will get back to you within 24 hours.
+      <section className={`${section} bg-wash`}>
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[2fr_3fr] gap-10 lg:gap-16">
+          <div>
+            <h2 className={h2Small}>Send us a message</h2>
+            <p className="mt-4 text-muted">
+              Or email{" "}
+              <a href="mailto:mydigitalsetups@gmail.com" className="text-accent font-semibold hover:underline">
+                mydigitalsetups@gmail.com
+              </a>
             </p>
           </div>
-
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="space-y-4 bg-card border border-line rounded-2xl p-8"
-          >
-            <input
-              name="name"
-              placeholder="Your Name"
-              required
-              value={form.name}
-              onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
-            />
-            <input
-              name="phone"
-              placeholder="Phone Number"
-              required
-              value={form.phone}
-              onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
-            />
-            <input
-              name="email"
-              type="email"
-              placeholder="Email (optional)"
-              value={form.email}
-              onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
-            />
-            <textarea
-              name="message"
-              placeholder="Tell us what you need help with..."
-              rows={4}
-              value={form.message}
-              onChange={handleChange}
-              className="w-full bg-wash border border-line rounded-lg px-4 py-3 outline-none focus:border-brand-gold transition-colors"
-            />
-
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              type="submit"
-              disabled={status === "sending"}
-              className="w-full flex items-center justify-center gap-2 bg-brand-dark text-white font-semibold py-3 rounded-lg hover:bg-brand-gold hover:text-brand-dark transition-colors disabled:opacity-50"
-            >
-              <Send size={16} />
-              {status === "sending" ? "Sending..." : "Send Message"}
-            </motion.button>
-
-            {status === "sent" && (
-              <p className="text-green-700 dark:text-green-400 text-sm text-center">Thanks! We'll get back to you soon. ✅</p>
-            )}
-            {status === "error" && (
-              <p className="text-red-700 dark:text-red-400 text-sm text-center">Something went wrong. Please try again.</p>
-            )}
-          </motion.form>
-
-          <div className="flex items-center justify-center gap-2 text-sm text-muted mt-6">
-            <Mail size={16} className="text-accent" /> mydigitalsetups@gmail.com
-          </div>
+          <form onSubmit={handleSubmit} className={`${tile} shadow-soft space-y-5 p-6 sm:p-10`}>
+            <FormField name="name" label="Your name" required value={form.name} onChange={handleChange} />
+            <FormField name="phone" type="tel" label="Phone number" required value={form.phone} onChange={handleChange} />
+            <FormField name="email" type="email" label="Email (optional)" value={form.email} onChange={handleChange} />
+            <FormTextArea name="message" label="What do you need help with? (optional)" rows={4} value={form.message} onChange={handleChange} />
+            <button type="submit" disabled={status === "sending"} className={`w-full disabled:opacity-60 ${primary}`}>
+              {status === "sending" ? "Sending..." : "Send message"}
+            </button>
+            <FormResult status={status} />
+          </form>
         </div>
       </section>
     </>

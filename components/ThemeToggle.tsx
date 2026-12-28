@@ -16,8 +16,10 @@ export default function ThemeToggle() {
   useEffect(() => {
     const device = matchMedia("(prefers-color-scheme: dark)");
     const follow = () => {
-      if (!stored()) document.documentElement.classList.toggle("dark", device.matches);
+      const choice = stored();
+      document.documentElement.classList.toggle("dark", choice ? choice === "dark" : device.matches);
     };
+    follow(); // again after loading, in case React had to rebuild a page that a browser extension changed
     device.addEventListener("change", follow);
     return () => device.removeEventListener("change", follow);
   }, []);
