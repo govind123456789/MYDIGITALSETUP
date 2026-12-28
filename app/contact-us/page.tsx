@@ -152,7 +152,7 @@ export default function ContactPage() {
         <motion.span
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="inline-block bg-white/10 border border-white/20 text-white text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5"
+          className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-5"
         >
           Get In Touch
         </motion.span>
@@ -203,23 +203,23 @@ export default function ContactPage() {
       </section>
 
       {/* ================= QUICK CONTACT INFO CARDS ================= */}
-      <section className="py-16 px-6 bg-white border-b border-gray-100">
+      <section className="py-16 px-6 bg-nx-base border-b border-white/10">
         <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="text-center p-6 rounded-2xl border border-gray-100 shadow-sm">
+          <div className="text-center p-6 rounded-2xl border border-white/10 shadow-sm">
             <Phone className="mx-auto text-brand-gold mb-3" size={26} />
-            <h3 className="font-display font-semibold text-brand-dark mb-1">Phone / WhatsApp</h3>
-            <p className="text-gray-500 text-sm">+91-9828160900</p>
-            <p className="text-gray-500 text-sm">+91-7078588977</p>
+            <h3 className="font-display font-semibold text-zinc-50 mb-1">Phone / WhatsApp</h3>
+            <p className="text-zinc-400 text-sm">+91-9828160900</p>
+            <p className="text-zinc-400 text-sm">+91-7078588977</p>
           </div>
-          <div className="text-center p-6 rounded-2xl border border-gray-100 shadow-sm">
+          <div className="text-center p-6 rounded-2xl border border-white/10 shadow-sm">
             <Mail className="mx-auto text-brand-gold mb-3" size={26} />
-            <h3 className="font-display font-semibold text-brand-dark mb-1">Email</h3>
-            <p className="text-gray-500 text-sm">mydigitalsetups@gmail.com</p>
+            <h3 className="font-display font-semibold text-zinc-50 mb-1">Email</h3>
+            <p className="text-zinc-400 text-sm">mydigitalsetups@gmail.com</p>
           </div>
-          <div className="text-center p-6 rounded-2xl border border-gray-100 shadow-sm">
+          <div className="text-center p-6 rounded-2xl border border-white/10 shadow-sm">
             <Clock className="mx-auto text-brand-gold mb-3" size={26} />
-            <h3 className="font-display font-semibold text-brand-dark mb-1">Office Hours</h3>
-            <p className="text-gray-500 text-sm">Mon–Sat, 10AM–7PM IST</p>
+            <h3 className="font-display font-semibold text-zinc-50 mb-1">Office Hours</h3>
+            <p className="text-zinc-400 text-sm">Mon–Sat, 10AM–7PM IST</p>
           </div>
         </div>
       </section>
@@ -239,7 +239,7 @@ export default function ContactPage() {
 
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="text-center mb-12">
-            <span className="inline-block bg-white/5 border border-brand-gold/30 text-brand-goldLight text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Send Us Your Enquiry
             </span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-3">
@@ -332,13 +332,13 @@ export default function ContactPage() {
       </section>
 
       {/* ================= OFFICES + MAPS ================= */}
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-nx-base">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-brand-gold/10 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Find Us
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Our <span className="text-gradient-gold">Offices</span>
             </h2>
           </div>
@@ -350,7 +350,7 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm"
+                className="bg-nx-card border border-white/10 rounded-2xl overflow-hidden shadow-sm"
               >
                 <iframe
                   title={`Map - ${office.city}`}
@@ -364,16 +364,16 @@ export default function ContactPage() {
                   className="w-full border-0"
                 />
                 <div className="p-6">
-                  <h3 className="font-display font-bold text-lg text-brand-dark mb-3">
+                  <h3 className="font-display font-bold text-lg text-zinc-50 mb-3">
                     {office.city}
                   </h3>
-                  <p className="flex items-start gap-2 text-sm text-gray-600 mb-2">
+                  <p className="flex items-start gap-2 text-sm text-zinc-400 mb-2">
                     <MapPin size={16} className="text-brand-gold mt-0.5 shrink-0" />{" "}
                     {office.address}
                   </p>
                   <a
                     href={`tel:${office.phone}`}
-                    className="flex items-center gap-2 text-sm text-gray-600 hover:text-brand-gold transition-colors"
+                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-brand-gold transition-colors"
                   >
                     <Phone size={16} className="text-brand-gold shrink-0" /> {office.phone}
                   </a>
@@ -385,9 +385,9 @@ export default function ContactPage() {
       </section>
 
       {/* ================= PAN-INDIA NOTE ================= */}
-      <section className="py-16 px-6 bg-white border-t border-gray-100">
+      <section className="py-16 px-6 bg-nx-base border-t border-white/10">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-gray-500 max-w-3xl mx-auto">
+          <p className="text-zinc-400 max-w-3xl mx-auto">
             My Digital Setups provides Pan-India service for ecommerce, quick
             commerce, digital marketing, and business compliance. Strategy,
             execution, and reporting work smoothly through calls, WhatsApp,
@@ -407,13 +407,13 @@ export default function ContactPage() {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-nx-alt">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-white border border-gray-200 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               FAQs
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Quick <span className="text-gradient-gold">questions</span>
             </h2>
           </div>
@@ -426,13 +426,13 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm"
+                className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm"
               >
                 <div className="flex items-start gap-3 mb-2">
                   <CheckCircle2 size={18} className="text-brand-gold shrink-0 mt-0.5" />
-                  <h3 className="font-display font-semibold text-brand-dark">{f.q}</h3>
+                  <h3 className="font-display font-semibold text-zinc-50">{f.q}</h3>
                 </div>
-                <p className="text-gray-500 text-sm pl-8">{f.a}</p>
+                <p className="text-zinc-400 text-sm pl-8">{f.a}</p>
               </motion.div>
             ))}
           </div>

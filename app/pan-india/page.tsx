@@ -135,7 +135,7 @@ export default function PanIndiaPage() {
           <motion.span
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-block bg-white/10 border border-brand-gold/40 text-brand-goldLight text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6"
+            className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-6"
           >
             Pan-India business growth
           </motion.span>
@@ -215,7 +215,7 @@ export default function PanIndiaPage() {
                 {region.areas.map((area) => (
                   <div
                     key={area.city}
-                    className="bg-[#15171c] border border-white/10 rounded-xl p-5"
+                    className="bg-nx-card border border-white/10 rounded-xl p-5"
                   >
                     <h4 className="font-display font-semibold text-white mb-3">
                       {area.city}
@@ -248,13 +248,13 @@ export default function PanIndiaPage() {
             {offices.map((office) => (
               <div
                 key={office.name}
-                className="bg-[#15171c] border border-white/10 rounded-xl p-6"
+                className="bg-nx-card border border-white/10 rounded-xl p-6"
               >
                 <h4 className="font-display font-bold text-brand-gold mb-1">
                   {office.name}
                 </h4>
                 <p className="text-white/70 text-sm">{office.address}</p>
-                <p className="text-white/40 text-sm mt-1">{office.tag}</p>
+                <p className="text-white/60 text-sm mt-1">{office.tag}</p>
               </div>
             ))}
           </div>
@@ -282,13 +282,13 @@ export default function PanIndiaPage() {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-nx-alt">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark mb-3">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50 mb-3">
               Pan-India Service FAQs
             </h2>
-            <p className="text-gray-500">
+            <p className="text-zinc-400">
               Clear answers for businesses working with us from anywhere in India
             </p>
           </div>
@@ -301,13 +301,13 @@ export default function PanIndiaPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
-                className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm"
+                className="bg-nx-card border border-white/10 rounded-2xl overflow-hidden shadow-sm"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="w-full flex items-center justify-between gap-4 p-6 text-left"
                 >
-                  <h3 className="font-display font-semibold text-brand-dark">
+                  <h3 className="font-display font-semibold text-zinc-50">
                     {f.q}
                   </h3>
                   <ChevronDown
@@ -325,7 +325,7 @@ export default function PanIndiaPage() {
                       exit={{ height: 0, opacity: 0 }}
                       className="overflow-hidden"
                     >
-                      <p className="text-gray-500 text-sm px-6 pb-6">{f.a}</p>
+                      <p className="text-zinc-400 text-sm px-6 pb-6">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -336,7 +336,7 @@ export default function PanIndiaPage() {
       </section>
 
       {/* ================= CTA ================= */}
-      <section className="py-24 px-6 bg-[#15171c] relative overflow-hidden">
+      <section className="py-24 px-6 bg-nx-card relative overflow-hidden">
         <motion.div
           animate={{ opacity: [0.3, 0.5, 0.3] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -365,7 +365,7 @@ export default function PanIndiaPage() {
               href="https://wa.me/919828160900?text=Hi%20My%20Digital%20Setups!%20I'm%20interested%20in%20growing%20my%20business%20across%20marketplaces."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-green-500 text-white px-8 py-4 rounded-full font-semibold hover:bg-green-600 transition-colors"
+              className="inline-flex items-center gap-2 bg-green-500 text-brand-dark px-8 py-4 rounded-full font-semibold hover:bg-green-400 transition-colors"
             >
               WhatsApp Now
             </a>

@@ -91,7 +91,7 @@ function AmazonIndiaMockup() {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="relative rounded-[2rem] border border-white/15 bg-[#15171c]/80 backdrop-blur-sm shadow-2xl p-4"
+        className="relative rounded-[2rem] border border-white/15 bg-nx-card/80 backdrop-blur-sm shadow-2xl p-4"
       >
         {/* screen header */}
         <div style={{ transform: "translateZ(30px)" }} className="flex items-center justify-between mb-4">
@@ -149,7 +149,7 @@ function AmazonIndiaMockup() {
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           className="absolute -right-4 -top-4 w-11 h-11 rounded-full bg-gradient-to-br from-brand-gold to-orange-400 flex items-center justify-center shadow-lg"
         >
-          <IndianRupee size={18} className="text-brand-dark" />
+          <IndianRupee size={18} className="text-zinc-50" />
         </motion.div>
       </motion.div>
 
@@ -168,7 +168,7 @@ export default function AmazonIndiaPage() {
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="relative overflow-hidden px-6 pt-32 pb-28 bg-[#15171c]">
+      <section className="relative overflow-hidden px-6 pt-32 pb-28 bg-nx-card">
         <div className="absolute inset-0 -z-0 overflow-hidden pointer-events-none">
           <motion.div
             animate={{ scale: [1, 1.1, 1], opacity: [0.25, 0.4, 0.25] }}
@@ -339,7 +339,7 @@ export default function AmazonIndiaPage() {
       </section>
 
       {/* ================= STATS ================= */}
-      <section className="py-16 px-6 bg-white border-b border-gray-100">
+      <section className="py-16 px-6 bg-nx-base border-b border-white/10">
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
           {stats.map((s) => (
             <StatCounter key={s.label} value={s.value} suffix={s.suffix} label={s.label} />
@@ -348,13 +348,13 @@ export default function AmazonIndiaPage() {
       </section>
 
       {/* ================= WHY AMAZON INDIA ================= */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-nx-alt">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <span className="inline-block bg-orange-400/10 text-orange-700 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Why Go Live With Us
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Built to get your catalogue <span className="text-gradient-gold">Prime-ready</span>
             </h2>
           </div>
@@ -368,19 +368,19 @@ export default function AmazonIndiaPage() {
       </section>
 
       {/* ================= PROCESS ================= */}
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-nx-base">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <span className="inline-block bg-brand-gold/10 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Onboarding Process
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Live on Amazon India in <span className="text-gradient-gold">4 simple steps</span>
             </h2>
           </div>
 
           <div className="relative">
-            <div className="hidden sm:block absolute left-[27px] top-3 bottom-3 w-px bg-gray-200" />
+            <div className="hidden sm:block absolute left-[27px] top-3 bottom-3 w-px bg-white/10" />
             <div className="space-y-10">
               {processSteps.map((s, i) => (
                 <motion.div
@@ -391,12 +391,12 @@ export default function AmazonIndiaPage() {
                   transition={{ delay: i * 0.12, duration: 0.5 }}
                   className="relative flex gap-6 items-start"
                 >
-                  <div className="relative z-10 w-14 h-14 shrink-0 rounded-full bg-brand-dark text-brand-gold font-display font-bold flex items-center justify-center">
+                  <div className="relative z-10 w-14 h-14 shrink-0 rounded-full bg-nx-raised text-brand-gold font-display font-bold flex items-center justify-center">
                     {s.num}
                   </div>
                   <div className="pt-2">
-                    <h3 className="font-display font-semibold text-lg text-brand-dark mb-1">{s.title}</h3>
-                    <p className="text-gray-500">{s.desc}</p>
+                    <h3 className="font-display font-semibold text-lg text-zinc-50 mb-1">{s.title}</h3>
+                    <p className="text-zinc-400">{s.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -406,13 +406,13 @@ export default function AmazonIndiaPage() {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-nx-alt">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-white border border-gray-200 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               FAQs
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Common <span className="text-gradient-gold">questions</span>
             </h2>
           </div>
@@ -425,13 +425,13 @@ export default function AmazonIndiaPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm"
+                className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm"
               >
                 <div className="flex items-start gap-3 mb-2">
                   <CheckCircle2 size={18} className="text-brand-gold shrink-0 mt-0.5" />
-                  <h3 className="font-display font-semibold text-brand-dark">{f.q}</h3>
+                  <h3 className="font-display font-semibold text-zinc-50">{f.q}</h3>
                 </div>
-                <p className="text-gray-500 text-sm pl-8">{f.a}</p>
+                <p className="text-zinc-400 text-sm pl-8">{f.a}</p>
               </motion.div>
             ))}
           </div>
@@ -439,7 +439,7 @@ export default function AmazonIndiaPage() {
       </section>
 
       {/* ================= CTA ================= */}
-      <section className="py-24 px-6 bg-[#15171c] relative overflow-hidden">
+      <section className="py-24 px-6 bg-nx-card relative overflow-hidden">
         <motion.div
           animate={{ opacity: [0.3, 0.5, 0.3] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -505,7 +505,7 @@ function TiltCard({
     >
       <motion.div
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm h-full"
+        className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm h-full"
       >
         <div
           style={{ transform: "translateZ(24px)" }}
@@ -513,10 +513,10 @@ function TiltCard({
         >
           <feature.icon size={20} className="text-orange-500" />
         </div>
-        <h3 style={{ transform: "translateZ(16px)" }} className="font-display font-semibold text-brand-dark mb-2">
+        <h3 style={{ transform: "translateZ(16px)" }} className="font-display font-semibold text-zinc-50 mb-2">
           {feature.title}
         </h3>
-        <p style={{ transform: "translateZ(10px)" }} className="text-sm text-gray-500">
+        <p style={{ transform: "translateZ(10px)" }} className="text-sm text-zinc-400">
           {feature.desc}
         </p>
       </motion.div>

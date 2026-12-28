@@ -176,7 +176,7 @@ export default function PricingPage() {
         <motion.span
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative inline-block bg-white/10 border border-white/20 text-white text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5"
+          className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-5"
         >
           Simple, Transparent Pricing
         </motion.span>
@@ -207,13 +207,13 @@ export default function PricingPage() {
           <button
             onClick={() => setCurrency("inr")}
             className={`relative flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-semibold transition-colors z-10 ${
-              currency === "inr" ? "text-brand-dark" : "text-white/70"
+              currency === "inr" ? "text-zinc-50" : "text-white/70"
             }`}
           >
             {currency === "inr" && (
               <motion.span
                 layoutId="currency-pill"
-                className="absolute inset-0 bg-white rounded-full -z-10"
+                className="absolute inset-0 bg-nx-card rounded-full -z-10"
                 transition={{ type: "spring", duration: 0.4 }}
               />
             )}
@@ -222,13 +222,13 @@ export default function PricingPage() {
           <button
             onClick={() => setCurrency("usd")}
             className={`relative flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-semibold transition-colors z-10 ${
-              currency === "usd" ? "text-brand-dark" : "text-white/70"
+              currency === "usd" ? "text-zinc-50" : "text-white/70"
             }`}
           >
             {currency === "usd" && (
               <motion.span
                 layoutId="currency-pill"
-                className="absolute inset-0 bg-white rounded-full -z-10"
+                className="absolute inset-0 bg-nx-card rounded-full -z-10"
                 transition={{ type: "spring", duration: 0.4 }}
               />
             )}
@@ -292,7 +292,7 @@ export default function PricingPage() {
                   </motion.span>
                 </AnimatePresence>
               </div>
-              <p className="text-xs text-gray-500 mb-6">{plan.tagline}</p>
+              <p className="text-xs text-zinc-400 mb-6">{plan.tagline}</p>
 
               <ul className="space-y-2.5 mb-8 flex-1">
                 {plan.features.map((f) => (

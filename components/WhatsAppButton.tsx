@@ -11,7 +11,7 @@ export default function WhatsAppButton() {
       href={`https://wa.me/${number}?text=${message}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 bg-green-500 text-white rounded-full p-4 shadow-lg"
+      className="fixed bottom-6 right-6 z-50 bg-green-500 text-brand-dark rounded-full p-4 shadow-lg"
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
       initial={{ y: 0 }}

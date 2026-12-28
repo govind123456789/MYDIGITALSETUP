@@ -365,7 +365,7 @@ export default function HomePage() {
                 </motion.span>
               </h1>
 
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="text-gray-400 text-lg max-w-xl mx-auto lg:mx-0 mb-8">
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="text-zinc-400 text-lg max-w-xl mx-auto lg:mx-0 mb-8">
                 One partner. Complete growth. We help Indian sellers and D2C brands launch and scale
                 across Amazon, Flipkart, Meesho, Myntra and more — with ROI-driven strategies,
                 SEO-optimized listings, and end-to-end account management.
@@ -393,7 +393,7 @@ export default function HomePage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.35 }}
-                className="flex flex-wrap items-center justify-center lg:justify-start gap-x-8 gap-y-3 text-gray-400 text-sm"
+                className="flex flex-wrap items-center justify-center lg:justify-start gap-x-8 gap-y-3 text-zinc-400 text-sm"
               >
                 {trustBar.map((t) => (
                   <span key={t.label} className="inline-flex items-center gap-2">
@@ -410,10 +410,10 @@ export default function HomePage() {
               transition={{ delay: 0.6, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5"
             >
-              <div className="bg-white border border-gray-100 rounded-2xl shadow-xl shadow-brand-gold/5 p-6">
+              <div className="bg-nx-card border border-white/10 rounded-2xl shadow-xl shadow-brand-gold/5 p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="font-display font-semibold text-brand-dark text-sm">Live growth architecture</h3>
-                  <span className="inline-flex items-center gap-1.5 bg-green-50 text-green-600 text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                  <h3 className="font-display font-semibold text-zinc-50 text-sm">Live growth architecture</h3>
+                  <span className="inline-flex items-center gap-1.5 bg-green-500/15 text-green-300 text-[11px] font-semibold px-2.5 py-1 rounded-full">
                     <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" /> Strategy online
                   </span>
                 </div>
@@ -430,25 +430,25 @@ export default function HomePage() {
                       >
                         <div
                           className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center font-display font-bold text-xs transition-colors duration-500 ${
-                            active ? "bg-brand-dark text-brand-gold" : "bg-gray-100 text-gray-400"
+                            active ? "bg-nx-raised text-brand-gold" : "bg-white/10 text-zinc-400"
                           }`}
                         >
                           {s.num}
                         </div>
                         <div>
-                          <p className={`font-display font-semibold text-sm transition-colors duration-500 ${active ? "text-brand-dark" : "text-gray-400"}`}>
+                          <p className={`font-display font-semibold text-sm transition-colors duration-500 ${active ? "text-zinc-50" : "text-zinc-400"}`}>
                             {s.title}
                           </p>
-                          <p className="text-xs text-gray-400">{s.desc}</p>
+                          <p className="text-xs text-zinc-400">{s.desc}</p>
                         </div>
                       </div>
                     );
                   })}
                 </div>
 
-                <div className="border-t border-gray-100 pt-5 space-y-3 mb-6">
+                <div className="border-t border-white/10 pt-5 space-y-3 mb-6">
                   {growthHighlights.map((h) => (
-                    <div key={h} className="flex items-center gap-2 text-sm text-gray-600">
+                    <div key={h} className="flex items-center gap-2 text-sm text-zinc-400">
                       <CheckCircle2 size={16} className="text-brand-gold shrink-0" /> {h}
                     </div>
                   ))}
@@ -456,7 +456,7 @@ export default function HomePage() {
 
                 <a
                   href="tel:+919828160900"
-                  className="flex items-center justify-between gap-3 bg-brand-dark text-white rounded-xl px-5 py-4 hover:bg-brand-gold hover:text-brand-dark transition-colors"
+                  className="flex items-center justify-between gap-3 bg-nx-raised text-white rounded-xl px-5 py-4 hover:bg-brand-gold hover:text-brand-dark transition-colors"
                 >
                   <span className="text-sm font-semibold">Talk to an expert</span>
                   <span className="inline-flex items-center gap-2 font-display font-bold text-sm">
@@ -486,7 +486,7 @@ export default function HomePage() {
                   <u.icon className="mx-auto lg:mx-0 mb-3 text-brand-gold" size={26} />
                 </motion.div>
                 <h3 className="font-display font-semibold text-white text-sm mb-1 text-center lg:text-left">{u.title}</h3>
-                <p className="text-gray-400 text-xs text-center lg:text-left">{u.desc}</p>
+                <p className="text-zinc-400 text-xs text-center lg:text-left">{u.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -496,16 +496,16 @@ export default function HomePage() {
       <MarketplaceMarquee />
 
       {/* ================= WHO WE HELP ================= */}
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-nx-base">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-brand-gold/10 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Who We Help
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark mb-3">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50 mb-3">
               Which <span className="text-gradient-gold">Business Are You?</span>
             </h2>
-            <p className="text-gray-500 max-w-xl mx-auto">
+            <p className="text-zinc-400 max-w-xl mx-auto">
               We tailor the roadmap to your stage — new seller, existing seller, D2C brand, or high-volume business.
             </p>
           </div>
@@ -519,16 +519,16 @@ export default function HomePage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
                 whileHover={{ y: -6 }}
-                className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm flex flex-col"
+                className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm flex flex-col"
               >
                 <div className="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center mb-4">
                   <w.icon size={20} className="text-brand-gold" />
                 </div>
-                <h3 className="font-display font-semibold text-brand-dark mb-2">{w.title}</h3>
-                <p className="text-sm text-gray-500 mb-4 flex-1">{w.desc}</p>
+                <h3 className="font-display font-semibold text-zinc-50 mb-2">{w.title}</h3>
+                <p className="text-sm text-zinc-400 mb-4 flex-1">{w.desc}</p>
                 <div className="flex flex-wrap gap-1.5 mb-5">
                   {w.tags.map((tag) => (
-                    <span key={tag} className="bg-brand-gold/10 text-brand-dark text-[11px] font-medium px-2.5 py-1 rounded-full">
+                    <span key={tag} className="bg-brand-gold/10 text-zinc-50 text-[11px] font-medium px-2.5 py-1 rounded-full">
                       {tag}
                     </span>
                   ))}
@@ -543,13 +543,13 @@ export default function HomePage() {
       </section>
 
       {/* ================= BY THE NUMBERS ================= */}
-      <section className="py-20 px-6 bg-gray-50 border-y border-gray-100">
+      <section className="py-20 px-6 bg-nx-alt border-y border-white/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <span className="inline-block bg-white border border-gray-200 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               By The Numbers
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Built for <span className="text-gradient-gold">Indian Sellers at Scale</span>
             </h2>
           </div>
@@ -562,10 +562,10 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="text-center bg-white border border-gray-100 rounded-2xl py-8 px-4 shadow-sm"
+                className="text-center bg-nx-card border border-white/10 rounded-2xl py-8 px-4 shadow-sm"
               >
                 <p className="font-display text-3xl md:text-4xl font-bold text-brand-gold mb-1">{s.value}</p>
-                <p className="text-gray-500 text-sm">{s.label}</p>
+                <p className="text-zinc-400 text-sm">{s.label}</p>
               </motion.div>
             ))}
           </div>
@@ -573,16 +573,16 @@ export default function HomePage() {
       </section>
 
       {/* ================= WHY CHOOSE US ================= */}
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-nx-base">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-brand-gold/10 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Why Choose Us
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark mb-3">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50 mb-3">
               Why Choose <span className="text-gradient-gold">My Digital Setups?</span>
             </h2>
-            <p className="text-gray-500 max-w-xl mx-auto">
+            <p className="text-zinc-400 max-w-xl mx-auto">
               We're your trusted partner for scaling across every major Indian marketplace,
               with proven strategies and dedicated support.
             </p>
@@ -597,13 +597,13 @@ export default function HomePage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
                 whileHover={{ y: -6 }}
-                className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm"
+                className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm"
               >
                 <div className="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center mb-4">
                   <w.icon size={20} className="text-brand-gold" />
                 </div>
-                <h3 className="font-display font-semibold text-brand-dark mb-2">{w.title}</h3>
-                <p className="text-sm text-gray-500">{w.desc}</p>
+                <h3 className="font-display font-semibold text-zinc-50 mb-2">{w.title}</h3>
+                <p className="text-sm text-zinc-400">{w.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -611,13 +611,13 @@ export default function HomePage() {
       </section>
 
       {/* ================= SERVICES BY PLATFORM ================= */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-nx-alt">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <span className="inline-block bg-white border border-gray-200 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Our Services
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Comprehensive solutions for <span className="text-gradient-gold">every marketplace</span>
             </h2>
           </div>
@@ -630,8 +630,8 @@ export default function HomePage() {
                     <cat.icon size={20} className="text-brand-gold" />
                   </div>
                   <div>
-                    <h3 className="font-display font-bold text-lg text-brand-dark">{cat.name}</h3>
-                    <p className="text-sm text-gray-500">{cat.tagline}</p>
+                    <h3 className="font-display font-bold text-lg text-zinc-50">{cat.name}</h3>
+                    <p className="text-sm text-zinc-400">{cat.tagline}</p>
                   </div>
                 </div>
 
@@ -642,15 +642,15 @@ export default function HomePage() {
                       initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm flex flex-col"
+                      className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm flex flex-col"
                     >
                       <div className="flex items-start justify-between mb-3">
                         <div className="w-10 h-10 rounded-lg bg-brand-gold/10 flex items-center justify-center">
                           <s.icon size={18} className="text-brand-gold" />
                         </div>
                       </div>
-                      <h4 className="font-display font-semibold text-brand-dark mb-1.5">{s.title}</h4>
-                      <p className="text-sm text-gray-500 mb-4 flex-1">{s.desc}</p>
+                      <h4 className="font-display font-semibold text-zinc-50 mb-1.5">{s.title}</h4>
+                      <p className="text-sm text-zinc-400 mb-4 flex-1">{s.desc}</p>
                       <Link href="/pricing" className="text-brand-gold text-sm font-semibold hover:underline inline-flex items-center gap-1">
                         Get Service →
                       </Link>
@@ -664,14 +664,14 @@ export default function HomePage() {
       </section>
 
       {/* ================= COMPLIANCE + FREE HEALTH SCORE ================= */}
-      <section className="px-6 pb-24 bg-gray-50">
-        <p className="max-w-6xl mx-auto -mt-8 mb-12 text-center text-gray-600">
+      <section className="px-6 pb-24 bg-nx-alt">
+        <p className="max-w-6xl mx-auto -mt-8 mb-12 text-center text-zinc-400">
           Need FSSAI, BIS, EPR or pack label help?{" "}
-          <Link href="/services/compliance" className="font-semibold text-brand-dark underline decoration-brand-gold underline-offset-4">
+          <Link href="/services/compliance" className="font-semibold text-zinc-50 underline decoration-brand-gold underline-offset-4">
             See compliance services
           </Link>
         </p>
-        <div className="max-w-6xl mx-auto bg-brand-dark text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="max-w-6xl mx-auto bg-nx-raised text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">How healthy is your store?</h2>
             <p className="text-white/70">
@@ -688,16 +688,16 @@ export default function HomePage() {
       </section>
 
       {/* ================= PROCESS ================= */}
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-nx-base">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <span className="inline-block bg-brand-gold/10 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Quick Start Process
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Get Started in <span className="text-gradient-gold">24 Hours</span>
             </h2>
-            <p className="text-gray-500 mt-3">Simple process to begin your marketplace success journey</p>
+            <p className="text-zinc-400 mt-3">Simple process to begin your marketplace success journey</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-16">
@@ -710,11 +710,11 @@ export default function HomePage() {
                 transition={{ delay: (s.num - 1) * 0.1 }}
                 className="text-center"
               >
-                <div className="w-12 h-12 rounded-full bg-brand-dark text-brand-gold font-display font-bold flex items-center justify-center mx-auto mb-4">
+                <div className="w-12 h-12 rounded-full bg-nx-raised text-brand-gold font-display font-bold flex items-center justify-center mx-auto mb-4">
                   {s.num}
                 </div>
-                <h3 className="font-display font-semibold text-brand-dark mb-2">{s.title}</h3>
-                <p className="text-sm text-gray-500">{s.desc}</p>
+                <h3 className="font-display font-semibold text-zinc-50 mb-2">{s.title}</h3>
+                <p className="text-sm text-zinc-400">{s.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -742,16 +742,16 @@ export default function HomePage() {
       </section>
 
       {/* ================= PRICING ================= */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-nx-alt">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-white border border-gray-200 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Pricing
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               E-Commerce <span className="text-gradient-gold">Growth Plans</span>
             </h2>
-            <p className="text-gray-500 mt-3">Choose the perfect plan for your business growth</p>
+            <p className="text-zinc-400 mt-3">Choose the perfect plan for your business growth</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
@@ -763,8 +763,8 @@ export default function HomePage() {
                 viewport={{ once: true }}
                 className={`rounded-2xl p-8 relative ${
                   p.highlight
-                    ? "bg-brand-dark text-white shadow-xl scale-[1.03]"
-                    : "bg-white border border-gray-100 shadow-sm text-brand-dark"
+                    ? "bg-nx-raised border border-brand-gold/40 text-white shadow-xl scale-[1.03]"
+                    : "bg-nx-card border border-white/10 shadow-sm text-zinc-50"
                 }`}
               >
                 {p.tag && (
@@ -777,19 +777,19 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-display font-bold text-lg mb-1">{p.name}</h3>
                 <p className="font-display text-3xl font-bold mb-1">{p.price}</p>
-                <p className={`text-sm mb-6 ${p.highlight ? "text-white/60" : "text-gray-500"}`}>{p.note}</p>
+                <p className={`text-sm mb-6 ${p.highlight ? "text-white/60" : "text-zinc-400"}`}>{p.note}</p>
                 <ul className="space-y-2.5 mb-6">
                   {p.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm">
                       <ShieldCheck size={16} className="text-brand-gold mt-0.5 shrink-0" />
-                      <span className={p.highlight ? "text-white/80" : "text-gray-600"}>{f}</span>
+                      <span className={p.highlight ? "text-white/80" : "text-zinc-400"}>{f}</span>
                     </li>
                   ))}
                 </ul>
                 <Link
                   href="/contact-us"
                   className={`block text-center py-3 rounded-xl font-semibold transition-colors ${
-                    p.highlight ? "bg-white text-brand-dark hover:bg-brand-gold" : "bg-brand-dark text-white hover:bg-brand-gold hover:text-brand-dark"
+                    p.highlight ? "bg-brand-gold text-brand-dark hover:bg-brand-goldLight" : "bg-nx-raised text-white hover:bg-brand-gold hover:text-brand-dark"
                   }`}
                 >
                   {p.cta}
@@ -801,9 +801,9 @@ export default function HomePage() {
       </section>
 
       {/* ================= PREMIUM BANNER ================= */}
-      <section className="px-6 py-24 bg-gray-50">
+      <section className="px-6 py-24 bg-nx-alt">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden shadow-xl">
-          <div className="bg-brand-dark text-white p-8">
+          <div className="bg-nx-raised text-white p-8">
             <span className="inline-flex items-center gap-1.5 text-brand-gold text-xs font-semibold uppercase tracking-widest mb-4">
               <Crown size={14} /> Premium
             </span>
@@ -839,13 +839,13 @@ export default function HomePage() {
       </section>
 
       {/* ================= TESTIMONIALS ================= */}
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-nx-base">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-brand-gold/10 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Client Results
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Real Stories from <span className="text-gradient-gold">Real Sellers</span>
             </h2>
           </div>
@@ -858,13 +858,13 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-gray-50 border border-gray-100 rounded-2xl p-7 flex flex-col"
+                className="bg-nx-card border border-white/10 rounded-2xl p-7 flex flex-col"
               >
                 <Quote size={22} className="text-brand-gold mb-4" />
-                <p className="text-sm text-gray-600 mb-6 flex-1">{t.quote}</p>
+                <p className="text-sm text-zinc-400 mb-6 flex-1">{t.quote}</p>
                 <div>
-                  <p className="font-display font-semibold text-brand-dark text-sm">{t.name}</p>
-                  <p className="text-xs text-gray-400">{t.meta}</p>
+                  <p className="font-display font-semibold text-zinc-50 text-sm">{t.name}</p>
+                  <p className="text-xs text-zinc-400">{t.meta}</p>
                 </div>
               </motion.div>
             ))}
@@ -876,30 +876,30 @@ export default function HomePage() {
       <GlobalMarketMap />
 
       {/* ================= LOCATIONS ================= */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-nx-alt">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-white border border-gray-200 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Service Locations
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               We proudly serve sellers <span className="text-gradient-gold">across India</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             <div>
-              <h3 className="flex items-center gap-2 font-display font-semibold text-brand-dark mb-4">
+              <h3 className="flex items-center gap-2 font-display font-semibold text-zinc-50 mb-4">
                 <MapPin size={18} className="text-brand-gold" /> Major Cities We Serve
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 {cities.map((c) => (
-                  <div key={c} className="bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm text-gray-700 flex items-center gap-2">
+                  <div key={c} className="bg-nx-card border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-200 flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" /> {c}
                   </div>
                 ))}
               </div>
-              <div className="bg-brand-dark text-white rounded-2xl p-6">
+              <div className="bg-nx-raised text-white rounded-2xl p-6">
                 <h4 className="flex items-center gap-2 font-display font-semibold mb-2">
                   <Globe size={18} className="text-brand-gold" /> Complete Pan-India Coverage
                 </h4>
@@ -910,19 +910,19 @@ export default function HomePage() {
             </div>
 
             <div>
-              <h3 className="flex items-center gap-2 font-display font-semibold text-brand-dark mb-4">
+              <h3 className="flex items-center gap-2 font-display font-semibold text-zinc-50 mb-4">
                 <Building2 size={18} className="text-brand-gold" /> Who We Serve
               </h3>
-              <p className="text-gray-500 text-sm mb-4">Specialized services for your business type</p>
+              <p className="text-zinc-400 text-sm mb-4">Specialized services for your business type</p>
               <div className="space-y-4">
                 {whoWeServe.map((w) => (
-                  <div key={w.title} className="bg-white border border-gray-100 rounded-xl p-5 flex items-start gap-4">
+                  <div key={w.title} className="bg-nx-card border border-white/10 rounded-xl p-5 flex items-start gap-4">
                     <div className="w-10 h-10 rounded-lg bg-brand-gold/10 flex items-center justify-center shrink-0">
                       <w.icon size={18} className="text-brand-gold" />
                     </div>
                     <div>
-                      <h4 className="font-display font-semibold text-brand-dark mb-1">{w.title}</h4>
-                      <p className="text-sm text-gray-500">{w.desc}</p>
+                      <h4 className="font-display font-semibold text-zinc-50 mb-1">{w.title}</h4>
+                      <p className="text-sm text-zinc-400">{w.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -933,28 +933,28 @@ export default function HomePage() {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-nx-base">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-brand-gold/10 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               FAQ
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Frequently Asked <span className="text-gradient-gold">Questions</span>
             </h2>
-            <p className="text-gray-500 mt-3">Quick answers before you book your free consultation</p>
+            <p className="text-zinc-400 mt-3">Quick answers before you book your free consultation</p>
           </div>
 
           <div className="space-y-3">
             {faqs.map((f, i) => {
               const open = openFaq === i;
               return (
-                <div key={f.q} className="bg-gray-50 border border-gray-100 rounded-xl overflow-hidden">
+                <div key={f.q} className="bg-nx-card border border-white/10 rounded-xl overflow-hidden">
                   <button
                     onClick={() => setOpenFaq(open ? null : i)}
                     className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left"
                   >
-                    <span className="font-display font-semibold text-brand-dark text-sm">{f.q}</span>
+                    <span className="font-display font-semibold text-zinc-50 text-sm">{f.q}</span>
                     <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.25 }}>
                       <ChevronDown size={18} className="text-brand-gold shrink-0" />
                     </motion.span>
@@ -968,7 +968,7 @@ export default function HomePage() {
                         transition={{ duration: 0.25, ease: "easeInOut" }}
                         className="overflow-hidden"
                       >
-                        <p className="px-5 pb-4 text-sm text-gray-500">{f.a}</p>
+                        <p className="px-5 pb-4 text-sm text-zinc-400">{f.a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -980,47 +980,47 @@ export default function HomePage() {
       </section>
 
       {/* ================= CONTACT ================= */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-nx-alt">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-white border border-gray-200 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Contact
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Contact <span className="text-gradient-gold">Information</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white border border-gray-100 rounded-2xl p-8 shadow-sm">
-              <h3 className="font-display font-bold text-brand-dark mb-6">Company Details</h3>
+            <div className="bg-nx-card border border-white/10 rounded-2xl p-8 shadow-sm">
+              <h3 className="font-display font-bold text-zinc-50 mb-6">Company Details</h3>
               <div className="space-y-5">
                 <div className="flex items-start gap-3">
                   <Phone size={18} className="text-brand-gold mt-0.5" />
                   <div>
-                    <p className="text-xs text-gray-400">Phone</p>
-                    <p className="text-brand-dark font-medium">+91-9828160900</p>
+                    <p className="text-xs text-zinc-400">Phone</p>
+                    <p className="text-zinc-50 font-medium">+91-9828160900</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Mail size={18} className="text-brand-gold mt-0.5" />
                   <div>
-                    <p className="text-xs text-gray-400">Email</p>
-                    <p className="text-brand-dark font-medium">mydigitalsetups@gmail.com</p>
+                    <p className="text-xs text-zinc-400">Email</p>
+                    <p className="text-zinc-50 font-medium">mydigitalsetups@gmail.com</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Globe size={18} className="text-brand-gold mt-0.5" />
                   <div>
-                    <p className="text-xs text-gray-400">Website</p>
-                    <p className="text-brand-dark font-medium">www.mydigitalsetups.in</p>
+                    <p className="text-xs text-zinc-400">Website</p>
+                    <p className="text-zinc-50 font-medium">www.mydigitalsetups.in</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <MapPin size={18} className="text-brand-gold mt-0.5" />
                   <div>
-                    <p className="text-xs text-gray-400">Coverage</p>
-                    <p className="text-brand-dark font-medium">Pan-India Service Coverage</p>
+                    <p className="text-xs text-zinc-400">Coverage</p>
+                    <p className="text-zinc-50 font-medium">Pan-India Service Coverage</p>
                   </div>
                 </div>
               </div>
@@ -1028,7 +1028,7 @@ export default function HomePage() {
                 href="https://wa.me/919828160900"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 flex items-center justify-center gap-2 bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition-colors"
+                className="mt-6 flex items-center justify-center gap-2 bg-green-500 text-brand-dark py-3 rounded-xl font-semibold hover:bg-green-400 transition-colors"
               >
                 <MessageCircle size={18} /> Chat with us on WhatsApp
               </a>
@@ -1047,7 +1047,7 @@ export default function HomePage() {
                 <li>• Brand Store Setup</li>
                 <li>• Ad Campaign Management</li>
               </ul>
-              <Link href="/contact-us" className="block text-center bg-white text-brand-dark py-3 rounded-xl font-semibold hover:bg-brand-gold transition-colors mb-3">
+              <Link href="/contact-us" className="block text-center bg-brand-gold text-brand-dark hover:bg-brand-goldLight py-3 rounded-xl font-semibold transition-colors mb-3">
                 Start Your Journey
               </Link>
               <a

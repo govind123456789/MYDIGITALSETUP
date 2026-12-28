@@ -7,9 +7,9 @@ import { getChecks, productTypes, type ProductId } from "@/lib/compliance";
 
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919828160900";
 const inputClass =
-  "mt-1 w-full border border-gray-300 rounded-xl px-4 py-3 text-brand-dark focus:outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
+  "mt-1 w-full bg-nx-base border border-white/20 rounded-xl px-4 py-3 text-zinc-50 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold";
 const choiceClass =
-  "flex items-center gap-3 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-brand-dark cursor-pointer hover:border-brand-gold has-[:checked]:border-brand-gold has-[:checked]:bg-brand-gold/10";
+  "flex items-center gap-3 border border-white/10 rounded-xl px-4 py-3 text-sm font-medium text-zinc-50 cursor-pointer hover:border-brand-gold has-[:checked]:border-brand-gold has-[:checked]:bg-brand-gold/10";
 
 export default function ComplianceChecker() {
   const [products, setProducts] = useState<ProductId[]>([]);
@@ -62,15 +62,15 @@ export default function ComplianceChecker() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-      <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-6 sm:p-8">
+      <div className="bg-nx-card border border-white/10 rounded-2xl shadow-sm p-6 sm:p-8">
         <fieldset>
-          <legend className="font-display text-lg font-bold text-brand-dark mb-4">What do you sell?</legend>
+          <legend className="font-display text-lg font-bold text-zinc-50 mb-4">What do you sell?</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {productTypes.map((p) => (
               <label key={p.id} className={choiceClass}>
                 <input
                   type="checkbox"
-                  className="w-4 h-4 shrink-0 accent-brand-dark"
+                  className="w-4 h-4 shrink-0 accent-brand-gold"
                   checked={products.includes(p.id)}
                   onChange={() => toggle(p.id)}
                 />
@@ -80,12 +80,12 @@ export default function ComplianceChecker() {
           </div>
         </fieldset>
         <fieldset className="mt-8">
-          <legend className="font-display text-lg font-bold text-brand-dark mb-4">Do any of these apply?</legend>
+          <legend className="font-display text-lg font-bold text-zinc-50 mb-4">Do any of these apply?</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className={choiceClass}>
               <input
                 type="checkbox"
-                className="w-4 h-4 shrink-0 accent-brand-dark"
+                className="w-4 h-4 shrink-0 accent-brand-gold"
                 checked={ownBrand}
                 onChange={(e) => setOwnBrand(e.target.checked)}
               />
@@ -94,7 +94,7 @@ export default function ComplianceChecker() {
             <label className={choiceClass}>
               <input
                 type="checkbox"
-                className="w-4 h-4 shrink-0 accent-brand-dark"
+                className="w-4 h-4 shrink-0 accent-brand-gold"
                 checked={imports}
                 onChange={(e) => setImports(e.target.checked)}
               />
@@ -103,18 +103,18 @@ export default function ComplianceChecker() {
           </div>
         </fieldset>
 
-        <div className="mt-8 border-t border-gray-100 pt-6" aria-live="polite">
-          <h3 className="font-display text-lg font-bold text-brand-dark mb-4">What to check</h3>
+        <div className="mt-8 border-t border-white/10 pt-6" aria-live="polite">
+          <h3 className="font-display text-lg font-bold text-zinc-50 mb-4">What to check</h3>
           {checks.length === 0 ? (
-            <p className="text-sm text-gray-600">Choose at least one product type to see your list.</p>
+            <p className="text-sm text-zinc-400">Choose at least one product type to see your list.</p>
           ) : (
             <ul className="space-y-4">
               {checks.map((c) => (
                 <li key={c.title} className="flex gap-3">
                   <CheckCircle2 size={20} className="text-brand-gold shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-brand-dark">{c.title}</p>
-                    <p className="text-sm text-gray-600 mt-0.5">{c.why}</p>
+                    <p className="font-semibold text-zinc-50">{c.title}</p>
+                    <p className="text-sm text-zinc-400 mt-0.5">{c.why}</p>
                   </div>
                 </li>
               ))}
@@ -123,21 +123,21 @@ export default function ComplianceChecker() {
         </div>
       </div>
 
-      <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-6 sm:p-8">
-        <h3 className="font-display text-lg font-bold text-brand-dark">Ask us to confirm it</h3>
+      <div className="bg-nx-card border border-white/10 rounded-2xl shadow-sm p-6 sm:p-8">
+        <h3 className="font-display text-lg font-bold text-zinc-50">Ask us to confirm it</h3>
         {status === "sent" ? (
-          <p role="status" className="flex gap-3 text-brand-dark mt-4">
-            <CheckCircle2 size={22} className="text-green-600 shrink-0" />
+          <p role="status" className="flex gap-3 text-zinc-50 mt-4">
+            <CheckCircle2 size={22} className="text-green-400 shrink-0" />
             <span>Thank you. We have your details and will contact you about what your products need.</span>
           </p>
         ) : (
           <form onSubmit={handleSubmit}>
-            <p className="text-sm text-gray-600 mt-1 mb-5">
+            <p className="text-sm text-zinc-400 mt-1 mb-5">
               We&apos;ll check your exact products, then send you a quote before any work starts. Your
               choices are included with this form.
             </p>
             <div className="space-y-4">
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-zinc-200">
                 Name
                 <input
                   className={inputClass}
@@ -149,7 +149,7 @@ export default function ComplianceChecker() {
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                 />
               </label>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-zinc-200">
                 Phone or WhatsApp number
                 <input
                   className={inputClass}
@@ -162,7 +162,7 @@ export default function ComplianceChecker() {
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 />
               </label>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-zinc-200">
                 Your products (optional)
                 <textarea
                   className={inputClass}
@@ -174,7 +174,7 @@ export default function ComplianceChecker() {
               </label>
             </div>
             {status === "error" && (
-              <p role="alert" className="text-sm text-red-700 mt-4">
+              <p role="alert" className="text-sm text-red-400 mt-4">
                 We couldn&apos;t send your details. Please try again, or message us on WhatsApp below.
               </p>
             )}
@@ -185,7 +185,7 @@ export default function ComplianceChecker() {
             >
               {status === "sending" ? "Sending..." : "Check my products"}
             </button>
-            <p className="text-xs text-gray-600 mt-3">
+            <p className="text-xs text-zinc-400 mt-3">
               We use your details to contact you about this request. See our{" "}
               <Link href="/privacy-policy" className="underline">
                 Privacy Policy
@@ -198,9 +198,9 @@ export default function ComplianceChecker() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 flex items-center justify-center gap-2 border border-gray-300 text-brand-dark px-5 py-3 rounded-xl font-semibold hover:border-brand-dark"
+          className="mt-5 flex items-center justify-center gap-2 border border-white/20 text-zinc-50 px-5 py-3 rounded-xl font-semibold hover:border-brand-gold"
         >
-          <MessageCircle size={18} className="text-green-600" /> Ask on WhatsApp
+          <MessageCircle size={18} className="text-green-400" /> Ask on WhatsApp
         </a>
       </div>
     </div>

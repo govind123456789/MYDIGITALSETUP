@@ -73,7 +73,7 @@ const sections = [
 
 export default function RefundReturnPolicyPage() {
   return (
-    <main className="bg-white text-brand-dark">
+    <main className="bg-nx-card text-zinc-50">
       <section className="bg-brand-darker pt-36 pb-16 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
@@ -93,7 +93,7 @@ export default function RefundReturnPolicyPage() {
           >
             Refund &amp; Return Policy
           </motion.h1>
-          <p className="text-gray-400 text-sm">Last updated: July 2026</p>
+          <p className="text-zinc-400 text-sm">Last updated: July 2026</p>
         </div>
       </section>
 
@@ -107,12 +107,12 @@ export default function RefundReturnPolicyPage() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.4, delay: (i % 4) * 0.05 }}
             >
-              <h2 className="text-lg md:text-xl font-semibold text-brand-dark mb-3">
+              <h2 className="text-lg md:text-xl font-semibold text-zinc-50 mb-3">
                 {sec.title}
               </h2>
               <div className="space-y-3">
                 {sec.body.map((p, j) => (
-                  <p key={j} className="text-gray-600 text-sm md:text-base leading-relaxed">
+                  <p key={j} className="text-zinc-400 text-sm md:text-base leading-relaxed">
                     {p}
                   </p>
                 ))}
@@ -121,9 +121,9 @@ export default function RefundReturnPolicyPage() {
           ))}
         </div>
 
-        <div className="mt-14 flex items-start gap-3 bg-gray-50 border border-gray-200 rounded-2xl p-5">
+        <div className="mt-14 flex items-start gap-3 bg-nx-card border border-white/10 rounded-2xl p-5">
           <ShieldCheck size={20} className="text-brand-gold shrink-0 mt-0.5" />
-          <p className="text-sm text-gray-500 leading-relaxed">
+          <p className="text-sm text-zinc-400 leading-relaxed">
             All services require advance payment before commencement. For any billing questions, please
             contact us before making payment so we can clarify scope and timelines in advance.
           </p>

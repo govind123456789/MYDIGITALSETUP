@@ -80,7 +80,7 @@ export default function ServicesPage() {
         <motion.span
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="inline-block bg-white/10 border border-white/20 text-white text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5"
+          className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-5"
         >
           What We Offer
         </motion.span>
@@ -104,13 +104,13 @@ export default function ServicesPage() {
       </section>
 
       {/* ================= MARKETPLACE SERVICES ================= */}
-      <section id="marketplace-services" className="py-24 px-6 bg-white scroll-mt-24">
+      <section id="marketplace-services" className="py-24 px-6 bg-nx-base scroll-mt-24">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <span className="inline-block bg-brand-gold/10 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Marketplace Services
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Sell on every <span className="text-gradient-gold">major platform</span>
             </h2>
           </div>
@@ -123,8 +123,8 @@ export default function ServicesPage() {
                     <cat.icon size={20} className="text-brand-gold" />
                   </div>
                   <div>
-                    <h3 className="font-display font-bold text-lg text-brand-dark">{cat.name}</h3>
-                    <p className="text-sm text-gray-500">{cat.tagline}</p>
+                    <h3 className="font-display font-bold text-lg text-zinc-50">{cat.name}</h3>
+                    <p className="text-sm text-zinc-400">{cat.tagline}</p>
                   </div>
                 </div>
 
@@ -136,13 +136,13 @@ export default function ServicesPage() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       whileHover={{ y: -6 }}
-                      className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm"
+                      className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm"
                     >
                       <div className="w-10 h-10 rounded-lg bg-brand-gold/10 flex items-center justify-center mb-4">
                         <s.icon size={18} className="text-brand-gold" />
                       </div>
-                      <h4 className="font-display font-semibold text-brand-dark mb-1.5">{s.title}</h4>
-                      <p className="text-sm text-gray-500 mb-4">{s.desc}</p>
+                      <h4 className="font-display font-semibold text-zinc-50 mb-1.5">{s.title}</h4>
+                      <p className="text-sm text-zinc-400 mb-4">{s.desc}</p>
                       <Link href="/contact-us" className="text-brand-gold text-sm font-semibold hover:underline">
                         Get Service →
                       </Link>
@@ -156,13 +156,13 @@ export default function ServicesPage() {
       </section>
 
       {/* ================= QUICK COMMERCE ================= */}
-      <section id="quick-commerce" className="py-24 px-6 bg-gray-50 scroll-mt-24">
+      <section id="quick-commerce" className="py-24 px-6 bg-nx-alt scroll-mt-24">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-white border border-gray-200 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Quick Commerce
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Onboarding for <span className="text-gradient-gold">10-minute delivery</span> platforms
             </h2>
           </div>
@@ -175,13 +175,13 @@ export default function ServicesPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   whileHover={{ y: -6 }}
-                  className={`bg-white border border-gray-100 rounded-2xl p-6 shadow-sm text-center h-full ${q.href ? "cursor-pointer hover:shadow-md transition-shadow" : ""}`}
+                  className={`bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm text-center h-full ${q.href ? "cursor-pointer hover:shadow-md transition-shadow" : ""}`}
                 >
                   <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center mx-auto mb-4">
                     <q.icon size={22} className="text-brand-gold" />
                   </div>
-                  <h4 className="font-display font-semibold text-brand-dark mb-1.5">{q.name}</h4>
-                  <p className="text-sm text-gray-500">{q.desc}</p>
+                  <h4 className="font-display font-semibold text-zinc-50 mb-1.5">{q.name}</h4>
+                  <p className="text-sm text-zinc-400">{q.desc}</p>
                 </motion.div>
               );
 
@@ -198,13 +198,13 @@ export default function ServicesPage() {
       </section>
 
       {/* ================= OTHER SERVICES ================= */}
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-nx-base">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-block bg-brand-gold/10 text-brand-dark text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-4">
               Beyond Marketplaces
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-dark">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-50">
               Full-stack <span className="text-gradient-gold">e-commerce support</span>
             </h2>
           </div>
@@ -217,13 +217,13 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -6 }}
-                className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm"
+                className="bg-nx-card border border-white/10 rounded-2xl p-6 shadow-sm"
               >
                 <div className="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center mb-4">
                   <s.icon size={20} className="text-brand-gold" />
                 </div>
-                <h3 className="font-display font-semibold text-brand-dark mb-2">{s.title}</h3>
-                <p className="text-sm text-gray-500">{s.desc}</p>
+                <h3 className="font-display font-semibold text-zinc-50 mb-2">{s.title}</h3>
+                <p className="text-sm text-zinc-400">{s.desc}</p>
                 {"href" in s && s.href && (
                   <Link href={s.href} className="inline-block mt-4 text-brand-gold text-sm font-semibold hover:underline">
                     See details →

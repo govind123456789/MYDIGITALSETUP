@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import BrandLogo from "@/components/BrandLogo";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, Instagram, Facebook, Phone, MessageCircle } from "lucide-react";
 
@@ -49,7 +49,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const textColor = scrolled ? "text-gray-800" : "text-white";
+  const textColor = "text-zinc-300";
 
   function openMenu(label: string) {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -63,22 +63,15 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/95 backdrop-blur-md shadow-md" : "bg-transparent"
+        scrolled ? "bg-nx-base/85 backdrop-blur-xl border-b border-white/10" : "border-b border-transparent"
       }`}
     >
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center">
-          <Image
-            src={scrolled ? "/images/logo-light-bg.svg" : "/images/logo-dark-bg.svg"}
-            alt="My Digital Setups"
-            width={160}
-            height={40}
-            className="h-10 w-auto object-contain"
-            priority
-          />
+        <Link href="/" aria-label="My Digital Setups home" className="flex items-center">
+          <BrandLogo />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-4 xl:gap-8 whitespace-nowrap">
+        <div className="hidden lg:flex items-center gap-3.5 xl:gap-8 text-sm xl:text-base whitespace-nowrap">
           {navLinks.map((link) =>
             link.dropdown ? (
               <div
@@ -110,12 +103,12 @@ export default function Navbar() {
                       transition={{ duration: 0.18 }}
                       className="absolute left-0 top-full pt-3 w-56"
                     >
-                      <div className="bg-[#15171c] border border-white/10 rounded-xl shadow-2xl py-2 overflow-hidden">
+                      <div className="bg-nx-card border border-white/10 rounded-xl shadow-2xl py-2 overflow-hidden">
                         {link.dropdown.map((item) => (
                           <Link
                             key={item.label}
                             href={item.href}
-                            className="block px-5 py-2.5 text-sm text-gray-200 hover:text-brand-gold hover:bg-white/5 transition-colors"
+                            className="block px-5 py-2.5 text-sm text-zinc-300 hover:text-brand-gold hover:bg-white/5 transition-colors"
                             onClick={() => setOpenDropdown(null)}
                           >
                             {item.label}
@@ -146,7 +139,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               aria-label="Instagram"
               className={`w-7 h-7 rounded-full flex items-center justify-center border border-transparent transition-all duration-300 hover:border-brand-gold hover:shadow-[0_0_8px_rgba(212,175,55,0.5)] ${
-                scrolled ? "bg-gray-100 text-brand-dark hover:bg-gray-200" : "bg-white/10 text-white hover:bg-white/20"
+                "bg-white/10 text-white hover:bg-white/20"
               }`}
             >
               <Instagram size={13} />
@@ -157,7 +150,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               aria-label="Facebook"
               className={`w-7 h-7 rounded-full flex items-center justify-center border border-transparent transition-all duration-300 hover:border-brand-gold hover:shadow-[0_0_8px_rgba(212,175,55,0.5)] ${
-                scrolled ? "bg-gray-100 text-brand-dark hover:bg-gray-200" : "bg-white/10 text-white hover:bg-white/20"
+                "bg-white/10 text-white hover:bg-white/20"
               }`}
             >
               <Facebook size={13} />
@@ -176,7 +169,7 @@ export default function Navbar() {
             href="https://wa.me/919828160900?text=Hi%20My%20Digital%20Setups!%20I'm%20interested%20in%20growing%20my%20business%20across%20marketplaces."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 bg-green-500 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold border border-transparent hover:bg-green-600 hover:border-brand-gold hover:shadow-[0_0_12px_rgba(212,175,55,0.6)] transition-all duration-300"
+            className="inline-flex items-center gap-1.5 bg-green-500 text-brand-dark px-3.5 py-1.5 rounded-full text-xs font-semibold border border-transparent hover:bg-green-400 hover:border-brand-gold hover:shadow-[0_0_12px_rgba(212,175,55,0.6)] transition-all duration-300"
           >
             <MessageCircle size={13} /> WhatsApp
           </a>
@@ -197,7 +190,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="lg:hidden bg-white overflow-hidden shadow-lg max-h-[80vh] overflow-y-auto"
+            className="lg:hidden bg-nx-card border-t border-white/10 overflow-hidden shadow-lg max-h-[80vh] overflow-y-auto"
           >
             <div className="flex flex-col px-6 pb-6 gap-1 pt-2">
               {navLinks.map((link, i) =>
@@ -207,10 +200,10 @@ export default function Navbar() {
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: i * 0.05 }}
-                    className="border-b border-gray-100 py-2"
+                    className="border-b border-white/10 py-2"
                   >
                     <button
-                      className="flex items-center justify-between w-full text-gray-800 font-medium py-1.5"
+                      className="flex items-center justify-between w-full text-zinc-200 font-medium py-1.5"
                       onClick={() =>
                         setMobileDropdown(mobileDropdown === link.label ? null : link.label)
                       }
@@ -235,7 +228,7 @@ export default function Navbar() {
                             <Link
                               key={item.label}
                               href={item.href}
-                              className="block text-sm text-gray-500 py-2"
+                              className="block text-sm text-zinc-300 py-2"
                               onClick={() => {
                                 setMobileOpen(false);
                                 setMobileDropdown(null);
@@ -254,11 +247,11 @@ export default function Navbar() {
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: i * 0.05 }}
-                    className="border-b border-gray-100 py-2"
+                    className="border-b border-white/10 py-2"
                   >
                     <Link
                       href={link.href}
-                      className="text-gray-800 font-medium"
+                      className="text-zinc-200 font-medium"
                       onClick={() => setMobileOpen(false)}
                     >
                       {link.label}
@@ -268,7 +261,7 @@ export default function Navbar() {
               )}
               <Link
                 href="/contact-us"
-                className="bg-brand-dark text-white px-5 py-2.5 rounded-full text-sm font-semibold text-center mt-3"
+                className="bg-brand-gold text-brand-dark px-3.5 xl:px-5 whitespace-nowrap py-2.5 rounded-full text-sm font-semibold text-center mt-3"
                 onClick={() => setMobileOpen(false)}
               >
                 Get Started

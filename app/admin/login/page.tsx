@@ -28,7 +28,7 @@ export default function AdminLoginPage() {
     <section className="min-h-screen flex items-center justify-center px-6">
       <div className="w-full max-w-sm bg-white/5 border border-white/10 rounded-2xl p-8">
         <h1 className="text-2xl font-bold mb-2">Admin Login</h1>
-        <p className="text-gray-400 text-sm mb-6">My Digital Setups — Admin Panel</p>
+        <p className="text-zinc-400 text-sm mb-6">My Digital Setups — Admin Panel</p>
 
         {error && <p className="text-red-400 text-sm mb-4">{error}</p>}
 

@@ -1,28 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Look and feel shared with Nabla-X: near-black ground, hairline cards, Geist type,
+   and gold italic serif for the key words in a headline. */
+:root {
+  color-scheme: dark;
+}
+
 body {
-  background-color: #ffffff;
-  color: #111318;
-  font-family: 'Inter', sans-serif;
+  background-color: #08080a;
+  color: #e5e6e8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.32);
+}
+
+:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.8);
+  outline-offset: 2px;
 }
 
 .font-display {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
 }
 
+/* Emphasised words in headlines. */
 .text-gradient-gold {
-  background: linear-gradient(90deg, #D4AF37 0%, #F1D97B 50%, #B8860B 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: var(--font-serif-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #d4af37;
 }
 
+/* Page header: faint grid with a soft gold glow from the top. */
 .hero-gradient {
-  background: linear-gradient(135deg, #1C1D21 0%, #2b2410 45%, #7a5c12 75%, #D4AF37 100%);
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(212, 175, 55, 0.14), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 64px 64px,
+    #08080a;
 }
 
 ::-webkit-scrollbar {

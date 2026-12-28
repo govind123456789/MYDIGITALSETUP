@@ -69,7 +69,7 @@ export default function SignupPage() {
       >
         <span className="text-brand-gold text-xs uppercase tracking-widest">Get started</span>
         <h1 className="font-display text-2xl font-semibold mt-2 mb-2">Create your account</h1>
-        <p className="text-gray-400 text-sm mb-6">
+        <p className="text-zinc-400 text-sm mb-6">
           Join My Digital Setups and grow your business online.
         </p>
 
@@ -99,7 +99,7 @@ export default function SignupPage() {
           </button>
         </form>
 
-        <p className="text-sm text-gray-400 mt-6 text-center">
+        <p className="text-sm text-zinc-400 mt-6 text-center">
           Already have an account?{" "}
           <Link href="/login" className="text-brand-gold hover:underline">Log in</Link>
         </p>
