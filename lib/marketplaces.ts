@@ -5,7 +5,6 @@ export type Marketplace = {
   name: string;
   title: string;
   intro: string;
-  logo?: string; // file name in public/images/logos
   stats: { value: string; label: string }[];
   whyTitle: string;
   why: Point[];
@@ -18,7 +17,6 @@ export const marketplaces = {
     name: "Amazon India",
     title: "Launch your brand on Amazon India",
     intro: "From account setup to FBA, Brand Registry and account health, we get your catalogue live and Prime-eligible on India’s biggest marketplace.",
-    logo: "amazon",
     stats: [
       { value: "48h", label: "Average time to go live" },
       { value: "300+", label: "Sellers onboarded" },
@@ -50,7 +48,6 @@ export const marketplaces = {
     name: "Flipkart",
     title: "Reach 45 crore Indian shoppers on Flipkart",
     intro: "From seller registration to Assured qualification and Big Billion Days planning, we get your brand selling across Flipkart and keep it running smoothly after.",
-    logo: "flipkart",
     stats: [
       { value: "45Cr+", label: "Registered Flipkart customers" },
       { value: "21K+", label: "Pin codes covered by delivery" },
@@ -82,7 +79,6 @@ export const marketplaces = {
     name: "Meesho",
     title: "Reach Bharat’s reseller network on Meesho",
     intro: "From supplier registration to Meesho Mall qualification and sale-event planning, we get your catalogue selling across Meesho’s reseller network and keep it running smoothly after.",
-    logo: "meesho",
     stats: [
       { value: "14Cr+", label: "Registered Meesho customers" },
       { value: "5K+", label: "Tier 2 & Tier 3 towns reached" },
@@ -176,7 +172,6 @@ export const marketplaces = {
     name: "JioMart",
     title: "Sell across India’s retail network on JioMart",
     intro: "From partner registration to hyperlocal fulfilment mapping and festive sale planning, we get your brand selling across JioMart and keep it running smoothly after.",
-    logo: "jiomart",
     stats: [
       { value: "26Cr+", label: "JioMart registered customers" },
       { value: "4K+", label: "Cities & towns covered" },
@@ -332,7 +327,6 @@ export const marketplaces = {
     name: "Amazon Global",
     title: "Take your brand global on Amazon",
     intro: "From account setup to compliance, FBA and localized listings, we get your brand exporting to Amazon US, UK, UAE and beyond, and keep it running smoothly after.",
-    logo: "amazon",
     stats: [
       { value: "12+", label: "Marketplaces we launch you on" },
       { value: "150+", label: "Global sellers onboarded" },
@@ -364,7 +358,6 @@ export const marketplaces = {
     name: "Etsy",
     title: "Turn your craft into a global brand on Etsy",
     intro: "From shop setup to SEO-optimized listings and seasonal campaigns, we get your handmade, vintage or craft brand selling to buyers across the US, UK and Europe.",
-    logo: "etsy",
     stats: [
       { value: "96M+", label: "Active Etsy buyers worldwide" },
       { value: "40+", label: "Countries actively browsing your niche" },
@@ -396,7 +389,6 @@ export const marketplaces = {
     name: "eBay",
     title: "Sell to 130 million buyers on eBay",
     intro: "From account setup to seller-rating protection and cross-border shipping, we get your brand selling on eBay US, UK, Germany and beyond, and keep it running smoothly after.",
-    logo: "ebay",
     stats: [
       { value: "130M+", label: "Active eBay buyers worldwide" },
       { value: "190+", label: "Countries you can sell into" },

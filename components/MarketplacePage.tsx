@@ -20,11 +20,6 @@ export default function MarketplacePage({ slug }: { slug: MarketplaceSlug }) {
           </nav>
           <div className="grid lg:grid-cols-[6fr_5fr] gap-12 lg:gap-16 items-center">
             <div>
-              {m.logo && m.logo !== "etsy" && (
-                <span className="inline-flex items-center h-14 px-4 mb-7 rounded-lg bg-white">
-                  <img src={`/images/logos/${m.logo}.png`} alt={m.name} className="h-9 w-auto max-w-[8rem] object-contain" />
-                </span>
-              )}
               <h1 className="font-display text-4xl md:text-[3.5rem] font-semibold leading-[1.05] text-white">{m.title}</h1>
               <p className="mt-6 text-lg text-white/80 max-w-xl">{m.intro}</p>
               <div className="mt-9 flex flex-wrap gap-3">
