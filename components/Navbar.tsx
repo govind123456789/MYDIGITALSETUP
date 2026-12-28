@@ -29,6 +29,7 @@ const navLinks = [
   { label: "Sell on Market Place", dropdown: marketplaceItems },
   { label: "Quick Commerce", dropdown: quickCommerceItems },
   { label: "Pricing", href: "/pricing" },
+  { label: "Free Score", href: "/health-score" },
   { label: "Contact", href: "/contact-us" },
   { label: "About", href: "/about" },
 ];
@@ -77,7 +78,7 @@ export default function Navbar() {
           />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-8 whitespace-nowrap">
           {navLinks.map((link) =>
             link.dropdown ? (
               <div

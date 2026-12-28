@@ -67,6 +67,7 @@ const otherServices = [
   { icon: TrendingUp, title: "Digital Marketing & SEO", desc: "SEO, SMO and ad campaigns that bring buyers, not just visitors." },
   { icon: Bot, title: "AI Product Listing", desc: "AI-generated, SEO-optimized listings published across platforms." },
   { icon: FileCheck, title: "GST & Business Registration", desc: "GST, IEC, Trademark, MSME and FSSAI — handled end-to-end." },
+  { icon: ShieldCheck, title: "Product Compliance", desc: "FSSAI, BIS, EPR and pack label help for online sellers.", href: "/services/compliance" },
 ];
 
 /* ---------- PAGE ---------- */
@@ -223,6 +224,11 @@ export default function ServicesPage() {
                 </div>
                 <h3 className="font-display font-semibold text-brand-dark mb-2">{s.title}</h3>
                 <p className="text-sm text-gray-500">{s.desc}</p>
+                {"href" in s && s.href && (
+                  <Link href={s.href} className="inline-block mt-4 text-brand-gold text-sm font-semibold hover:underline">
+                    See details →
+                  </Link>
+                )}
               </motion.div>
             ))}
           </div>

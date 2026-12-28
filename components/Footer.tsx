@@ -39,6 +39,11 @@ export default function Footer() {
             <li><Link href="/services/swiggy">Swiggy Instamart</Link></li>
             <li><Link href="/services/bigbasket">Big Basket</Link></li>
           </ul>
+          <h4 className="font-semibold mt-6 mb-3 text-white">More for Sellers</h4>
+          <ul className="space-y-2 text-sm text-gray-400">
+            <li><Link href="/services/compliance">FSSAI, BIS, EPR &amp; Labels</Link></li>
+            <li><Link href="/health-score">Free Seller Health Score</Link></li>
+          </ul>
         </div>
 
         <div>

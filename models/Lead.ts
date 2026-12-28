@@ -8,7 +8,7 @@ const LeadSchema = new Schema(
     message: { type: String },
     source: {
       type: String,
-      enum: ["contact-form", "whatsapp", "calculator", "other"],
+      enum: ["contact-form", "whatsapp", "calculator", "health-score", "compliance", "other"],
       default: "contact-form",
     },
     interestedService: { type: String },

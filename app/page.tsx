@@ -10,6 +10,7 @@ import {
   Rocket, Users, Quote, ChevronDown, Award, CheckCircle2,
 } from "lucide-react";
 import MarketplaceMarquee from "@/components/MarketplaceMarquee";
+import GlobalMarketMap from "@/components/GlobalMarketMap";
 
 /* ---------- DATA ---------- */
 
@@ -662,6 +663,30 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ================= COMPLIANCE + FREE HEALTH SCORE ================= */}
+      <section className="px-6 pb-24 bg-gray-50">
+        <p className="max-w-6xl mx-auto -mt-8 mb-12 text-center text-gray-600">
+          Need FSSAI, BIS, EPR or pack label help?{" "}
+          <Link href="/services/compliance" className="font-semibold text-brand-dark underline decoration-brand-gold underline-offset-4">
+            See compliance services
+          </Link>
+        </p>
+        <div className="max-w-6xl mx-auto bg-brand-dark text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">How healthy is your store?</h2>
+            <p className="text-white/70">
+              Answer 12 quick questions. Get a free score out of 100 and your top 3 fixes.
+            </p>
+          </div>
+          <Link
+            href="/health-score"
+            className="shrink-0 text-center bg-brand-gold text-brand-dark px-7 py-3.5 rounded-xl font-semibold hover:bg-white transition-colors"
+          >
+            Check my score
+          </Link>
+        </div>
+      </section>
+
       {/* ================= PROCESS ================= */}
       <section className="py-24 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
@@ -846,6 +871,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ================= GLOBAL MARKET ================= */}
+      <GlobalMarketMap />
 
       {/* ================= LOCATIONS ================= */}
       <section className="py-24 px-6 bg-gray-50">
