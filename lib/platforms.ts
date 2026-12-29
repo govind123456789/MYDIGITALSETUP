@@ -34,3 +34,6 @@ export const platformGroups = [
     ],
   },
 ];
+
+/** Shown on the homepage, About and Amazon Global pages. */
+export const marketplaceCount = platformGroups.flatMap((g) => g.items).length;

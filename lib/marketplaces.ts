@@ -1,3 +1,5 @@
+import { marketplaceCount } from "./platforms";
+
 // Text for the marketplace pages at /services/<slug>. Layout: components/MarketplacePage.tsx.
 type Point = { title: string; desc: string };
 
@@ -328,7 +330,7 @@ export const marketplaces = {
     title: "Take your brand global on Amazon",
     intro: "From account setup to compliance, FBA and localized listings, we get your brand exporting to Amazon US, UK, UAE and beyond, and keep it running smoothly after.",
     stats: [
-      { value: "12+", label: "Marketplaces we launch you on" },
+      { value: `${marketplaceCount}`, label: "Marketplaces we work with" },
       { value: "100+", label: "Sellers served across India" },
       { value: "99%", label: "Compliant listings on go-live" },
       { value: "5x", label: "Avg. reach vs domestic-only" },

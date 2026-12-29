@@ -4,6 +4,7 @@ import Offices from "@/components/page/Offices";
 import PageHero from "@/components/page/PageHero";
 import Questions from "@/components/page/Questions";
 import { h2, h2Small, section, tile } from "@/components/page/styles";
+import { marketplaceCount } from "@/lib/platforms";
 
 const beliefs = [
   { icon: Target, title: "Mission", text: "Consult smarter, grow faster, succeed sustainably." },
@@ -12,7 +13,7 @@ const beliefs = [
 ];
 
 const stats = [
-  { value: "9+", label: "Marketplaces managed" },
+  { value: `${marketplaceCount}`, label: "Marketplaces managed" },
   { value: "4", label: "Quick commerce platforms" },
   { value: "2", label: "Offices" },
   { value: "5", label: "Team members" },
