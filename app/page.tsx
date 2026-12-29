@@ -11,7 +11,7 @@ import ServiceTiles from "@/components/home/ServiceTiles";
 import WhyTiles from "@/components/home/WhyTiles";
 import { h2, primary, secondary } from "@/components/page/styles";
 import { VIDEO_SRC } from "@/lib/heroVideo";
-import { platformGroups } from "@/lib/platforms";
+import { marketplaceCount } from "@/lib/platforms";
 import { serviceGroups } from "@/lib/services";
 
 const whatsapp =
@@ -20,7 +20,6 @@ const whatsapp =
 // Checked when the site is built.
 const heroVideo = existsSync(join(process.cwd(), "public", VIDEO_SRC)) ? VIDEO_SRC : null;
 
-const marketplaceCount = platformGroups.flatMap((g) => g.items).length;
 
 const audiences = [
   {
